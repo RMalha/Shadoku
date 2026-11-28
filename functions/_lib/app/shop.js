@@ -23,7 +23,7 @@ import { questBumps, questDefs } from "./quests.js";
 import { packTables, publishedOdds } from "./packs.js";
 import { snapshot } from "./context.js";
 import { ON, achievementStatements, unlocksOf } from "./achievements.js";
-import { CLIENT_ID_RE, COSMETIC_GROUP, COSMETIC_PRICES, dayKey, randomInt, shopShelves } from "./economy.js";
+import { CLIENT_ID_RE, COSMETIC_GROUP, COSMETIC_PRICES, dayKey, holdsPacks, lootGated, randomInt, shopShelves } from "./economy.js";
 
 const HIDEOUT = ["prop", "furniture"];
 const ITEM_ID_RE = /^[A-Za-z0-9_.-]{1,64}$/;
@@ -61,7 +61,8 @@ export async function listShop(ctx) {
   const rows = (await ctx.d.prepare("SELECT id, kind, rarity, price_coins, sku, data, starts, ends, active FROM items WHERE active = 1 ORDER BY kind, price_coins, id").all()).results;
   const today = await todaysCosmetics(ctx);
   const { packs } = await packTables(ctx.d);
-  return rows.filter((i) => onSale(i, ctx.now) && (!isCosmetic(i) || today.has(i.id))).map((i) => {
+  const gated = lootGated(ctx.country); // Belgium: no packs, and no bundle that holds one
+  return rows.filter((i) => onSale(i, ctx.now) && (!isCosmetic(i) || today.has(i.id)) && !(gated && holdsPacks(i))).map((i) => {
     let data = {};
     try { data = JSON.parse(i.data) || {}; } catch { /* shown without details */ }
     return { id: i.id, kind: i.kind, rarity: i.rarity, priceCoins: priceOf(i) || null, sku: i.sku, data, ends: i.ends, ...(isCosmetic(i) ? { ofTheDay: true } : {}), ...(i.kind === "pack" && packs.has(i.id) ? { odds: publishedOdds(packs.get(i.id)) } : {}) };
@@ -101,6 +102,7 @@ export async function buy(ctx, { itemId, requestId }) {
   if (typeof itemId !== "string" || !ITEM_ID_RE.test(itemId) || typeof requestId !== "string" || !CLIENT_ID_RE.test(requestId)) return { status: 400, body: { error: "format" } };
   const item = await d.prepare("SELECT id, kind, rarity, price_coins, data, active, starts, ends FROM items WHERE id = ?").bind(itemId).first();
   if (!item || !onSale(item, now)) return { status: 404, body: { error: "unknown_item" } };
+  if (lootGated(ctx.country) && holdsPacks(item)) return { status: 403, body: { error: "not_in_country" } };
   const price = priceOf(item);
   if (!price) return { status: 400, body: { error: "not_for_coins" } };
   const prior = await lineFor(d, id, "coin", "shop", requestId);

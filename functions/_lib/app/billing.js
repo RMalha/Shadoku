@@ -8,7 +8,7 @@
  */
 import { post, when, wrote, newOp } from "./ledger.js";
 import { sha256b64u } from "../auth.js";
-import { dayKey } from "./economy.js";
+import { dayKey, holdsPacks, lootGated } from "./economy.js";
 import { snapshot, accountHash, ERASED_ACCOUNT } from "./context.js";
 import { ON, achievementStatements, unlocksOf } from "./achievements.js";
 
@@ -51,6 +51,7 @@ export async function redeem(ctx, verifier, { sku, purchaseToken }) {
   if (typeof sku !== "string" || !/^[A-Za-z0-9_.]{1,80}$/.test(sku) || typeof purchaseToken !== "string" || purchaseToken.length < 8 || purchaseToken.length > 4096) return { status: 400, body: { error: "format" } };
   const item = await d.prepare("SELECT id, kind, sku, data FROM items WHERE sku = ? AND active = 1").bind(sku).first();
   if (!item) return { status: 404, body: { error: "unknown_sku" } };
+  if (lootGated(ctx.country) && holdsPacks(item)) return { status: 403, body: { error: "not_in_country" } }; // nothing is consumed: Play refunds what is never acknowledged
   const grant = grantOf(item);
   const tokenHash = await sha256b64u(purchaseToken);
   const known = await d.prepare("SELECT account_id, sku, consumed, voided_at, owner_hash FROM purchases WHERE token_hash = ?").bind(tokenHash).first();

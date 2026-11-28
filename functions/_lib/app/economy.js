@@ -17,6 +17,21 @@ export const STREAK_CYCLE = 30;
 export const DAILY_PLAN = Object.freeze([["very_easy", 6], ["easy", 7], ["easy", 7], ["medium", 8], ["medium", 8], ["hard", 9], ["expert", 12]]);
 /** Sunday's Expert was a 10 x 10 until the contract of 2026-11-22 (the author, 2026-11-19: Expert starts at 12 x 12): older Sundays keep that side. */
 export const SUNDAY_12_FROM = "2026-11-29";
+
+/**
+ * Loot-box gate (architecture 6). Belgium treats paid loot boxes as gambling, so there random packs are neither sold nor
+ * opened for money (the author, 2026-11-28: the Netherlands is not gated: the items cannot be traded or cashed out and the
+ * odds are published). The country is the one Cloudflare reports for the request (ctx.country, context.js).
+ */
+export const LOOT_GATED_COUNTRIES = Object.freeze(["BE"]);
+export const lootGated = (country) => typeof country === "string" && LOOT_GATED_COUNTRIES.includes(country);
+/** An item row that puts random packs in a player's hands: a pack, or a bundle holding one (the Noob Kit). */
+export function holdsPacks(item) {
+  if (item.kind === "pack") return true;
+  let data = {};
+  try { data = JSON.parse(item.data) || {}; } catch { return false; }
+  return !!data.inventory && typeof data.inventory === "object" && Object.keys(data.inventory).some((k) => k.startsWith("pack_"));
+}
 /** A daily contract ships the evening before its date (22:00 Lisbon = 21:00 or 22:00 UTC): its solve is accepted from then. */
 export const DAILY_RELEASE_LEAD_MS = 3 * 3600 * 1000;
 /** Coins for a cosmetic (avatar, prop, furniture) of each rarity, unless its row sets its own price. */

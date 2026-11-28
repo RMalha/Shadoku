@@ -181,7 +181,8 @@ export async function appContext(request, env, { write = false, rate = null } = 
     const device = res[5].results[0];
     if (!device || device.revoked_at || device.account_id !== who.id) return fail("revoked", 401); // signed out, or the phone signed in to another account
   }
-  return { d, env, id: who.id, dev: who.dev, account, cfg: parseConfig(res[3].results), now, tz: account.tz_offset };
+  const country = String(request.headers.get("cf-ipcountry") || "").toUpperCase().slice(0, 2); // set by Cloudflare, never by the app
+  return { d, env, id: who.id, dev: who.dev, account, cfg: parseConfig(res[3].results), now, tz: account.tz_offset, country };
 }
 
 /** The statement that files an anti-cheat signal for review (`guard`: a ledger.js `when` condition without `w`, or none). */
