@@ -381,6 +381,13 @@ const ticketRow = (id, account, placement = "coins") => d1.raw.prepare("INSERT I
   eq("the AdMob console's own test (the dummy ad unit 1234567890): 200, nothing paid, and logged whole with the signature spaced off", [answer.status, answer.body, one("SELECT COUNT(*) AS n FROM ad_rewards WHERE transaction_id = '123456789'").n, logged.length === 1 && logged[0].includes("&signature =") && logged[0].includes("ad_unit=1234567890")], [200, { ok: true, result: "ignored" }, 0, true]);
   ticketRow("b-ticket-000001", B, "hint");
   eq("a ticket paid to the account the callback names only if it is that account's; a transaction id of a strange shape is refused", [(await ssv(await cb({ custom_data: "b-ticket-000001", user_id: A }))).body.result, (await ssv(await cb({ custom_data: "b-ticket-000001", user_id: B, transaction_id: "a b" }))).status, (await ssv(await cb({ custom_data: "b-ticket-000001", user_id: B }))).body.result], ["rejected", 403, "ok"]);
+  // Google signs the DECODED query (its verifier, Tink's RewardedAdsVerifier, reads Java's URI.getQuery()) and AdMob sends it encoded:
+  // a real user_id ("google:…", "guest:…") arrives as "google%3A…". Seen 2026-11-28: every real callback was refused until admob.js checked both forms.
+  ticketRow("dec-ticket-0001", A, "quest_refresh");
+  const decParams = { ad_network: "5450213213286189855", ad_unit: AD_UNIT, custom_data: "dec-ticket-0001", reward_amount: "1", reward_item: "Refresh", timestamp: String(NOW), transaction_id: "decoded0000001", user_id: A };
+  const decSent = Object.entries(decParams).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+  const decSig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, adKey.privateKey, enc.encode(decodeURIComponent(decSent))));
+  eq("a callback signed the way Google signs it (over the decoded query) and sent encoded, the way AdMob sends it: paid", [(await ssv(`?${decSent}&signature=${b64u(rawToDer(decSig))}&key_id=${AD_KEY_ID}`)).status, one("SELECT verified FROM ad_tickets WHERE id = 'dec-ticket-0001'").verified], [200, "ssv"]);
 
   // 24 hours
   const m2 = G.calls.length;

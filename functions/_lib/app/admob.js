@@ -118,9 +118,18 @@ export function admobAds(env) {
       let spki = "";
       try { spki = await ssvKey(env, m[2]); } catch { return no("upstream"); }
       if (!spki) return no("invalid");
+      // What Google signs: its own verifier (Tink's RewardedAdsVerifier) reads the query with Java's URI.getQuery(), i.e. DECODED.
+      // A callback with no escapes (the console's "Verify URL" test) reads the same both ways; a real one does not: user_id is
+      // "guest:<uuid>", sent as guest%3A… (seen 2026-11-28: every real callback refused, AdMob retried five times, the fallback
+      // paid). So the signature is checked over the decoded query, and over the query as received in case Google ever signs that.
+      // Both are the bytes we received, so neither lets anyone without Google's key through.
+      const signed = query.slice(0, cut), forms = [signed];
+      try { const decoded = decodeURIComponent(signed); if (decoded !== signed) forms.unshift(decoded); } catch { /* a stray "%": as received only */ }
       try {
         const key = await crypto.subtle.importKey("spki", unb64(spki), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-        if (!(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signature, enc.encode(query.slice(0, cut))))) return no("invalid");
+        let good = false;
+        for (const form of forms) if (!good) good = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signature, enc.encode(form));
+        if (!good) return no("invalid");
       } catch { return no("invalid"); }
       // Google signed this. Whose ad was it?
       const p = new URLSearchParams(query.slice(0, cut));
