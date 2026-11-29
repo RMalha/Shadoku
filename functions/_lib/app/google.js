@@ -16,6 +16,7 @@ import { b64u } from "../auth.js";
 export const PLAY_PACKAGE = "net.shadoku.app";
 export const SCOPE_PUBLISHER = "https://www.googleapis.com/auth/androidpublisher";
 export const SCOPE_INTEGRITY = "https://www.googleapis.com/auth/playintegrity";
+export const SCOPE_FCM = "https://www.googleapis.com/auth/firebase.messaging";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const TOKEN_GRANT = "urn:ietf:params:oauth:grant-type:jwt-bearer";
@@ -29,20 +30,24 @@ export const googleFetch = (env) => (typeof env.GOOGLE_FETCH === "function" ? en
 const pause = (env, ms) => (typeof env.GOOGLE_PAUSE === "function" ? env.GOOGLE_PAUSE(ms) : new Promise((done) => setTimeout(done, ms)));
 
 let warned = false;
-/** → { email, pem, keyId } from the secret, or null when it is missing or is not a service-account key. */
-export function serviceAccount(env) {
-  const raw = env.PLAY_SERVICE_ACCOUNT;
+/**
+ * → { email, pem, keyId, projectId } from the secret, or null when it is missing or is not a service-account key.
+ * `secret`: which setting holds the key file: PLAY_SERVICE_ACCOUNT (Play and Play Integrity), or FCM_SERVICE_ACCOUNT (push.js).
+ */
+export function serviceAccount(env, secret = "PLAY_SERVICE_ACCOUNT") {
+  const raw = env[secret];
   if (typeof raw !== "string" || !raw) return null;
   let key = null;
   try { key = JSON.parse(raw); } catch { /* not JSON: below */ }
   const fit = key && typeof key.client_email === "string" && /^[^@\s]{1,100}@[a-z0-9.-]{3,100}$/.test(key.client_email)
     && typeof key.private_key === "string" && key.private_key.includes("-----BEGIN PRIVATE KEY-----");
   if (!fit) {
-    if (!warned) console.warn(JSON.stringify({ at: "google", error: "PLAY_SERVICE_ACCOUNT is set but is not a service-account JSON key: billing and Play Integrity stay off" }));
+    if (!warned) console.warn(JSON.stringify({ at: "google", error: `${secret} is set but is not a service-account JSON key: what it switches on stays off` }));
     warned = true;
     return null;
   }
-  return { email: key.client_email, pem: key.private_key, keyId: typeof key.private_key_id === "string" ? key.private_key_id.slice(0, 80) : "" };
+  return { email: key.client_email, pem: key.private_key, keyId: typeof key.private_key_id === "string" ? key.private_key_id.slice(0, 80) : "",
+    projectId: typeof key.project_id === "string" && /^[a-z0-9-]{4,60}$/.test(key.project_id) ? key.project_id : "" };
 }
 
 const tokens = new Map(); // "<key id>|<email>|<scope>" → { token, until }: this isolate's memory, nowhere else

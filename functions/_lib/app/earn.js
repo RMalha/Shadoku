@@ -10,6 +10,7 @@ import { post, when, wrote, newOp, lineFor } from "./ledger.js";
 import { flag, snapshot } from "./context.js";
 import { claimQuest, questBumps, questDefs } from "./quests.js";
 import { ON, achievementStatements, unlocksOf } from "./achievements.js";
+import { solveInfinite } from "./infinite.js";
 import {
   CASE_ID_RE, CLIENT_ID_RE, COSMETIC_GROUP, HINTS_PER_DAY, SOCIAL_NETWORKS, SOCIAL_REWARD, STREAK_CYCLE,
   addDays, clampAt, clampTz, dailyCase, dayKey, dayStart, difficultyKey, intIn, questCounts, randomInt, solveReward,
@@ -22,7 +23,8 @@ export const localHour = (at, tz) => new Date(at + tz * 60000).getUTCHours();
 /* ───────────── solve ───────────── */
 /**
  * A closed contract. Pays once per case and account (the `solves` primary key and the ledger key), at the rate of the
- * difficulty the server has for the case: the tutorial/story/classic index, or the weekday plan for a daily.
+ * difficulty the server has for the case: the tutorial/story/classic index, or the weekday plan for a daily. An Infinite
+ * board (dealt by the server, not in case_index) has its own rules: infinite.js solveInfinite.
  * A solve faster than the board's minimum counts as progress, pays nothing and raises a flag.
  */
 async function solve(ctx, ev, at, day) {
@@ -33,7 +35,7 @@ async function solve(ctx, ev, at, day) {
   if (info && info.error) return rejected(info.error);
   if (!info) {
     const row = await d.prepare("SELECT mode, difficulty, size FROM case_index WHERE case_id = ? AND active = 1").bind(ev.caseId).first();
-    if (!row) return rejected("unknown_case");
+    if (!row) return (await solveInfinite(ctx, ev, at, day)) || rejected("unknown_case"); // a board Infinite dealt this account, or nothing
     info = { mode: row.mode, difficulty: row.mode === "tutorial" ? "tutorial" : difficultyKey(row.difficulty), size: row.size };
   }
   const min = cfg.min_solve_seconds[info.size] || 0;

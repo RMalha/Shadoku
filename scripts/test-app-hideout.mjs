@@ -13,7 +13,7 @@ import { openD1 } from "./lib/d1-sqlite.mjs";
 import { post, newOp } from "../functions/_lib/app/ledger.js";
 import { APP_ORIGIN } from "../functions/_lib/app/cors.js";
 import { onRequest as middleware } from "../functions/api/_middleware.js";
-import { checkLayout, checkEdges, unreachable, overlaps, STARTERS, HIDEOUT_MAX, BOARD_MIN, BOARD_MAX, FLOORS } from "../functions/_lib/app/hideout.js";
+import { checkLayout, checkEdges, checkTiles, unreachable, overlaps, STARTERS, HIDEOUT_MAX, BOARD_MIN, BOARD_MAX, FLOORS } from "../functions/_lib/app/hideout.js";
 import os from "node:os";
 import { HIDEOUT_PROPS } from "../functions/_lib/app/hideout_props.js";
 import * as eco from "../functions/_lib/app/economy.js";
@@ -105,7 +105,7 @@ async function atOnce(calls) {
 const A = await guest();
 {
   eq("a new account has one room, an empty 4 x 4 at (0, 0) of the board, the next step for sale at 100; a second room waits for an 8 x 8", await get(A), {
-    rooms: [{ room: 1, size: 4, x: 0, y: 0, grow: "se", name: "", floor: "parquet", edges: [], layout: [], version: 0, updated: 0, next: { size: 5, price: 100 } }], maxSize: 10, maxRooms: 10,
+    rooms: [{ room: 1, size: 4, x: 0, y: 0, grow: "se", name: "", floor: "parquet", tiles: [], edges: [], layout: [], version: 0, updated: 0, next: { size: 5, price: 100 } }], maxSize: 10, maxRooms: 10,
     board: { min: BOARD_MIN, max: BOARD_MAX }, floors: FLOORS, edgeKinds: ["wall", "window", "door"], nameMax: 24,
     newRoom: { room: 2, price: 1000, available: false, needs: 8, reason: "not_yet" }, starters: STARTERS, public: false, updated: 0 });
   eq("a look makes nothing", [rows("SELECT * FROM hideouts"), rows("SELECT * FROM hideout_rooms")], [[], []]);
@@ -315,6 +315,16 @@ const A = await guest();
   eq("names with spaces whose words hide nothing pass", spaced.map(([name, a, got]) => a === 200 && got === name), [true, true, true, true, true]);
   eq("a floor of the list", [answer(await put(2, { floor: "marble", name: "Den" })), (await room2()).floor, (await room2()).name], [200, "marble", "Den"]);
   eq("…not water, not anything else", [(await put(2, { floor: "water" })).body.error, answer(await put(2, { floor: 3 })), answer(await put(2, { floor: "lava" }))], ["bad_floor", "400 bad_floor", "400 bad_floor"]);
+  // floor tiles (migrations/0012): any tile of the room may show another floor, placed like a prop, free
+  const T = (x, y, floor) => ({ x, y, floor });
+  eq("floor tiles: saved sorted (y, x), the base floor and the layout kept", [answer(await put(2, { tiles: [T(3, 1, "grass"), T(0, 0, "checker"), T(4, 0, "marble")] })), (await room2()).tiles, (await room2()).floor],
+    [200, [T(0, 0, "checker"), T(4, 0, "marble"), T(3, 1, "grass")], "marble"]);
+  eq("…a floor of the list only, on the room's own tiles, no tile twice", [(await put(2, { tiles: [T(0, 0, "water")] })).body.error, (await put(2, { tiles: [T(5, 0, "grass")] })).body.error, (await put(2, { tiles: [T(0, -1, "grass")] })).body.error,
+    (await put(2, { tiles: [T(1, 1, "grass"), T(1, 1, "sand")] })).body, answer(await put(2, { tiles: [{ x: "1", y: 0, floor: "sand" }] })), answer(await put(2, { tiles: { x: 0 } })), (await room2()).tiles.length],
+    ["bad_floor", "out_of_bounds", "out_of_bounds", { error: "duplicate_tile", index: 1, with: 0 }, "400 format", "400 format", 3]);
+  eq("…an empty list takes every tile back to the base floor; a save of tiles alone leaves the rest", [answer(await put(2, { tiles: [] })), (await room2()).tiles, (await room2()).name], [200, [], "Den"]);
+  eq("checkTiles keeps the room's side", [checkTiles([T(7, 7, "sand")], 8).error, checkTiles([T(8, 0, "sand")], 8).error, checkTiles(Array.from({ length: 17 }, (_, i) => T(i % 4, 0, "sand")), 4).error], [undefined, "out_of_bounds", "too_many"]);
+  await put(2, { tiles: [T(0, 0, "checker")] });
   eq("a save with nothing to save", answer(await app("PUT", "/api/app/hideout", P.token, { room: 2, version: v(2) })), "400 format");
   for (const to of [6, 7, 8]) await grow(P, to, 2);
   eq("room 2 is 8 x 8 now, beside the whole of room 1", (await room2()).size, 8);
@@ -378,11 +388,11 @@ const A = await guest();
     [left.status, left.body.x, left.body.y, left.body.grow, left.body.hideout.rooms[1].grow, left.body.hideout.rooms[1].edges], [200, -4, 2, "sw", "sw", [E(4, 1, "left", "door")]]);
   const rowOf = (id, room) => one("SELECT x, y, size, version, layout, edges FROM hideout_rooms WHERE account_id = ? AND room = ?", id, room);
   const putIn = (p, id, room, fields) => app("PUT", "/api/app/hideout", p.token, { room, version: rowOf(id, room).version, ...fields });
-  eq("(a chair, a bed and a wall in it)", answer(await putIn(L, lid, 2, { layout: [chair(0, 0), { item: "BED", x: 1, y: 2, shape: "11" }], edges: [E(4, 1, "left", "door"), E(1, 1, "top", "wall")] })), 200);
+  eq("(a chair, a bed, a wall and two floor tiles in it)", answer(await putIn(L, lid, 2, { layout: [chair(0, 0), { item: "BED", x: 1, y: 2, shape: "11" }], edges: [E(4, 1, "left", "door"), E(1, 1, "top", "wall")], tiles: [{ x: 0, y: 0, floor: "grass" }, { x: 3, y: 3, floor: "sand" }] })), 200);
   const before = rowOf(lid, 2), g = await grow(L, 5, 2), lr = g.body.hideout.rooms[1];
   eq("growing left: x goes down by 1, the room keeps its right and top edges", [g.status, lr.x, lr.y, lr.size, lr.x + lr.size, lr.y], [200, -5, 2, 5, 0, 2]);
-  eq("…its layout and edges shift one column in room coordinates, so they stay where they were on the board", [lr.layout.map((p) => [p.item, p.x, p.y]), lr.edges],
-    [[["CHAIR", 1, 0], ["BED", 2, 2]], [E(5, 1, "left", "door"), E(2, 1, "top", "wall")]]);
+  eq("…its layout, edges and floor tiles shift one column in room coordinates, so they stay where they were on the board", [lr.layout.map((p) => [p.item, p.x, p.y]), lr.edges, lr.tiles],
+    [[["CHAIR", 1, 0], ["BED", 2, 2]], [E(5, 1, "left", "door"), E(2, 1, "top", "wall")], [{ x: 1, y: 0, floor: "grass" }, { x: 4, y: 3, floor: "sand" }]]);
   eq("…and its version goes up: a copy from before is stale", [lr.version, before.version + 1, answer(await app("PUT", "/api/app/hideout", L.token, { room: 2, layout: [chair(0, 0)], version: before.version }))], [before.version + 1, before.version + 1, "409 stale"]);
   eq("…the door still joins it to room 1", unreachable((await get(L)).rooms.map((r) => ({ ...r, edgeList: r.edges }))), []);
   const ok1 = (await get1(L)).version;

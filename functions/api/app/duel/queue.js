@@ -7,6 +7,7 @@ import { json } from "../../../_lib/auth.js";
 import { readBody } from "../../../_lib/db.js";
 import { appContext } from "../../../_lib/app/context.js";
 import { joinQueue, leaveQueue } from "../../../_lib/app/duel.js";
+import { observeIntegrity } from "../../../_lib/app/integrity_observe.js";
 
 export async function onRequestPost({ request, env }) {
   const ctx = await appContext(request, env, { write: true, rate: { name: "app-duel-queue", max: 60, windowSec: 600 } });
@@ -14,6 +15,7 @@ export async function onRequestPost({ request, env }) {
   const body = await readBody(request, 1024);
   if (!body) return json({ error: "format" }, 400);
   const out = await joinQueue(ctx, body);
+  if (out.status === 200) await observeIntegrity(ctx, request, "duel_queue", `${ctx.id}|${typeof body.invite === "string" ? body.invite : ""}`); // observe mode: never refuses
   return json(out.body, out.status);
 }
 

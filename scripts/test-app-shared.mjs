@@ -104,8 +104,8 @@ const DEV = { env: { ...baseEnv, DEV_BILLING: "1" }, host: LOCAL }; // test purc
 const buy = (token, sku, purchaseToken) => app("POST", "/api/app/billing/verify", token, { ...DEV, body: { sku, purchaseToken } });
 const refund = (purchaseToken) => hit("POST", "/api/app/billing/rtdn", { ...DEV, body: { voided: [{ purchaseToken }] } });
 
-// tut_never: a tutorial nobody solves here, so the "every tutorial contract" achievement (25 coins) stays out of these totals
-for (const [id, mode, difficulty, size] of [["tut1", "tutorial", "Tutorial", 5], ["tut_never", "tutorial", "Tutorial", 5], ["e1", "story", "Easy", 7], ["e2", "story", "Easy", 7], ["m1", "classic", "Medium", 8]]) d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size) VALUES (?, ?, ?, ?)").run(id, mode, difficulty, size);
+// tut_never: a tutorial nobody solves here, so the "every tutorial contract" achievement (25 coins) stays out of these totals; a tutorial solve pays nothing, so x1 (Expert, 25) is the coin source
+for (const [id, mode, difficulty, size] of [["tut1", "tutorial", "Tutorial", 5], ["x1", "story", "Expert", 10], ["tut_never", "tutorial", "Tutorial", 5], ["e1", "story", "Easy", 7], ["e2", "story", "Easy", 7], ["m1", "classic", "Medium", 8]]) d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size) VALUES (?, ?, ?, ?)").run(id, mode, difficulty, size);
 
 // a community puzzle the server accepts: a shipped case, its clues reduced to "was in <room>" (as scripts/test-hardening.mjs does)
 const caseDir = fs.existsSync(path.join(ROOT, "engine", "puzzles")) ? path.join(ROOT, "engine", "puzzles") : path.join(ROOT, "src", "puzzles");
@@ -248,13 +248,13 @@ let appPuzzle = "";
 {
   section();
   const g = await guest(), G = g.account.id;
-  await sync(g.token, [solveEv("tut1")]);
+  await sync(g.token, [solveEv("x1")]);
   eq("a guest must sign in for everything these endpoints keep", [await answer(app("GET", "/api/progress", g.token)), await answer(app("PUT", "/api/progress", g.token, { body: { progress: PROGRESS } })), await answer(app("GET", "/api/username?name=Guest_1", g.token)), await answer(app("PUT", "/api/username", g.token, { body: { name: "Guest_1" } })), await answer(app("PUT", "/api/avatar", g.token, { body: { avatar: "" } })),
     await answer(app("POST", "/api/community", g.token, { body: puzzle("A Guest's") })), await answer(app("PUT", `/api/community/${webPuzzle}/rate`, g.token, { body: { stars: 1 } })), await answer(app("DELETE", `/api/community/${webPuzzle}`, g.token))],
   ["403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required"]);
   const before = one("SELECT plays FROM puzzles WHERE id = ?", webPuzzle).plays;
   eq("a guest sees what any visitor sees, and a play counts by the phone's own id, not the account", [(await app("GET", "/api/community", g.token)).body.puzzles.some((p) => p.mine), (await app("GET", `/api/community/${webPuzzle}`, g.token)).body.myRating, (await app("POST", `/api/community/${webPuzzle}/play`, g.token, { body: { player: "guest-phone-install-0001" } })).body.plays - before, await answer(app("POST", `/api/community/${webPuzzle}/play`, g.token, { body: {} })), await status(app("POST", "/api/report", g.token, { body: { kind: "error", message: "guest boom" } }))], [false, 0, 1, "400 format", 204]);
-  eq("nothing was kept for the guest outside the app's own tables", [[...kv.keys()].filter((k) => k.includes(G)), named(d1.raw, G).filter((t) => !["accounts", "wallets", "devices", "ledger", "solves", "quest_state", "account_seen"].includes(t))], [[], []]);
+  eq("nothing was kept for the guest outside the app's own tables", [[...kv.keys()].filter((k) => k.includes(G)), named(d1.raw, G).filter((t) => !["accounts", "wallets", "devices", "ledger", "solves", "quest_state", "account_seen", "achievements"].includes(t))], [[], []]);
 }
 
 /* ───────────── deleting an account from the app: everything that names it goes ───────────── */
@@ -263,7 +263,7 @@ let appPuzzle = "";
   const SUB = "9060001", A = `google:${SUB}`, LINKED = "9060002";
   // a player who started as a guest, signed in, plays on two phones and on the website, and has bought things
   const g = await guest(), G = g.account.id;
-  await sync(g.token, [solveEv("tut1"), solveEv("e1")]);
+  await sync(g.token, [solveEv("x1"), solveEv("e1")]);
   await app("POST", "/api/app/streak/claim", g.token, { body: { date: today() } });
   const p1 = await phone(SUB, { token: g.token }), p2 = await phone(SUB), cookie = await cookieFor(A);
   await sync(p1.token, [solveEv("m1"), { eventId: uid(), type: "hint_use", caseId: "m1" }]);
@@ -335,9 +335,9 @@ let appPuzzle = "";
 {
   section();
   const g = await guest(), G = g.account.id, bystander = await guest();
-  await sync(g.token, [solveEv("tut1"), solveEv("e1"), { eventId: uid(), type: "hint_use", caseId: "e1" }]);
+  await sync(g.token, [solveEv("x1"), solveEv("e1"), { eventId: uid(), type: "hint_use", caseId: "e1" }]);
   await app("POST", "/api/app/streak/claim", g.token, { body: { date: today() } });
-  await sync(bystander.token, [solveEv("tut1")]);
+  await sync(bystander.token, [solveEv("x1")]);
   eq("(the guest has a wallet, contracts, a pack and a phone)", [coins(G), named(d1.raw, G).length > 6], [35, true]);
   eq("a guest cannot be deleted from the website's door (it has no cookie there)", [await answer(web("DELETE", "/api/account", undefined, { token: g.token })), await answer(hit("DELETE", "/api/account", { token: g.token })), coins(G)], ["401 auth", "403 origin", 35]);
   const del = await app("DELETE", "/api/account", g.token);
@@ -380,7 +380,7 @@ let appPuzzle = "";
 {
   section();
   const g = await guest(), G = g.account.id, f = await phone("9090001"), F = "google:9090001";
-  for (const p of [g, f]) await sync(p.token, [solveEv("tut1"), solveEv("e1")]);
+  for (const p of [g, f]) await sync(p.token, [solveEv("x1"), solveEv("e1")]);
   await app("PUT", "/api/progress", f.token, { body: { progress: PROGRESS } });
   let failing = true;
   // the database fails on the erasing batch (the only one here with that many statements)

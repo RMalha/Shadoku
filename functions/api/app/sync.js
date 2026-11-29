@@ -12,6 +12,7 @@ import { json } from "../../_lib/auth.js";
 import { readBody } from "../../_lib/db.js";
 import { appContext } from "../../_lib/app/context.js";
 import { runSync } from "../../_lib/app/earn.js";
+import { observeIntegrity, syncRef } from "../../_lib/app/integrity_observe.js";
 
 export async function onRequestPost({ request, env }) {
   const ctx = await appContext(request, env, { write: true, rate: { name: "app-sync", max: 120, windowSec: 600 } });
@@ -19,5 +20,7 @@ export async function onRequestPost({ request, env }) {
   const body = await readBody(request, 256 * 1024);
   if (!body) return json({ error: "format" }, 400);
   const out = await runSync(ctx, body);
+  const ref = syncRef(body); // Play Integrity, observe mode: only a batch that carries a reward; nothing is ever refused
+  if (ref && out.status === 200) await observeIntegrity(ctx, request, "sync", ref);
   return json(out.body, out.status);
 }

@@ -69,7 +69,7 @@ const done = (body) => body.achievements.filter((a) => a.done).map((a) => a.id);
   env = envOf(old);
   const g = await guest();
   const r = await sync(g, [solveEv("tut1"), solveEv("tut2"), solveEv("ve1"), { eventId: uid(), type: "avatar_created" }]);
-  eq("before 0006: solves pay as always and unlock nothing; the avatar event waits", [r.body.results.map((x) => `${x.result}${x.unlocked ? "+" : ""}`), r.body.state.coins], [["ok", "ok", "ok", "deferred"], 55]);
+  eq("before 0006: solves pay as always and unlock nothing; the avatar event waits", [r.body.results.map((x) => `${x.result}${x.unlocked ? "+" : ""}`), r.body.state.coins], [["ok", "ok", "ok", "deferred"], 5]);
   eq("…the list answers 503 schema, the hideout still works", [answer(await quiet(() => app("GET", "/api/app/achievements", g.token))), answer(await app("PUT", "/api/app/hideout", g.token, { layout: [{ item: "CHAIR", x: 0, y: 0 }], version: 0 }))], ["503 schema", 200]);
 }
 
@@ -107,9 +107,9 @@ const holds = (id) => rows("SELECT item_id FROM inventory WHERE account_id = ? A
 const A = await guest(), AID = A.account.id;
 {
   const r1 = await sync(A, [solveEv("tut1")]);
-  eq("one tutorial of two: nothing yet", [r1.body.results[0].unlocked, coins(AID)], [undefined, 25]);
+  eq("one tutorial of two: nothing yet", [r1.body.results[0].unlocked, coins(AID)], [undefined, 0]);
   const r2 = await sync(A, [solveEv("tut2")]);
-  eq("the last tutorial: the permit and 25 coins, in the event's answer", [unl(r2.body.results[0]), r2.body.results[0].unlocked[0].reward, coins(AID), holds(AID)], [["tutorial:1"], { items: ["ASSASSIN_PERMIT"], coins: 25 }, 75, ["ASSASSIN_PERMIT"]]);
+  eq("the last tutorial: the permit and 25 coins, in the event's answer", [unl(r2.body.results[0]), r2.body.results[0].unlocked[0].reward, coins(AID), holds(AID)], [["tutorial:1"], { items: ["ASSASSIN_PERMIT"], coins: 25 }, 25, ["ASSASSIN_PERMIT"]]);
   eq("…a tutorial is not a contract for the counted ladders", rows("SELECT achievement FROM achievements WHERE account_id = ?", AID).map((r) => r.achievement), ["tutorial"]);
   const r3 = await sync(A, [solveEv("ve1", { hints: 2 })]);
   eq("the first contract: Paper, and Paper for its difficulty, not for no hints (it used two)", unl(r3.body.results[0]), ["contracts:1", "contracts_very_easy:1"]);

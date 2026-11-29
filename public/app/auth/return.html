@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The page that hands a GitHub sign-in to the Android app (architecture section 5; functions/_lib/app/handoff.js). The website's
+     GitHub callback, started by the app in a Chrome Custom Tab, sends the tab here with ?code=<60-second one-time code> (or
+     ?error=<why>). This address is an App Link of net.shadoku.app: when Chrome hands it to the app, this page is never seen.
+     When it does not, the "Return to Shadoku" button opens the app with the same address (an intent: link for that package).
+     A page of its own, not the site's React app: it must load at once in the tab, and the service worker leaves /app/* alone. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Shadoku</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root { --bg: #141419; --ink: #F5F0E6; --dim: #A8A196; --gold: #D9B45A; --gold-ink: #141419; }
+  html, body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); }
+  body { font-family: Barlow, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px 16px; box-sizing: border-box; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  img { width: 72px; height: 72px; }
+  h1 { font-family: 'Special Elite', Barlow, system-ui, sans-serif; font-weight: 400; font-size: 26px; line-height: 1.25; margin: 16px 0 8px; }
+  p { font-size: 17px; line-height: 1.45; color: var(--dim); margin: 0 0 24px; }
+  a.btn { display: inline-block; min-width: 220px; padding: 14px 24px; border-radius: 10px; background: var(--gold); color: var(--gold-ink); font-weight: 700; font-size: 18px; text-decoration: none; }
+  a.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .note { font-size: 14px; margin-top: 24px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="">
+  <h1 id="title">Return to Shadoku</h1>
+  <p id="lead"></p>
+  <a class="btn" id="back" href="#" hidden>Return to Shadoku</a>
+  <p class="note" id="note" hidden></p>
+</main>
+<script src="/app/auth/return.js"></script>
+</body>
+</html>

@@ -218,6 +218,7 @@ export async function snapshot(ctx) {
     d.prepare("SELECT COUNT(*) AS n FROM shop_refreshes WHERE account_id = ? AND day = ? AND how = 'free'").bind(id, day),
     d.prepare("SELECT COUNT(*) AS n FROM ad_tickets WHERE account_id = ? AND placement = 'shop_refresh' AND paid_at IS NOT NULL AND used_at IS NULL").bind(id),
     d.prepare("SELECT o.pack_id, COUNT(*) AS n, (SELECT p.dry FROM pack_opens p WHERE p.account_id = o.account_id AND p.pack_id = o.pack_id ORDER BY p.seq DESC LIMIT 1) AS dry FROM pack_opens o WHERE o.account_id = ? GROUP BY o.pack_id").bind(id),
+    d.prepare("SELECT COUNT(*) AS n FROM ledger WHERE account_id = ? AND currency = 'coin' AND reason = 'infinite' AND day = ?").bind(id, day),
   ])).slice(deal.length);
   const wallet = r[0].results[0] || { coins: 0, hints: 0, version: 0 };
   const streak = r[3].results[0] || { current: 0, best: 0, last_date: "", cycle_day: 0 };
@@ -253,14 +254,16 @@ export async function snapshot(ctx) {
     // the Legendary timer, per kind of pack: packs opened in a row with no Legendary card (GET /shop: odds.legendaryTimer.every is the row that pays)
     packsSinceLegendary: Object.fromEntries(r[12].results.map((o) => [o.pack_id, o.dry])),
     social: Object.fromEntries(SOCIAL_NETWORKS.map((n) => [n, visits.get(n) || "new"])),
+    // Infinite solves that still pay today (infinite.js): the first few of a day pay the difficulty's rate, the rest 0
+    infinite: { paidPerDay: cfg.infinite_paid_per_day, paidLeft: Math.max(0, cfg.infinite_paid_per_day - r[13].results[0].n) },
   };
 }
 
 /* ───────────── deleting an account (architecture 4.11) ───────────── */
 // every table whose rows name an account and go with it
-// (hideouts and hideout_rooms: migration 0005, achievements: 0006, the 1v1's duel_*: 0008; a table not applied yet is skipped)
+// (hideouts and hideout_rooms: migration 0005, achievements: 0006, the 1v1's duel_*: 0008, Infinite's infinite_*: 0010, push_log: 0013; a table not applied yet is skipped)
 const ERASED = ["wallets", "ledger", "inventory", "entitlements", "ad_tickets", "ad_rewards", "solves", "quest_state", "streaks", "social_visits", "flags", "pack_opens", "card_merges", "hint_uses", "shop_refreshes", "devices", "identities", "hideouts", "hideout_rooms", "achievements",
-  "duel_ratings", "duel_queue", "duel_dealt", "duel_recordings", "duel_invites"];
+  "duel_ratings", "duel_queue", "duel_dealt", "duel_recordings", "duel_invites", "infinite_served", "infinite_draws", "push_log"];
 // The 1v1's rows that name the account in another column. An invitation TO the account goes. A match is also the opponent's:
 // it stays, with "erased" in the account's place (the opponent keeps its result and its rating change; a match still being
 // played goes to the opponent, who is the only one left asking).

@@ -90,7 +90,7 @@ for (const [id, [mode, difficulty, size]] of Object.entries(CASES)) d1.raw.prepa
 d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size, active) VALUES ('retired', 'story', 'Expert', 10, 0)").run();
 // a tutorial nobody solves here, so the "every tutorial contract" achievement (25 coins) stays out of these totals (scripts/test-app-achievements.mjs tests it)
 d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size) VALUES ('tut_never', 'tutorial', 'Tutorial', 5)").run();
-const REWARD_OF = (id) => (CASES[id][0] === "tutorial" ? 25 : eco.REWARDS[eco.difficultyKey(CASES[id][1])]);
+const REWARD_OF = (id) => (CASES[id][0] === "tutorial" ? 0 : eco.REWARDS[eco.difficultyKey(CASES[id][1])]);
 // test goods beside the seeded ones. Each cosmetic here is alone on its shelf (group and rarity), so it is always "of the day";
 // mask_a and mask_b share one shelf, priced by rarity.
 const ITEMS = [ // id, kind, rarity, price_coins, sku, data, active, starts, ends
@@ -105,7 +105,7 @@ for (const it of ITEMS) d1.raw.prepare("INSERT INTO items (id, kind, rarity, pri
 setConfig("daily_quests", 50); setConfig("weekly_quests", 50);
 
 /* ───────────── the brief's numbers and the calendar ───────────── */
-eq("solve rewards are the brief's", eco.REWARDS, { tutorial: 25, very_easy: 5, easy: 10, medium: 15, hard: 20, expert: 25 });
+eq("solve rewards are the brief's", eco.REWARDS, { tutorial: 0, very_easy: 5, easy: 10, medium: 15, hard: 20, expert: 25 });
 eq("an ad pays 5, three a day", [eco.AD_COIN_REWARD, eco.CONFIG_DEFAULTS.ad_coins_per_day], [5, 3]);
 eq("a social visit pays 25, on three networks", [eco.SOCIAL_REWARD, eco.SOCIAL_NETWORKS.length], [25, 3]);
 eq("the brief's example quests are seeded with the brief's numbers", rows("SELECT id, period, kind, target, reward FROM quest_defs WHERE id IN ('d_expert1', 'd_nohint2', 'd_pack1', 'd_solve2', 'd_solve5', 'w_nohint5', 'w_props8', 'w_solve20') ORDER BY id").map((q) => `${q.id}:${q.period}:${q.kind}:${q.target}:${q.reward}`), [
@@ -158,21 +158,21 @@ eq("a deal is the same on every call and never deals a quest twice", (() => { co
   const lie = { reward: 9999, coins: 9999, delta: 9999, amount: 9999, difficulty: "expert", mode: "tutorial", paid: 9999 };
   const batch = ["tut1", "ve1", "e1", "m1", "h1", "x1"].map((c) => solveEv(c, lie));
   const r1 = await sync(A, batch, { coins: 5000, state: { coins: 5000 }, wallet: { coins: 5000 } });
-  eq("each case pays its own difficulty, whatever the event claims", r1.body.results.map((x) => x.reward), [25, 5, 10, 15, 20, 25]);
-  eq("balance after six solves", [coins(A), r1.body.state.coins], [100, 100]);
-  eq("the same batch again changes nothing", [results(await sync(A, batch)), coins(A)], ["duplicate,duplicate,duplicate,duplicate,duplicate,duplicate", 100]);
-  eq("the same cases under new event ids pay nothing", [results(await sync(A, ["tut1", "x1"].map((c) => solveEv(c)))), coins(A)], ["duplicate,duplicate", 100]);
-  eq("one batch naming a case five times pays it once", [results(await sync(A, Array.from({ length: 5 }, () => solveEv("tut2")))), coins(A)], ["ok,duplicate,duplicate,duplicate,duplicate", 125]);
+  eq("each case pays its own difficulty, whatever the event claims", r1.body.results.map((x) => x.reward), [0, 5, 10, 15, 20, 25]);
+  eq("balance after six solves", [coins(A), r1.body.state.coins], [75, 75]);
+  eq("the same batch again changes nothing", [results(await sync(A, batch)), coins(A)], ["duplicate,duplicate,duplicate,duplicate,duplicate,duplicate", 75]);
+  eq("the same cases under new event ids pay nothing", [results(await sync(A, ["tut1", "x1"].map((c) => solveEv(c)))), coins(A)], ["duplicate,duplicate", 75]);
+  eq("one batch naming a case five times pays it once", [results(await sync(A, Array.from({ length: 5 }, () => solveEv("tut2")))), coins(A)], ["ok,duplicate,duplicate,duplicate,duplicate", 75]);
   const both = await atOnce([() => sync(A, [solveEv("e2")]), () => sync(A, [solveEv("e2")])]);
-  eq("two syncs racing on one case pay once", [both.map(results).sort().join(), coins(A)], ["duplicate,ok", 135]);
+  eq("two syncs racing on one case pay once", [both.map(results).sort().join(), coins(A)], ["duplicate,ok", 85]);
   const odd = await sync(A, [solveEv("nope"), solveEv("retired"), solveEv("../x"), solveEv("e3", { seconds: -5 }), solveEv("e3", { seconds: 1.5 }), solveEv("e3", { hints: "0" }), { type: "solve", caseId: "e3" }, { eventId: uid(), type: "mint", coins: 500 }, null, "solve", [1], solveEv("e3", { eventId: "x" })]);
   eq("unknown cases, bad shapes and unknown types are refused", odd.body.results.map((x) => x.reason), ["unknown_case", "unknown_case", "format", "format", "format", "format", "format", "type", "format", "format", "format", "format"]);
-  eq("…and pay nothing", coins(A), 135);
-  eq("one ledger line per paid case", one("SELECT COUNT(*) AS n, SUM(delta) AS s FROM ledger WHERE account_id = ? AND reason = 'solve'", A), { n: 8, s: 135 });
+  eq("…and pay nothing", coins(A), 85);
+  eq("one ledger line per paid case", one("SELECT COUNT(*) AS n, SUM(delta) AS s FROM ledger WHERE account_id = ? AND reason = 'solve'", A), { n: 6, s: 85 });
   const many = await sync(A, Array.from({ length: 30 }, (_, i) => solveEv(`e${10 + i}`)));
-  eq("a sync handles 25 events and defers the rest", [many.body.results.filter((x) => x.result === "ok").length, many.body.results.filter((x) => x.result === "deferred").length, coins(A)], [25, 5, 385]);
+  eq("a sync handles 25 events and defers the rest", [many.body.results.filter((x) => x.result === "ok").length, many.body.results.filter((x) => x.result === "deferred").length, coins(A)], [25, 5, 335]);
   const hist = await call("GET /wallet", { as: A });
-  eq("the history is the ledger, newest first", [hist.body.history.length, hist.body.history[0].reason, hist.body.history[0].balance], [33, "solve", 385]);
+  eq("the history is the ledger, newest first", [hist.body.history.length, hist.body.history[0].reason, hist.body.history[0].balance], [31, "solve", 335]);
 }
 
 /* ───────────── dailies: the weekday plan, released dates only ───────────── */
@@ -205,8 +205,8 @@ eq("a deal is the same on every call and never deals a quest twice", (() => { co
   let paid = 0;
   for (let i = 0; i < 3; i++) paid += (await sync(A, Array.from({ length: 20 }, (_, j) => solveEv(`e${1 + i * 20 + j}`)))).body.results.filter((x) => x.result === "ok" && x.reward === 10).length;
   const more = await sync(A, ["tut1", "tut2", "x1", "x2", "h1", "m1", "ve1"].map((c) => solveEv(c)));
-  eq("67 first solves in one day all pay", [paid, results(more), coins(A), one("SELECT COUNT(DISTINCT day) AS n FROM ledger WHERE account_id = ?", A).n], [60, "ok,ok,ok,ok,ok,ok,ok", 740, 1]);
-  eq("no result is ever capped, and the state owes nothing", [rows("SELECT COUNT(*) AS n FROM solves WHERE account_id = ? AND paid = 0", A)[0].n, "owed" in more.body.state], [0, false]);
+  eq("67 first solves in one day all pay", [paid, results(more), coins(A), one("SELECT COUNT(DISTINCT day) AS n FROM ledger WHERE account_id = ?", A).n], [60, "ok,ok,ok,ok,ok,ok,ok", 690, 1]);
+  eq("no result is ever capped, and the state owes nothing", [rows("SELECT COUNT(*) AS n FROM solves WHERE account_id = ? AND paid = 0 AND case_id NOT IN ('tut1', 'tut2')", A)[0].n, "owed" in more.body.state], [0, false]);
   dropConfig("daily_earn_cap");
 }
 
@@ -784,6 +784,18 @@ eq("a deal is the same on every call and never deals a quest twice", (() => { co
   const k1 = await verify(N, "noob_kit", "dev.noob_kit.token0001");
   eq("the Noob Kit", [k1.status, k1.body.granted, wallet(N), inv(N), k1.body.state.entitlements], [200, { coins: 500, hints: 15, entitlements: [], inventory: { pack_bronze: 1, pack_silver: 1, pack_gold: 1 } }, { coins: 500, hints: 15 }, ["pack_bronze:1", "pack_gold:2", "pack_silver:1"], ["once:noob_kit"]]);
   eq("a second kit is refused before anything is consumed", [(await verify(N, "noob_kit", "dev.noob_kit.token0002")).body.error, wallet(N), one("SELECT COUNT(*) AS n FROM purchases WHERE account_id = ?", N).n], ["owned", { coins: 500, hints: 15 }, 1]);
+
+  // Belgium (the author, 2026-11-28): no packs and no kit, for coins or money; the Netherlands is not gated
+  const BE = { headers: { "cf-ipcountry": "BE" } }, NL = { headers: { "cf-ipcountry": "NL" } }, BEL = "google:belgian";
+  await grant(BEL, 1000);
+  const shopIn = async (opt) => (await call("GET /shop", { as: BEL, ...opt })).body;
+  const inBE = await shopIn(BE), inNL = await shopIn(NL), anywhere = await shopIn({});
+  eq("Belgium: the shop lists no pack and no kit, and says so", [inBE.items.some((i) => i.kind === "pack"), inBE.items.some((i) => i.id === "noob_kit"), inBE.gate], [false, false, { packs: true }]);
+  eq("the Netherlands and an unknown country are not gated", [inNL.items.some((i) => i.kind === "pack"), inNL.items.some((i) => i.id === "noob_kit"), inNL.gate, anywhere.items.some((i) => i.kind === "pack"), anywhere.gate], [true, true, undefined, true, undefined]);
+  eq("Belgium: a pack is refused for coins and costs nothing", [(await call("POST /shop/buy", { as: BEL, body: { itemId: "pack_bronze", requestId: uid() }, ...BE })).body.error, wallet(BEL).coins], ["not_in_country", 1000]);
+  eq("Belgium: the kit is refused before anything is read from Play or consumed", [(await verify(BEL, "noob_kit", "dev.noob_kit.belgium01", { ...dev, ...BE })).body.error, one("SELECT COUNT(*) AS n FROM purchases WHERE account_id = ?", BEL).n], ["not_in_country", 0]);
+  eq("Belgium: a coin pack is still sold", (await verify(BEL, "coins_100", "dev.coins_100.belgium02", { ...dev, ...BE })).status, 200);
+  eq("the Netherlands: a pack is sold for coins", (await call("POST /shop/buy", { as: BEL, body: { itemId: "pack_bronze", requestId: uid() }, ...NL })).status, 200);
   const N2 = "google:noob2";
   const kits = await atOnce([() => verify(N2, "noob_kit", "dev.noob_kit.raceA001"), () => verify(N2, "noob_kit", "dev.noob_kit.raceB001")]);
   eq("two kits bought at once: one", [kits.map((r) => r.status).sort().join(), wallet(N2), inv(N2)], ["200,409", { coins: 500, hints: 15 }, ["pack_bronze:1", "pack_gold:1", "pack_silver:1"]]);
@@ -838,7 +850,7 @@ eq("a deal is the same on every call and never deals a quest twice", (() => { co
   ok("…and ledger.js does", writes.test(fs.readFileSync(path.join(ROOT, "functions", "_lib", "app", "ledger.js"), "utf8")));
   const handlers = files.filter((f) => f.includes(path.join("api", "app")));
   eq("every app endpoint goes through appContext, or is one of the two verified callbacks", handlers.filter((f) => !/app(Context|Door)\(/.test(fs.readFileSync(f, "utf8"))).map((f) => path.basename(f)).sort(), ["rtdn.js", "ssv.js"]);
-  eq("…and only the sign-in endpoints have no session to check (appDoor)", handlers.filter((f) => /appDoor\(/.test(fs.readFileSync(f, "utf8"))).map((f) => path.relative(path.join(ROOT, "functions", "api", "app"), f).replaceAll(path.sep, "/")).sort(), ["auth/dev.js", "auth/google.js", "auth/guest.js", "auth/refresh.js"]);
+  eq("…and only the sign-in endpoints have no session to check (appDoor)", handlers.filter((f) => /appDoor\(/.test(fs.readFileSync(f, "utf8"))).map((f) => path.relative(path.join(ROOT, "functions", "api", "app"), f).replaceAll(path.sep, "/")).sort(), ["auth/dev.js", "auth/github.js", "auth/google.js", "auth/guest.js", "auth/pgs.js", "auth/refresh.js"]);
 }
 
 /* ───────────── a hostile client, at random: the books always balance ───────────── */

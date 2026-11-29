@@ -44,7 +44,7 @@
  *          (x .. x + size - 1, y .. y + size - 1); every tile of every room stays in BOARD_MIN..BOARD_MAX (-64..64).
  *   grow   the corner the room grows toward (GROW_DIRS): "se" right and down (room 1, and every room before 0007), "sw" left
  *          and down, "ne" right and up, "nw" left and up. A step keeps the opposite corner: x goes down by 1 for sw / nw,
- *          y for ne / nw, and the room's layout and edges shift by the same step in room coordinates, so nothing moves on the
+ *          y for ne / nw, and the room's layout, edges and floor tiles shift by the same step in room coordinates, so nothing moves on the
  *          board (growStatements; the version goes up, since a copy from before has the old coordinates). A room moves only
  *          that way (trigger hideout_room_stays_put).
  *   A bought room (4 x 4) goes where the player puts it, on any side: on the board, overlapping no room and sharing at least
@@ -57,7 +57,10 @@
  *   name   "" (the app shows "Room N") or at most NAME_MAX (24) characters, trimmed, no control characters, and nothing the
  *          Codename word filter blocks (functions/_lib/codename: 400 bad_name { reason: "blocked" }; its "reserved" is allowed here)
  *   floor  one of FLOORS: the board's floor patterns (src/ShadokuArt.jsx FLOORS, drawn by FloorDefs as `skf-<id>`); "parquet"
- *          by default (the app's floor until now). "water" is left out: nobody stands on it.
+ *          by default (the app's floor until now). "water" is left out: nobody stands on it. It is the room's base floor:
+ *   tiles  the tiles that show another floor (the author, 2026-11-28; migrations/0012): a JSON array of { x, y, floor } in the
+ *          room's own coordinates (0 <= x, y < size), floor one of FLOORS, no tile twice; stored sorted (y, x), at most 16 KB.
+ *          Free (no item). They shift with the layout and the edges when the room grows toward the left or up.
  *
  * EDGE FORMAT (one room's walls, windows and doors; free for now, no item needed): a JSON array of
  *   { x, y, side, kind }
@@ -100,6 +103,7 @@ export const FLOOR_DEFAULT = "parquet";
 export const EDGE_KINDS = Object.freeze(["wall", "window", "door"]);
 export const EDGE_SIDES = Object.freeze(["left", "top"]);
 export const EDGES_MAX_BYTES = 16384;
+export const TILES_MAX_BYTES = 16384;
 /** The corners a room grows toward: se right and down (room 1, and every room before 0007), sw left and down, ne right and up, nw left and up. */
 export const GROW_DIRS = Object.freeze(["se", "sw", "ne", "nw"]);
 
@@ -108,7 +112,7 @@ async function ready(d) {
   if (tableSeen) return true;
   const row = await d.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name IN ('hideouts', 'hideout_rooms', 'hideout_sizes', 'hideout_settings')").first();
   if (!row || row.n !== 4) return false;
-  try { await d.prepare("SELECT x, y, grow, name, floor, edges FROM hideout_rooms LIMIT 0").all(); } catch { return false; } // 0007 not applied
+  try { await d.prepare("SELECT x, y, grow, name, floor, edges, tiles FROM hideout_rooms LIMIT 0").all(); } catch { return false; } // 0007 or 0012 not applied
   tableSeen = true;
   return tableSeen;
 }
@@ -199,6 +203,28 @@ export function checkEdges(edges, size) {
   return { edges: out };
 }
 
+/**
+ * One room's floor tiles as sent → { tiles (normalised, sorted by y then x) } or { error, ...where }. `size`: the room's side. Pure.
+ * 400 format | bad_floor { floors } | out_of_bounds | duplicate_tile.
+ */
+export function checkTiles(tiles, size) {
+  if (!Array.isArray(tiles)) return { error: "format" };
+  if (tiles.length > size * size) return { error: "too_many", max: size * size };
+  const seen = new Map(), out = [];
+  for (let i = 0; i < tiles.length; i++) {
+    const t = tiles[i];
+    if (!t || typeof t !== "object" || Array.isArray(t) || !Number.isInteger(t.x) || !Number.isInteger(t.y)) return { error: "format", index: i };
+    if (typeof t.floor !== "string" || !FLOORS.includes(t.floor)) return { error: "bad_floor", index: i, floors: FLOORS };
+    if (t.x < 0 || t.y < 0 || t.x >= size || t.y >= size) return { error: "out_of_bounds", index: i };
+    const k = t.y * HIDEOUT_MAX + t.x;
+    if (seen.has(k)) return { error: "duplicate_tile", index: i, with: seen.get(k) };
+    seen.set(k, i);
+    out.push({ x: t.x, y: t.y, floor: t.floor });
+  }
+  out.sort((p, q) => p.y - q.y || p.x - q.x);
+  return { tiles: out };
+}
+
 /** Which room keeps each shared edge: Map edgeKey (board) → { owner, other } (the newer room keeps it). */
 function sharedOwners(rooms) {
   const out = new Map();
@@ -238,13 +264,13 @@ const roomOf = (body) => (body.room === undefined ? 1 : intIn(body.room, 1, 1000
 /** → the account's rooms, in order, room 1 always there (the empty 4 x 4 when it has no row yet), its hideout row, the settings and the step prices. */
 async function read(d, id) {
   const r = await d.batch([
-    d.prepare("SELECT room, size, layout, version, updated, x, y, grow, name, floor, edges FROM hideout_rooms WHERE account_id = ? ORDER BY room").bind(id),
+    d.prepare("SELECT room, size, layout, version, updated, x, y, grow, name, floor, edges, tiles FROM hideout_rooms WHERE account_id = ? ORDER BY room").bind(id),
     d.prepare("SELECT public, updated FROM hideouts WHERE account_id = ?").bind(id),
     d.prepare("SELECT k, v FROM hideout_settings"),
     d.prepare("SELECT size, price_coins FROM hideout_sizes"),
   ]);
-  const rooms = r[0].results.map((x) => ({ ...x, placements: parse(x.layout), edgeList: parse(x.edges).filter((e) => e && typeof e === "object") }));
-  if (!rooms.length || rooms[0].room !== 1) rooms.unshift({ room: 1, size: HIDEOUT_START, layout: "[]", placements: [], version: 0, updated: 0, x: 0, y: 0, grow: "se", name: "", floor: FLOOR_DEFAULT, edges: "[]", edgeList: [] });
+  const rooms = r[0].results.map((x) => ({ ...x, placements: parse(x.layout), edgeList: parse(x.edges).filter((e) => e && typeof e === "object"), tileList: parse(x.tiles).filter((t) => t && typeof t === "object") }));
+  if (!rooms.length || rooms[0].room !== 1) rooms.unshift({ room: 1, size: HIDEOUT_START, layout: "[]", placements: [], version: 0, updated: 0, x: 0, y: 0, grow: "se", name: "", floor: FLOOR_DEFAULT, edges: "[]", edgeList: [], tiles: "[]", tileList: [] });
   const settings = { ...HIDEOUT_SETTINGS };
   for (const row of r[2].results) if (Object.hasOwn(settings, row.k)) settings[row.k] = row.v;
   return { rooms, hideout: r[1].results[0] || { public: 0, updated: 0 }, settings, prices: new Map(r[3].results.map((x) => [x.size, x.price_coins])) };
@@ -282,7 +308,7 @@ async function view(ctx) {
       used.set(keyOf(p), n);
       if (n <= (held.get(keyOf(p)) || 0)) layout.push(p); else removed.push({ room: r.room, ...p });
     }
-    return { room: r.room, size: r.size, x: r.x, y: r.y, grow: r.grow, name: r.name, floor: r.floor, edges: ownEdges(r, owners), layout, version: r.version, updated: r.updated, next: nextOf(r.size, prices) };
+    return { room: r.room, size: r.size, x: r.x, y: r.y, grow: r.grow, name: r.name, floor: r.floor, tiles: r.tileList, edges: ownEdges(r, owners), layout, version: r.version, updated: r.updated, next: nextOf(r.size, prices) };
   });
   return {
     rooms: out,
@@ -300,18 +326,18 @@ async function view(ctx) {
   };
 }
 
-/** GET /api/app/hideout → { status, body: { rooms: [{ room, size, x, y, name, floor, edges, layout, version, updated, next }], maxSize, maxRooms, board, floors, edgeKinds, nameMax, newRoom, starters, public, updated, removed? } } */
+/** GET /api/app/hideout → { status, body: { rooms: [{ room, size, x, y, name, floor, tiles, edges, layout, version, updated, next }], maxSize, maxRooms, board, floors, edgeKinds, nameMax, newRoom, starters, public, updated, removed? } } */
 export async function getHideout(ctx) {
   if (!(await ready(ctx.d))) return schema();
   return { status: 200, body: await view(ctx) };
 }
 
 /**
- * PUT /api/app/hideout { room?, version, layout?, name?, floor?, edges? } → { status, body: { ok, room, hideout, unlocked } }.
- * room: 1 when left out. Each of layout, name, floor and edges is saved when sent and left as it is when left out (an older
+ * PUT /api/app/hideout { room?, version, layout?, name?, floor?, tiles?, edges? } → { status, body: { ok, room, hideout, unlocked } }.
+ * room: 1 when left out. Each of layout, name, floor, tiles and edges is saved when sent and left as it is when left out (an older
  * app sends { room?, layout, version } and keeps working); at least one must be sent. Every save is +1 on the room's version.
  * 400 format | too_many | unknown_item | bad_shape | bad_tier | out_of_bounds | overlap (the layout);
- * 400 bad_name { max, reason? ("blocked": the word filter) } | bad_floor { floors } | bad_edge | duplicate_edge | edge_shared { index, room } | disconnected { rooms };
+ * 400 bad_name { max, reason? ("blocked": the word filter) } | bad_floor { floors } (the floor or a tile's) | duplicate_tile | bad_edge | duplicate_edge | edge_shared { index, room } | disconnected { rooms };
  * 404 no_room; 413 too_large { max }; 409 not_owned { item, tier, held, placed, elsewhere } | 409 stale { room, hideout }
  * (another save of the room came first, or, for a save with edges, another room's edges or size changed in between).
  */
@@ -320,7 +346,7 @@ export async function saveHideout(ctx, body) {
   if (!(await ready(d))) return schema();
   const version = intIn(body.version, 0, Number.MAX_SAFE_INTEGER), room = roomOf(body);
   const has = (k) => body[k] !== undefined;
-  if (version === null || room === null || !["layout", "name", "floor", "edges"].some(has)) return bad("format");
+  if (version === null || room === null || !["layout", "name", "floor", "tiles", "edges"].some(has)) return bad("format");
   if (has("layout") && !Array.isArray(body.layout)) return bad("format");
   const { rooms } = await read(d, id);
   const mine = rooms.find((r) => r.room === room);
@@ -358,6 +384,13 @@ export async function saveHideout(ctx, body) {
   if (has("floor")) {
     if (typeof body.floor !== "string" || !FLOORS.includes(body.floor)) return bad("bad_floor", { floors: FLOORS });
     sets.push("floor = ?"); setBinds.push(body.floor);
+  }
+  if (has("tiles")) {
+    const checked = checkTiles(body.tiles, mine.size);
+    if (checked.error) { const { error, ...where } = checked; return bad(error, where); }
+    const text = JSON.stringify(checked.tiles);
+    if (text.length > TILES_MAX_BYTES) return bad("too_large", { max: TILES_MAX_BYTES }, 413);
+    sets.push("tiles = ?"); setBinds.push(text);
   }
   const fingerprint = (list) => JSON.stringify(list.filter((r) => r.room !== room).map((r) => [r.room, r.size, r.edges]));
   if (has("edges")) {
@@ -415,7 +448,7 @@ function roomFreeSql(nx, ny, s, acc, self) {
  * The statements that make room `room` of the account `to` x `to`, only if it is `to - 1` now, the grown room stays on the board,
  * overlaps no other room and keeps out of the newest room's growing square (roomSpace), and `guard` holds (a ledger.js `when`
  * condition: the debit of this batch, or another source's own row). The room grows toward its `grow` corner: for "sw" / "nw"
- * x goes down by 1, for "ne" / "nw" y does, and its layout and edges shift by the same step in room coordinates (so nothing
+ * x goes down by 1, for "ne" / "nw" y does, and its layout, edges and floor tiles shift by the same step in room coordinates (so nothing
  * moves on the board) and its version goes up by 1 (a copy of the room from before is stale). The one place a room's size
  * changes: an achievement or a gift that grows a room calls this with its own guard (and should check roomSpace first: a
  * room that has no space simply does not grow). Room 1 gets its row here if it has none; another room must exist.
@@ -429,7 +462,7 @@ export function growStatements(d, { id, room = 1, to, now, guard }) {
   return [
     d.prepare(`INSERT INTO hideouts (account_id, updated) SELECT ?, ? WHERE ${guard.sql} ON CONFLICT (account_id) DO UPDATE SET updated = excluded.updated`).bind(id, now, ...guard.binds),
     d.prepare(`INSERT INTO hideout_rooms (account_id, room, updated) SELECT ?, 1, ? WHERE ? = 1 AND ${guard.sql} ON CONFLICT (account_id, room) DO NOTHING`).bind(id, now, room, ...guard.binds),
-    d.prepare(`UPDATE hideout_rooms SET size = ?, x = x - ${W}, y = y - ${N}, layout = ${shift("layout")}, edges = ${shift("edges")},
+    d.prepare(`UPDATE hideout_rooms SET size = ?, x = x - ${W}, y = y - ${N}, layout = ${shift("layout")}, edges = ${shift("edges")}, tiles = ${shift("tiles")},
       version = version + (grow <> 'se'), updated = ? WHERE account_id = ? AND room = ? AND size = ? AND ${free} AND ${guard.sql}`)
       .bind(to, now, id, room, to - 1, ...guard.binds),
   ];

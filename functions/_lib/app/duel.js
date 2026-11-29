@@ -23,6 +23,7 @@
  * Signed-in accounts only (architecture 5: a guest cannot play 1v1): a guest gets 403 "signin_required".
  * Until migration 0008 is applied every function here answers 503 "schema".
  */
+import { pushTo } from "./push.js";
 import { getRecord } from "../auth.js";
 import { db } from "../db.js";
 import { newOp, wrote } from "./ledger.js";
@@ -555,6 +556,8 @@ export async function createInvite(ctx, body) {
     d.prepare("SELECT * FROM duel_invites WHERE account_id = ? AND to_account = ? AND state = 'open'").bind(id, to),
   ]);
   const row = res[2].results[0];
+  // a new invitation is pushed to the invited player's phones (push.js: once per invitation, never fails the call, nothing without FCM set up)
+  if (row && wrote(res[1])) await pushTo(ctx, to, { kind: "duel_invite", ref: iid, args: [me.username || ""] });
   return row ? answer(200, { ok: true, ...(wrote(res[1]) ? {} : { duplicate: true }), invite: inviteOut(row, id, now) }) : answer(409, { error: "busy" });
 }
 

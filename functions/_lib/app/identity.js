@@ -8,13 +8,18 @@
  *            they already have there. Checked here against Google's public keys: signature (RS256), issuer, audience, expiry.
  *   dev      a test player by codename, as /api/auth/dev/login makes them (the account "dev:<name>"): only with DEV_LOGIN=1 and
  *            only on localhost, so never on a deployed site.
- *   pgs, github   not built yet (the Play Games plugin and the Custom Tab flow come with the Android sign-in phase): unconfigured.
+ *   pgs      a Play Games Services v2 server auth code (the phone's requestServerSideAccess, asked for with PGS_CLIENT_ID): exchanged
+ *            here at Google's token endpoint with PGS_CLIENT_SECRET, then Games API applications.verify for OUR game (PGS_APP_ID)
+ *            says whose it is: the player id. The account is "pgs:<playerId>". A code is good for one exchange.
+ *   github   a 60-second handoff code from the website's GitHub callback started by the app, with the PKCE verifier the phone
+ *            kept (handoff.js redeemHandoff). Needs the site's GitHub settings (GITHUB_CLIENT_ID / _SECRET) and migration 0009.
  *
  * @typedef {{ ok: true, provider: string, sub: string, name: string, avatar: string } | { ok: false, error: "unconfigured" | "invalid" | "upstream" }} Identity
  */
-import { USERNAME_RE } from "../auth.js";
+import { USERNAME_RE, providerConfigured } from "../auth.js";
 import { codenameIssue } from "../codename/index.js";
 import { clock } from "./context.js";
+import { redeemHandoff } from "./handoff.js";
 
 const GOOGLE_CERTS_URL = "https://www.googleapis.com/oauth2/v3/certs";
 const GOOGLE_ISSUERS = ["accounts.google.com", "https://accounts.google.com"];
@@ -85,6 +90,62 @@ export async function verifyGoogleIdToken(env, idToken) {
   return { ok: true, provider: "google", sub: claims.sub, name: clean(claims.name, 80), avatar: clean(claims.picture, 300) };
 }
 
+/* ───────────── Play Games ───────────── */
+const PGS_TOKEN_URL = "https://oauth2.googleapis.com/token";
+const GAMES_API = "https://games.googleapis.com/games/v1";
+const PGS_CODE_RE = /^[\x21-\x7e]{10,512}$/; // printable ASCII, no spaces
+const PGS_PLAYER_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
+/**
+ * A Play Games Services v2 server auth code → the player it was granted for. Three settings, all needed (else "unconfigured"):
+ * PGS_CLIENT_ID (the web OAuth client the phone names as serverClientId), PGS_CLIENT_SECRET (its secret) and PGS_APP_ID (the
+ * game's Play Games Services application id). Google answering "no" (a spent, expired or foreign code; a token for another
+ * game) is "invalid"; Google not answering is "upstream". The player's name and picture are a courtesy: never required.
+ * (`env.PGS_FETCH`, a function, is the tests' seam: a binding, never request data.)
+ * @returns {Promise<Identity>}
+ */
+export async function verifyPgsCode(env, code) {
+  if (!env.PGS_CLIENT_ID || !env.PGS_CLIENT_SECRET || !/^[0-9]{5,30}$/.test(env.PGS_APP_ID || "")) return no("unconfigured");
+  if (typeof code !== "string" || !PGS_CODE_RE.test(code)) return no("invalid");
+  const go = typeof env.PGS_FETCH === "function" ? env.PGS_FETCH : fetch;
+  let access;
+  try {
+    const res = await go(PGS_TOKEN_URL, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+      // an Android server auth code has no redirect address: Google expects it empty
+      body: new URLSearchParams({ code, client_id: env.PGS_CLIENT_ID, client_secret: env.PGS_CLIENT_SECRET, grant_type: "authorization_code", redirect_uri: "" }).toString(),
+    });
+    if (res.status >= 500) return no("upstream");
+    const token = await res.json().catch(() => ({}));
+    if (!res.ok || typeof token.access_token !== "string") return no("invalid");
+    access = token.access_token;
+  } catch { return no("upstream"); }
+  const auth = { headers: { Accept: "application/json", Authorization: `Bearer ${access}` } };
+  let player;
+  try { // whose token is it, for which game: Google's own answer, not anything the phone said
+    const res = await go(`${GAMES_API}/applications/${env.PGS_APP_ID}/verify`, auth);
+    if (res.status >= 500) return no("upstream");
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || typeof body.player_id !== "string" || !PGS_PLAYER_RE.test(body.player_id)) return no("invalid");
+    player = body.player_id;
+  } catch { return no("upstream"); }
+  let name = "", avatar = "";
+  try {
+    const res = await go(`${GAMES_API}/players/me`, auth);
+    const me = res.ok ? await res.json() : {};
+    if (me && me.playerId === player) { name = clean(me.displayName, 80); avatar = /^https:\/\//.test(me.avatarImageUrl || "") ? clean(me.avatarImageUrl, 300) : ""; }
+  } catch { /* the name is not needed */ }
+  return { ok: true, provider: "pgs", sub: player, name, avatar };
+}
+
+/* ───────────── GitHub, handed over by the website's callback ───────────── */
+/** { code, verifier } → who signed in on GitHub in the Custom Tab (handoff.js). @returns {Promise<Identity>} */
+async function verifyGithubHandoff(env, body) {
+  if (!providerConfigured(env, "github")) return no("unconfigured");
+  return redeemHandoff(env, "github", body);
+}
+
 const localhost = (request) => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(request.url).hostname);
 
 /** A test player, by codename: the same account /api/auth/dev/login signs a browser in to. @returns {Identity} */
@@ -94,7 +155,8 @@ function verifyDev(env, request, name) {
 }
 
 /**
- * → who `body` proves the caller to be, for `provider`: body.idToken (google), body.name (dev).
+ * → who `body` proves the caller to be, for `provider`: body.idToken (google), body.code (pgs), body.code + body.verifier
+ * (github), body.name (dev).
  * (`env.IDENTITY_VERIFIER`, an object, is the tests' seam for providers that are not built: bindings are never request data.)
  * @returns {Promise<Identity>}
  */
@@ -102,6 +164,8 @@ export async function verifyIdentity(env, request, provider, body) {
   let who;
   if (env.IDENTITY_VERIFIER && typeof env.IDENTITY_VERIFIER.verify === "function") who = await env.IDENTITY_VERIFIER.verify(provider, body);
   else if (provider === "google") who = await verifyGoogleIdToken(env, body.idToken);
+  else if (provider === "pgs") who = await verifyPgsCode(env, body.code);
+  else if (provider === "github") who = await verifyGithubHandoff(env, body);
   else if (provider === "dev") who = verifyDev(env, request, body.name);
   else who = no("unconfigured");
   if (!who || !who.ok) return no(who && ["unconfigured", "upstream"].includes(who.error) ? who.error : "invalid");

@@ -9,12 +9,13 @@ import { readBody } from "../../../_lib/db.js";
 import { appContext } from "../../../_lib/app/context.js";
 import { claimTicket } from "../../../_lib/app/ads.js";
 import { adsVerifier } from "../../../_lib/app/verifiers.js";
+import { tokenOf } from "../../../_lib/app/integrity_observe.js";
 
 export async function onRequestPost({ request, env }) {
   const ctx = await appContext(request, env, { write: true, rate: { name: "app-ad-claim", max: 40, windowSec: 600 } });
   if (ctx.error) return ctx.error;
   const body = await readBody(request, 16 * 1024);
   if (!body || typeof body.ticket !== "string") return json({ error: "format" }, 400);
-  const out = await claimTicket(ctx, adsVerifier(env, request), { ticket: body.ticket, integrity: body.integrity });
+  const out = await claimTicket(ctx, adsVerifier(env, request), { ticket: body.ticket, integrity: body.integrity || tokenOf(request) });
   return json(out.body, out.status);
 }

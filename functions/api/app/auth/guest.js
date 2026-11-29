@@ -6,6 +6,7 @@ import { json } from "../../../_lib/auth.js";
 import { readBody } from "../../../_lib/db.js";
 import { appDoor } from "../../../_lib/app/context.js";
 import { createGuest } from "../../../_lib/app/accounts.js";
+import { observeIntegrity } from "../../../_lib/app/integrity_observe.js";
 
 export async function onRequestPost({ request, env }) {
   const door = await appDoor(request, env);
@@ -13,5 +14,8 @@ export async function onRequestPost({ request, env }) {
   const body = await readBody(request, 2048);
   if (!body) return json({ error: "format" }, 400);
   const out = await createGuest(door, request, body);
+  if (out.status === 200 && out.body && out.body.account && out.body.device) { // Play Integrity, observe mode: the phone's own verdict (installId is the request hash's ref); never refuses
+    await observeIntegrity({ d: door.d, env, id: out.body.account.id, dev: out.body.device, now: door.now }, request, "guest", typeof body.installId === "string" ? body.installId : "");
+  }
   return out.response || json(out.body, out.status);
 }

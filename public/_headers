@@ -2,7 +2,7 @@
 # Every page: HTTPS only (HSTS), no framing by other sites, no MIME sniffing, a short Referer, and no powerful browser features.
 # The Content-Security-Policy is ENFORCED (checked in a real browser on 2026-11-12: no violations from the app's own code). Cloudflare's injected
 # bot-detection script is inline and is blocked by it on purpose. To loosen it for a new feature, edit the directive below and re-run the walk
-# in docs/ops/runbook.md section 5.
+# in web/ops/runbook.md section 5.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff

@@ -113,8 +113,8 @@ export const PROVIDERS = {
     extra: { prompt: "select_account" },
     idVar: "GOOGLE_CLIENT_ID",
     secretVar: "GOOGLE_CLIENT_SECRET",
-    async profile(accessToken) {
-      const u = await getJson("https://openidconnect.googleapis.com/v1/userinfo", { Authorization: `Bearer ${accessToken}` });
+    async profile(accessToken, at = (u) => u) {
+      const u = await getJson(at("https://openidconnect.googleapis.com/v1/userinfo"), { Authorization: `Bearer ${accessToken}` });
       return { sub: String(u.sub), name: u.name || "", email: u.email_verified ? u.email || "" : "", avatar: u.picture || "" };
     },
   },
@@ -125,18 +125,32 @@ export const PROVIDERS = {
     extra: {},
     idVar: "GITHUB_CLIENT_ID",
     secretVar: "GITHUB_CLIENT_SECRET",
-    async profile(accessToken) {
+    async profile(accessToken, at = (u) => u) {
       const h = { Authorization: `Bearer ${accessToken}`, "User-Agent": "shadoku", "X-GitHub-Api-Version": "2022-11-28" };
-      const u = await getJson("https://api.github.com/user", h);
+      const u = await getJson(at("https://api.github.com/user"), h);
       let email = "";
       try { // the profile email is often private: the verified primary one comes from /user/emails
-        const list = await getJson("https://api.github.com/user/emails", h);
+        const list = await getJson(at("https://api.github.com/user/emails"), h);
         email = (list.find((e) => e.primary && e.verified) || {}).email || "";
       } catch { /* scope declined: no email */ }
       return { sub: String(u.id), name: u.name || u.login || "", email, avatar: u.avatar_url || "" };
     },
   },
 };
+
+/**
+ * The provider a sign-in talks to. LOCAL END-TO-END TESTS ONLY (scripts/e2e-github-signin.mjs): with DEV_LOGIN=1 and OAUTH_STUB
+ * set to an http://localhost:<port> address, a request made to localhost sends the provider's consent page, token exchange
+ * and profile calls to that stub instead (https://github.com/login/… → <stub>/github.com/login/…). Anywhere else, or without
+ * both settings, it is the real provider: a deployed site never has a localhost address.
+ */
+export function providerFor(env, request, name) {
+  const p = PROVIDERS[name];
+  const stub = typeof env.OAUTH_STUB === "string" ? env.OAUTH_STUB.replace(/\/+$/, "") : "";
+  if (!p || env.DEV_LOGIN !== "1" || !/^http:\/\/(localhost|127\.0\.0\.1):\d{2,5}$/.test(stub) || !/^(localhost|127\.0\.0\.1)$/.test(new URL(request.url).hostname)) return p;
+  const at = (u) => { const x = new URL(u); return `${stub}/${x.host}${x.pathname}`; };
+  return { ...p, authorize: at(p.authorize), token: at(p.token), profile: (accessToken) => p.profile(accessToken, at) };
+}
 
 export const providerConfigured = (env, name) => {
   const p = PROVIDERS[name];

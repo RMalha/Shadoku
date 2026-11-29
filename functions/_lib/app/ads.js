@@ -3,7 +3,8 @@
  * and a verifier (verifiers.js: AdMob's server callback, or the fallback claim) later says the ad was watched. Only then is
  * the ticket paid, here, once: the ticket can be paid one time and AdMob's transaction id is a primary key.
  * Placements: "coins" (AD_COIN_REWARD coins, cfg.ad_coins_per_day a day), "hint" (one hint), "quest_refresh" and "shop_refresh"
- * (the paid ticket is spent by one refresh: quests.js refreshQuest, shop.js refreshShelf).
+ * (the paid ticket is spent by one refresh: quests.js refreshQuest, shop.js refreshShelf), "infinite" (made for one difficulty,
+ * kept in the ticket's payload; the paid ticket is spent by one draw: infinite.js drawBoard).
  */
 import { post, when, wrote, newOp } from "./ledger.js";
 import { questBumps, questDefs } from "./quests.js";
@@ -11,14 +12,27 @@ import { randomToken } from "../auth.js";
 import { AD_COIN_REWARD, AD_TICKET_TTL_MS, dayKey } from "./economy.js";
 import { snapshot } from "./context.js";
 import { integrityStatements } from "./integrity.js";
+import { INFINITE_DIFFICULTIES, hasBoards, infiniteReady } from "./infinite.js";
 
-const PLACEMENTS = ["coins", "hint", "quest_refresh", "shop_refresh"]; // "infinite" (the unlock of an Infinite board) comes with that mode
-const rewardOf = (placement) => (placement === "coins" ? { coins: AD_COIN_REWARD } : placement === "hint" ? { hints: 1 } : placement === "quest_refresh" ? { questRefresh: 1 } : { shopRefresh: 1 });
+const PLACEMENTS = ["coins", "hint", "quest_refresh", "shop_refresh", "infinite"];
+const rewardOf = (placement) => (placement === "coins" ? { coins: AD_COIN_REWARD } : placement === "hint" ? { hints: 1 } : placement === "quest_refresh" ? { questRefresh: 1 }
+  : placement === "infinite" ? { infiniteDraw: 1 } : { shopRefresh: 1 });
 
-/** Before the ad: → { status, body: { ticket, placement, reward } }, or 409 "cap" when today's coin ads are used up (no ad should be shown). */
-export async function createTicket(ctx, placement) {
+/**
+ * Before the ad: → { status, body: { ticket, placement, reward } }, or 409 "cap" when today's coin ads are used up (no ad should
+ * be shown). "infinite" needs `difficulty` (400 difficulty), and answers 409 "empty" when that difficulty has no active board
+ * (no ad is shown for nothing) and 503 "schema" before migration 0010.
+ */
+export async function createTicket(ctx, placement, { difficulty } = {}) {
   const { d, id, cfg, now, tz } = ctx;
   if (!PLACEMENTS.includes(placement)) return { status: 400, body: { error: "placement" } };
+  let payload = "";
+  if (placement === "infinite") {
+    if (!INFINITE_DIFFICULTIES.includes(difficulty)) return { status: 400, body: { error: "difficulty" } };
+    if (!(await infiniteReady(d))) return { status: 503, body: { error: "schema" } };
+    if (!(await hasBoards(d, difficulty))) return { status: 409, body: { error: "empty", difficulty } };
+    payload = JSON.stringify({ difficulty });
+  }
   if (placement === "coins") {
     const day = dayKey(now, tz);
     const used = await d.prepare("SELECT COUNT(*) AS n FROM ledger WHERE account_id = ? AND currency = 'coin' AND reason = 'ad' AND day = ?").bind(id, day).first();
@@ -27,9 +41,9 @@ export async function createTicket(ctx, placement) {
   const ticket = randomToken(18);
   await d.batch([
     d.prepare("DELETE FROM ad_tickets WHERE account_id = ? AND paid_at IS NULL AND created < ?").bind(id, now - 24 * AD_TICKET_TTL_MS), // tickets nobody paid: long dead
-    d.prepare("INSERT INTO ad_tickets (id, account_id, placement, created) VALUES (?, ?, ?, ?)").bind(ticket, id, placement, now),
+    d.prepare("INSERT INTO ad_tickets (id, account_id, placement, payload, created) VALUES (?, ?, ?, ?, ?)").bind(ticket, id, placement, payload, now),
   ]);
-  return { status: 200, body: { ticket, placement, reward: rewardOf(placement) } };
+  return { status: 200, body: { ticket, placement, reward: rewardOf(placement), ...(difficulty && placement === "infinite" ? { difficulty } : {}) } };
 }
 
 /** After the ad: the app polls its own ticket until `paid`. */
@@ -67,7 +81,7 @@ export async function payTicket(d, cfg, { ticketId, account, transactionId, adUn
       ? post(d, { id: line, account, delta: AD_COIN_REWARD, reason: "ad", ref: transactionId, day, at: now, meta: { ticket: ticketId, verified }, guards: [mine, when.perDay("ad", day, cfg.ad_coins_per_day)] })
       : ticket.placement === "hint"
         ? post(d, { id: line, account, currency: "hint", delta: 1, reason: "ad", ref: transactionId, day, at: now, meta: { ticket: ticketId, verified }, guards: [mine] })
-        : []), // quest_refresh, shop_refresh: the paid ticket itself is the reward, spent by one refresh
+        : []), // quest_refresh, shop_refresh, infinite: the paid ticket itself is the reward, spent by one refresh or one draw
     ...questBumps(viewer, await questDefs(viewer), day, (kind) => kind === "watch_ad", mine),
   ]);
   if (!wrote(res[0])) { // the transaction was seen before, the ticket was paid by a racing call, or the fallback's daily limit is reached

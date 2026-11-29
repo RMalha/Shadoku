@@ -33,11 +33,23 @@ migrations_dir = "migrations"
 #       Get-Content "$env:USERPROFILE\.shadoku\play-service-account.json" -Raw | npx wrangler pages secret put PLAY_SERVICE_ACCOUNT --project-name shadoku
 #   (already there: CRON_SECRET, which the nightly check shares with the rest of /api/cron/retention)
 #
+#   FCM_SERVICE_ACCOUNT    (optional) the JSON key file of the service account that may send push notifications (functions/_lib/app/push.js, architecture 4.24).
+#                          Without it PLAY_SERVICE_ACCOUNT is used when its Cloud project is the Firebase project; with neither nothing is pushed.
+#       Get-Content "$env:USERPROFILE\.shadoku\fcm-service-account.json" -Raw | npx wrangler pages secret put FCM_SERVICE_ACCOUNT --project-name shadoku
+#
 # SETTINGS (not secret: an ad unit id ships inside the app, the others are names). Uncomment and fill in, then deploy:
 #   ADMOB_AD_UNITS       our REWARDED ad units only (interstitials and banners send no callback), comma-separated. Switches
 #                        on /api/app/ads/ssv: a callback Google signed for any other ad unit pays nothing.
 #   PLAY_RTDN_EMAIL      the service account the Pub/Sub push subscription signs as. Switches on /api/app/billing/rtdn.
 #   PLAY_SUBSCRIPTIONS   product ids sold as subscriptions, comma-separated. Empty: every product is a one-time product.
+#
+# ───────────── the app's Play Games sign-in (functions/_lib/app/identity.js verifyPgsCode; architecture 4.10) ─────────────
+# All three or POST /api/app/auth/pgs answers 503 signin_unavailable. Where each comes from: functions/CLAUDE.md "Play Games sign-in".
+#   PGS_CLIENT_SECRET    SECRET: the secret of the web OAuth client below. From PowerShell (type it at the prompt, never in a file here):
+#       npx wrangler pages secret put PGS_CLIENT_SECRET --project-name shadoku
+#   PGS_CLIENT_ID        setting: the web OAuth client the app names as serverClientId when it asks Play Games for a server auth code
+#   PGS_APP_ID           setting: the game's Play Games Services application id (digits)
+# (GitHub in the app needs nothing new: the site's GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET, and migration 0009.)
 [vars]
 ADMOB_AD_UNITS = "ca-app-pub-9051737903532615/7935342980,ca-app-pub-9051737903532615/3772736695, ca-app-pub-9051737903532615/8287851726, ca-app-pub-9051737903532615/5575551760"
 PLAY_RTDN_EMAIL = "shadokuservice@heroic-vial-513417-k3.iam.gserviceaccount.com"

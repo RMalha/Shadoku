@@ -1,6 +1,7 @@
 // Shadoku's service worker: makes the site installable (and the Play Store app, a Trusted Web Activity) and lets it open offline.
 // Registered by src/main.jsx in production builds only (never under `npm run dev`).
-//  - /api/* (sign-in, progress, ranking, community) always goes to the network, untouched.
+//  - /api/* (sign-in, progress, ranking, community) always goes to the network, untouched. So does /app/* (the page that hands a
+//    sign-in to the Android app, public/app/auth/return.html: a page of its own, never the offline shell).
 //  - Pages (navigations): network first, so a new deploy (a daily release) shows at once; offline, the last page shell.
 //    Every route serves the same index.html (public/_redirects), so one cached shell covers them all.
 //  - /assets/* (Vite's hashed bundles, the puzzles included): cache first, they never change; old builds are pruned.
@@ -82,7 +83,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin === self.location.origin) {
-    if (url.pathname.startsWith("/api/")) return;
+    if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/app/")) return;
     if (request.mode === "navigate") return event.respondWith(page(request));
     if (url.pathname.startsWith("/assets/")) return event.respondWith(cacheFirst(request));
     if (url.pathname === "/sw.js") return;

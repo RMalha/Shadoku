@@ -144,7 +144,8 @@ async function hit(method, where, { as, token, body, env = LIVE, host = SITE } =
 const rows = (sql, ...binds) => d1.raw.prepare(sql).all(...binds);
 const one = (sql, ...binds) => rows(sql, ...binds)[0];
 const lines = (id, reason) => rows("SELECT currency, delta FROM ledger WHERE account_id = ? AND reason = ? ORDER BY seq", id, reason).map((l) => `${l.currency}:${l.delta}`).join();
-const flagsOf = (id) => rows("SELECT detail FROM flags WHERE account_id = ? AND kind = 'integrity' ORDER BY id", id).map((f) => JSON.parse(f.detail));
+// (a guest or a purchase sent with no token is flagged "missing" for its own action, integrity_observe.js: those belong to test-push-ranking.mjs)
+const flagsOf = (id) => rows("SELECT detail FROM flags WHERE account_id = ? AND kind = 'integrity' ORDER BY id", id).map((f) => JSON.parse(f.detail)).filter((f) => !["guest", "billing", "sync", "duel_queue"].includes(f.for));
 const guest = async () => (await hit("POST", "/api/app/auth/guest", { body: {} })).body;
 const ticketOf = async (who, placement = "hint") => (await hit("POST", "/api/app/ads/ticket", { ...who, body: { placement } })).body.ticket;
 d1.raw.prepare("INSERT INTO items (id, kind, sku, data) VALUES ('member_sub', 'upgrade', 'member_sub', '{\"entitlements\":[\"remove_ads\",\"member\"]}')").run();

@@ -6,6 +6,7 @@ import { readBody } from "../../../_lib/db.js";
 import { appContext } from "../../../_lib/app/context.js";
 import { redeem } from "../../../_lib/app/billing.js";
 import { billingVerifier } from "../../../_lib/app/verifiers.js";
+import { observeIntegrity } from "../../../_lib/app/integrity_observe.js";
 
 export async function onRequestPost({ request, env }) {
   const ctx = await appContext(request, env, { write: true, rate: { name: "app-billing", max: 30, windowSec: 600 } });
@@ -13,5 +14,6 @@ export async function onRequestPost({ request, env }) {
   const body = await readBody(request, 8192);
   if (!body) return json({ error: "format" }, 400);
   const out = await redeem(ctx, billingVerifier(env, request), body);
+  if (typeof body.purchaseToken === "string") await observeIntegrity(ctx, request, "billing", body.purchaseToken); // observe mode: never refuses
   return json(out.body, out.status);
 }

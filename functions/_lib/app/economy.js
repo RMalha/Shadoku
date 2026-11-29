@@ -4,8 +4,9 @@
  * and the server's own tables; nothing here reads a value sent by the phone except an event's time, which is clamped.
  */
 
-/** Coins for the first solve of a case, by the difficulty the SERVER knows for it. Every tutorial board pays 25. */
-export const REWARDS = Object.freeze({ tutorial: 25, very_easy: 5, easy: 10, medium: 15, hard: 20, expert: 25 });
+/** Coins for the first solve of a case, by the difficulty the SERVER knows for it. A tutorial board pays nothing (the author, 2026-11-28; it was 25):
+ *  the Tutorial is learning, not earning. Finishing every tutorial contract still pays its achievement (achievements.js "tutorial"). */
+export const REWARDS = Object.freeze({ tutorial: 0, very_easy: 5, easy: 10, medium: 15, hard: 20, expert: 25 });
 /** Coins for one rewarded ad of the "coins" placement (how many a day: CONFIG_DEFAULTS.ad_coins_per_day). */
 export const AD_COIN_REWARD = 5;
 /** Coins for visiting one of our social pages, once per network for the life of the account. */
@@ -61,6 +62,7 @@ export const AD_CLAIM_WAIT_MS = 10 * 1000;
  * Caps and thresholds; a row in the table app_config (k, JSON v) overrides one of them without a deploy.
  *   ad_coins_per_day          rewarded "coins" ads that pay, per day
  *   ad_client_claims_per_day  ad rewards a day granted without AdMob's server callback (the Play Integrity fallback)
+ *   infinite_paid_per_day     Infinite solves a day that pay the difficulty's rate (decided, architecture 3.6); later ones pay 0
  *   daily_max_age_days        a daily contract older than this pays nothing
  *   sync_max_events           events handled per POST /api/app/sync (the rest come back "deferred")
  *   daily_quests              quests dealt to each player per day, from the active daily ones (FIRST GUESS)
@@ -74,6 +76,7 @@ export const CONFIG_DEFAULTS = Object.freeze({
   guests_per_address_hour: 60,
   ad_coins_per_day: 3,
   ad_client_claims_per_day: 5,
+  infinite_paid_per_day: 3,
   daily_max_age_days: 30,
   sync_max_events: 25,
   daily_quests: 3,
