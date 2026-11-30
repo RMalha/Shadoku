@@ -22,6 +22,7 @@ import { limit } from "../ratelimit.js";
 import { parseConfig, dayKey, hintsPerDay, periodKey, AD_COIN_REWARD, SOCIAL_NETWORKS, VARIANTS } from "./economy.js";
 import { openWallet } from "./ledger.js";
 import { dealStatements, questDefs } from "./quests.js";
+import { accessOf as infiniteAccessOf, accessStatement as infiniteAccessStatement } from "./infinite_access.js";
 
 export const APP_AUD = "app";
 
@@ -36,6 +37,14 @@ const short = (v, max) => (typeof v === "string" ? v.slice(0, max) : "");
  */
 export const sealAppToken = (env, { id, dev = "", provider = "", name = "", avatar = "" }, maxAgeSec = APP_TOKEN_SEC) =>
   seal(env, { id, aud: APP_AUD, dev: short(dev, 64), provider: short(provider, 20), name: short(name, 80), avatar: short(avatar, 300) }, maxAgeSec);
+
+/**
+ * What kind of client is calling (APPB-09): "web" when the request says `X-Shadoku-Platform: web` (the app's browser build, which
+ * cannot show a rewarded ad: the app sends it when its ADS_HERE is false), else "android" (the Play builds 1.2.x send nothing).
+ * Only for what the screens can offer (quests.js dealable) and the browser's free Infinite draw (infinite.js WEB_SQL, which refuses it to a
+ * device with a Play Integrity verdict on its row); never for a reward, a price or another check: a client may say anything.
+ */
+export const platformOf = (request) => (String(request.headers.get("X-Shadoku-Platform") || "").trim().toLowerCase() === "web" ? "web" : "android");
 
 /** The server's clock. (`env.NOW`, a function, replaces it in the tests: bindings come from wrangler's configuration, never from a request.) */
 export const clock = (env) => (typeof env.NOW === "function" ? env.NOW() : Date.now());
@@ -142,7 +151,8 @@ export async function appDoor(request, env, { rate = null } = {}) {
 }
 
 /**
- * → { d, env, id, dev, account, cfg, now, tz } or { error: Response }. `dev`: the token's device ("" for a cookie caller).
+ * → { d, env, id, dev, account, cfg, now, tz, country, platform, appVersion } or { error: Response }. `dev`: the token's device ("" for a cookie caller).
+ * `platform`: platformOf(request). `appVersion`: what the device last said it runs (devices.app_version; "" with no device): the solve proof's "auto" rule (proof.js).
  * `write`: the call changes something (a cookie caller must then be same-origin). `rate`: { name, max, windowSec } per account.
  */
 export async function appContext(request, env, { write = false, rate = null } = {}) {
@@ -168,7 +178,7 @@ export async function appContext(request, env, { write = false, rate = null } = 
     // the token's device: seen now (noted once an hour), and read back to see that it is still this account's
     ...(who.dev ? [
       d.prepare("UPDATE devices SET last_seen = ? WHERE id = ? AND account_id = ? AND revoked_at IS NULL AND last_seen < ?").bind(now, who.dev, who.id, now - 3600 * 1000),
-      d.prepare("SELECT account_id, revoked_at FROM devices WHERE id = ?").bind(who.dev),
+      d.prepare("SELECT account_id, revoked_at, app_version FROM devices WHERE id = ?").bind(who.dev),
     ] : []),
     // seen: what keeps the account from being deleted as inactive (retention.js). Only for an account that exists.
     d.prepare(`${SEEN_SQL} WHERE EXISTS (SELECT 1 FROM accounts WHERE id = ?1 AND merged_into IS NULL) ${SEEN_UPSERT}`).bind(who.id, now, 24 * 3600 * 1000),
@@ -177,12 +187,14 @@ export async function appContext(request, env, { write = false, rate = null } = 
   if (!account) return fail("auth", 401); // a device token whose account was erased
   if (account.banned) return fail("banned", 403);
   if (account.merged_into) return fail("merged", 409, { into: account.merged_into }); // a guest that signed in: the phone holds a newer token
+  let appVersion = "";
   if (who.dev) {
     const device = res[5].results[0];
     if (!device || device.revoked_at || device.account_id !== who.id) return fail("revoked", 401); // signed out, or the phone signed in to another account
+    appVersion = typeof device.app_version === "string" ? device.app_version : "";
   }
   const country = String(request.headers.get("cf-ipcountry") || "").toUpperCase().slice(0, 2); // set by Cloudflare, never by the app
-  return { d, env, id: who.id, dev: who.dev, account, cfg: parseConfig(res[3].results), now, tz: account.tz_offset, country };
+  return { d, env, id: who.id, dev: who.dev, account, cfg: parseConfig(res[3].results), now, tz: account.tz_offset, country, platform: platformOf(request), appVersion };
 }
 
 /** The statement that files an anti-cheat signal for review (`guard`: a ledger.js `when` condition without `w`, or none). */
@@ -219,7 +231,9 @@ export async function snapshot(ctx) {
     d.prepare("SELECT COUNT(*) AS n FROM ad_tickets WHERE account_id = ? AND placement = 'shop_refresh' AND paid_at IS NOT NULL AND used_at IS NULL").bind(id),
     d.prepare("SELECT o.pack_id, COUNT(*) AS n, (SELECT p.dry FROM pack_opens p WHERE p.account_id = o.account_id AND p.pack_id = o.pack_id ORDER BY p.seq DESC LIMIT 1) AS dry FROM pack_opens o WHERE o.account_id = ? GROUP BY o.pack_id").bind(id),
     d.prepare("SELECT COUNT(*) AS n FROM ledger WHERE account_id = ? AND currency = 'coin' AND reason = 'infinite' AND day = ?").bind(id, day),
+    infiniteAccessStatement(d, id),
   ])).slice(deal.length);
+  const infAccess = infiniteAccessOf(r[14].results[0]);
   const wallet = r[0].results[0] || { coins: 0, hints: 0, version: 0 };
   const streak = r[3].results[0] || { current: 0, best: 0, last_date: "", cycle_day: 0 };
   const byId = new Map(defs.map((q) => [q.id, q]));
@@ -255,15 +269,17 @@ export async function snapshot(ctx) {
     packsSinceLegendary: Object.fromEntries(r[12].results.map((o) => [o.pack_id, o.dry])),
     social: Object.fromEntries(SOCIAL_NETWORKS.map((n) => [n, visits.get(n) || "new"])),
     // Infinite solves that still pay today (infinite.js): the first few of a day pay the difficulty's rate, the rest 0
-    infinite: { paidPerDay: cfg.infinite_paid_per_day, paidLeft: Math.max(0, cfg.infinite_paid_per_day - r[13].results[0].n) },
+    // and who may open Infinite at all (infinite.js accessOf): a member, or every Story contract finished; `story` is how far the account is
+    infinite: { paidPerDay: cfg.infinite_paid_per_day, paidLeft: Math.max(0, cfg.infinite_paid_per_day - r[13].results[0].n), open: infAccess.open, story: infAccess.story },
   };
 }
 
 /* ───────────── deleting an account (architecture 4.11) ───────────── */
 // every table whose rows name an account and go with it
-// (hideouts and hideout_rooms: migration 0005, achievements: 0006, the 1v1's duel_*: 0008, Infinite's infinite_*: 0010, push_log: 0013; a table not applied yet is skipped)
+// (hideouts and hideout_rooms: migration 0005, achievements: 0006, the 1v1's duel_*: 0008, Infinite's infinite_*: 0010, push_log: 0013,
+// the Inbox's notices and marks: 0017; a table not applied yet is skipped)
 const ERASED = ["wallets", "ledger", "inventory", "entitlements", "ad_tickets", "ad_rewards", "solves", "quest_state", "streaks", "social_visits", "flags", "pack_opens", "card_merges", "hint_uses", "shop_refreshes", "devices", "identities", "hideouts", "hideout_rooms", "achievements",
-  "duel_ratings", "duel_queue", "duel_dealt", "duel_recordings", "duel_invites", "infinite_served", "infinite_draws", "push_log"];
+  "duel_ratings", "duel_queue", "duel_dealt", "duel_recordings", "duel_invites", "infinite_served", "infinite_draws", "push_log", "inbox", "inbox_marks"];
 // The 1v1's rows that name the account in another column. An invitation TO the account goes. A match is also the opponent's:
 // it stays, with "erased" in the account's place (the opponent keeps its result and its rating change; a match still being
 // played goes to the opponent, who is the only one left asking).
@@ -271,6 +287,10 @@ const ERASED_ELSEWHERE = [
   ["duel_invites", "DELETE FROM duel_invites WHERE to_account = ?"],
   ["duel_matches", "UPDATE duel_matches SET a = 'erased', a_name = '', a_avatar = '' WHERE a = ?"],
   ["duel_matches", "UPDATE duel_matches SET b = 'erased', b_name = '', b_avatar = '' WHERE b = ?"],
+  // friends (migration 0017): its friendships and requests either way, the hideout stars it gave and was given, the Inbox notices it caused
+  ["friendships", "DELETE FROM friendships WHERE requester = ?1 OR addressee = ?1"],
+  ["hideout_ratings", "DELETE FROM hideout_ratings WHERE owner = ?1 OR rater = ?1"],
+  ["inbox", "DELETE FROM inbox WHERE source = ?1"],
 ];
 // the ledger lines that are about money: copied, without the account, before the ledger goes
 const MONEY_REASONS = ["iap", "refund"];

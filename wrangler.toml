@@ -42,6 +42,22 @@ migrations_dir = "migrations"
 #                        on /api/app/ads/ssv: a callback Google signed for any other ad unit pays nothing.
 #   PLAY_RTDN_EMAIL      the service account the Pub/Sub push subscription signs as. Switches on /api/app/billing/rtdn.
 #   PLAY_SUBSCRIPTIONS   product ids sold as subscriptions, comma-separated. Empty: every product is a one-time product.
+#   INTEGRITY_ENFORCE    Play Integrity on rewards (functions/_lib/app/integrity_rules.js; architecture 4.26). "0" (or absent): observe
+#                        mode, verdicts kept and flagged, nothing refused. "1": ad tickets, ad claims and the reward-bearing calls
+#                        (sync's solve / streak_claim / quest_claim, /streak/claim, /quests/claim, /social/claim) are REFUSED without
+#                        a verdict the rule admits, and refused ALL TOGETHER (503 integrity_unavailable) while PLAY_SERVICE_ACCOUNT is
+#                        missing: fail closed. Switch it to "1" only after the app build that sends a token on those calls is the one
+#                        players have (deploy order: functions/CLAUDE.md). Back to "0" + deploy = observe mode again, nothing lost:
+#                        held sync rewards stay on the phones and are paid at their next sync.
+#   SOLVE_PROOF          the solve proof (functions/_lib/app/proof.js; migration 0016). "observe" (or absent): every solve is paid
+#                        as before and its verdict kept (solves.proof: ok / missing / wrong / unchecked; a wrong one flagged).
+#                        "enforce": a solve with no placements or wrong ones is refused (proof_missing / proof_wrong), nothing paid.
+#                        "auto" (shipped, 2026-11-30): enforce for the browser build (X-Shadoku-Platform: web) and for a device whose
+#                        app version (devices.app_version) is SOLVE_PROOF_FROM or later; observe for older or unknown versions (Play
+#                        1.2.x sends no placements). "enforce" for everyone once the old builds are gone. In every mode a case the
+#                        server has no answer for is paid as "unchecked"; a daily's answer comes from case_answers or, on a deploy
+#                        made by tools/release_daily.py, from the dailies it ships (functions/_lib/app/daily_cases.js).
+#   SOLVE_PROOF_FROM     the first app version that sends placements, compared as numbers part by part (default "1.2.3").
 #
 # ───────────── the app's Play Games sign-in (functions/_lib/app/identity.js verifyPgsCode; architecture 4.10) ─────────────
 # All three or POST /api/app/auth/pgs answers 503 signin_unavailable. Where each comes from: functions/CLAUDE.md "Play Games sign-in".
@@ -54,6 +70,9 @@ migrations_dir = "migrations"
 ADMOB_AD_UNITS = "ca-app-pub-9051737903532615/7935342980,ca-app-pub-9051737903532615/3772736695, ca-app-pub-9051737903532615/8287851726, ca-app-pub-9051737903532615/5575551760"
 PLAY_RTDN_EMAIL = "shadokuservice@heroic-vial-513417-k3.iam.gserviceaccount.com"
 PLAY_SUBSCRIPTIONS = ""
+INTEGRITY_ENFORCE = "0"
+SOLVE_PROOF = "auto"
+SOLVE_PROOF_FROM = "1.2.3"
 
 # ───────────── the TEST server: every Pages preview deployment (architecture 4.17) ─────────────
 # Every deployment that is not the production branch ("main") is a preview, e.g. `--branch test` -> https://test.shadoku.pages.dev.
@@ -80,3 +99,5 @@ migrations_dir = "migrations"
 DEV_BILLING = "1"
 DEV_ADS = "1"
 DEV_KIT = "1"
+SOLVE_PROOF = "auto"
+SOLVE_PROOF_FROM = "1.2.3"

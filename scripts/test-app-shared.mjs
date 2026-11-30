@@ -28,7 +28,7 @@ const eq = (what, got, want) => ok(`${what}: got ${JSON.stringify(got)}, want ${
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 { // functions/api/report.js logs every report it takes: not this run's news
   const { warn } = console;
-  console.warn = (...args) => { if (!/"at":"client-error"/.test(String(args[0]))) warn(...args); };
+  console.warn = (...args) => { if (!/"at":"(client-error|puzzle-report)"/.test(String(args[0]))) warn(...args); };
 }
 /** Runs `fn` without the middleware's log lines (for the calls that are meant to answer 5xx). */
 const quiet = async (fn) => { const { warn, error } = console; console.warn = console.error = () => {}; try { return await fn(); } finally { console.warn = warn; console.error = error; } };
@@ -165,6 +165,10 @@ let webPuzzle = "";
     await answer(hit("PUT", `/api/community/${webPuzzle}/rate`, { cookie: other, from: "evil", body: { stars: 1 } })), await answer(hit("POST", `/api/community/${webPuzzle}/play`, { cookie: other, body: {} })), await answer(hit("DELETE", `/api/community/${webPuzzle}`, { cookie })),
   ], [201, [["The Web Case", "Web_Agent", true]], false, "403 own", { stars: 4, avg: 4, count: 1 }, 4, { plays: 1, solves: 1 }, { plays: 2, solves: 1 }, "403 forbidden", "403 origin", "401 auth", "403 origin", "403 origin", "403 origin"]);
   eq("error reports: from the site's own pages, signed in or not", [await status(web("POST", "/api/report", undefined, { body: { kind: "error", message: "boom", route: "/play?x=1" } })), await answer(hit("POST", "/api/report", { body: { kind: "error", message: "boom" } })), await answer(hit("POST", "/api/report", { from: "evil", body: { kind: "error", message: "boom" } })), one("SELECT route, message FROM errors")], [204, "403 origin", "403 origin", { route: "/play", message: "boom" }]);
+  const PR = { kind: "puzzle", caseId: "case1", puzzleId: "MAX0909RAR1-4101", reason: "two_answers", text: "Two tiles fit B.", mode: "classic", lang: "en", route: "/play/case1?x=1" };
+  eq("puzzle reports from the site: a signed-in page only (the session cookie), kept with the case and puzzle ids", [await status(web("POST", "/api/report", cookie, { body: PR })), await answer(web("POST", "/api/report", undefined, { body: PR })), await answer(hit("POST", "/api/report", { cookie, from: "evil", body: PR })),
+    one("SELECT kind, route, message FROM errors WHERE kind = 'puzzle' ORDER BY id DESC"), JSON.parse(one("SELECT stack FROM errors WHERE kind = 'puzzle' ORDER BY id DESC").stack)],
+  [204, "401 auth", "403 origin", { kind: "puzzle", route: "/play/case1", message: "two_answers case1 MAX0909RAR1-4101: Two tiles fit B." }, { caseId: "case1", puzzleId: "MAX0909RAR1-4101", reason: "two_answers", mode: "classic", lang: "en", text: "Two tiles fit B." }]);
   ok("no answer to the site carries a CORS header", [await hit("GET", "/api/progress", { cookie }), await web("GET", "/api/progress", cookie), await hit("GET", "/api/community", { from: "evil" })].every((r) => r.acao === null && r.credentials === null));
 }
 
@@ -188,6 +192,13 @@ let appPuzzle = "";
   ], [201, [["The Web Case", "Web_Agent", false], ["The App Case", "App_Agent", true]], [false, false], 2, "403 own", { stars: 3, avg: 3, count: 1 }, 3, true, { plays: 1, solves: 1 }, { player: "google:9020002", solved: 1 }, "403 forbidden", 2]);
   const errors = one("SELECT COUNT(*) AS n FROM errors").n;
   eq("error reports: taken from the app with a token, without one, and with one that is no good (nobody needs to be signed in)", [await status(app("POST", "/api/report", a.token, { body: { kind: "render", message: "app boom", build: "app 1.1.0" } })), await status(app("POST", "/api/report", undefined, { body: { kind: "error", message: "early boom" } })), await status(app("POST", "/api/report", "not.a.token-but-long-enough", { body: { kind: "error", message: "late boom" } })), one("SELECT COUNT(*) AS n FROM errors").n - errors, await answer(app("POST", "/api/report", a.token, { body: { kind: "nope", message: "x" } }))], [204, 204, 204, 3, "400 format"]);
+  const pr = (extra) => ({ kind: "puzzle", caseId: "a1c1p04", puzzleId: "FAE0707CAR1-7104", reason: "wrong_clue", text: "Line one\nline two", ...extra });
+  eq("puzzle reports from the app: a signed-in player's token, the case and puzzle ids kept, the account not", [await status(app("POST", "/api/report", a.token, { body: pr({ mode: "story", lang: "pt-PT", build: "app 1.2.3" }) })),
+    one("SELECT message, build FROM errors WHERE kind = 'puzzle' ORDER BY id DESC"), JSON.parse(one("SELECT stack FROM errors WHERE kind = 'puzzle' ORDER BY id DESC").stack).text, named(d1.raw, "google:9020001").includes("errors")],
+  [204, { message: "wrong_clue a1c1p04 FAE0707CAR1-7104: Line one\nline two", build: "app 1.2.3" }, "Line one\nline two", false]);
+  eq("…a reason, a case id and a puzzle id of the right form, or 400 format; the text is cut at 1000", [await answer(app("POST", "/api/report", a.token, { body: pr({ reason: "boring" }) })), await answer(app("POST", "/api/report", a.token, { body: pr({ caseId: "../etc" }) })), await answer(app("POST", "/api/report", a.token, { body: pr({ puzzleId: "a b" }) })),
+    await status(app("POST", "/api/report", a.token, { body: pr({ puzzleId: undefined, reason: "other", text: "y".repeat(5000) }) })), JSON.parse(one("SELECT stack FROM errors WHERE kind = 'puzzle' ORDER BY id DESC").stack).text.length],
+  ["400 format", "400 format", "400 format", 204, 1000]);
   const answers = [await app("GET", "/api/progress", a.token), await app("PUT", "/api/progress", a.token, { body: { progress: PROGRESS } }), await app("GET", "/api/progress", undefined), await app("POST", "/api/report", a.token, { body: { kind: "error", message: "x" } })];
   ok("every answer to the app's origin is readable there, and never with credentials", answers.every((r) => r.acao === APP_ORIGIN && r.credentials === null && r.setCookie === null));
 }
@@ -254,6 +265,7 @@ let appPuzzle = "";
   ["403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required", "403 signin_required"]);
   const before = one("SELECT plays FROM puzzles WHERE id = ?", webPuzzle).plays;
   eq("a guest sees what any visitor sees, and a play counts by the phone's own id, not the account", [(await app("GET", "/api/community", g.token)).body.puzzles.some((p) => p.mine), (await app("GET", `/api/community/${webPuzzle}`, g.token)).body.myRating, (await app("POST", `/api/community/${webPuzzle}/play`, g.token, { body: { player: "guest-phone-install-0001" } })).body.plays - before, await answer(app("POST", `/api/community/${webPuzzle}/play`, g.token, { body: {} })), await status(app("POST", "/api/report", g.token, { body: { kind: "error", message: "guest boom" } }))], [false, 0, 1, "400 format", 204]);
+  eq("a guest may not report a puzzle (sign in first), nor a phone with no token", [await answer(app("POST", "/api/report", g.token, { body: { kind: "puzzle", caseId: "x1", reason: "other", text: "guest" } })), await answer(app("POST", "/api/report", undefined, { body: { kind: "puzzle", caseId: "x1", reason: "other" } }))], ["403 signin_required", "401 auth"]);
   eq("nothing was kept for the guest outside the app's own tables", [[...kv.keys()].filter((k) => k.includes(G)), named(d1.raw, G).filter((t) => !["accounts", "wallets", "devices", "ledger", "solves", "quest_state", "account_seen", "achievements"].includes(t))], [[], []]);
 }
 
@@ -283,7 +295,7 @@ let appPuzzle = "";
   const hashes = await Promise.all(["dev.coins_100.kept-0001", "dev.coins_500.kept-0002", "dev.member.kept-0003"].map((t) => sha256b64u(t)));
   const money = rows("SELECT seq, currency, delta, reason, ref, at, meta FROM ledger WHERE account_id = ? AND reason IN ('iap', 'refund') ORDER BY seq", A);
   eq("(the account before: coins, a membership, cards, two phones, a linked sign-in, the guest it grew from, and its place on the website)", [coins(A), rows("SELECT key FROM entitlements WHERE account_id = ? ORDER BY key", A).map((e) => e.key), one("SELECT COUNT(*) AS n FROM devices WHERE account_id = ? AND revoked_at IS NULL", A).n, one("SELECT COUNT(*) AS n FROM identities WHERE account_id = ?", A).n, one("SELECT merged_into FROM accounts WHERE id = ?", G).merged_into, named(d1.raw, A).length > 12, ["players", "puzzles", "ratings", "plays"].every((t) => named(d1.raw, A).includes(t)), [`user:${A}`, `progress:${A}`, "name:leaving_1"].every((k) => kv.has(k))],
-    [175, ["member", "remove_ads"], 2, 1, A, true, true, true]); // 35 as a guest + 15 + 25 (the visit) + 100 bought; the 500 came and went
+    [170, ["member", "remove_ads"], 2, 1, A, true, true, true]); // 35 as a guest + 15 + 20 (the visit) + 100 bought; the 500 came and went
 
   const del = await app("DELETE", "/api/account", p1.token);
   eq("the app deletes the account with its token", [del.status, del.body, del.acao, del.setCookie], [200, { ok: true }, APP_ORIGIN, null]);
@@ -409,6 +421,21 @@ let appPuzzle = "";
   // only functions/_lib/caller.js decides who is calling a shared endpoint
   const shared = ["progress.js", "username.js", "avatar.js", "report.js", "account.js", "community/index.js", "community/[id].js", "community/[id]/rate.js", "community/[id]/play.js"];
   eq("no shared endpoint reads a cookie, a token or the Origin by itself", shared.filter((f) => /readSession|sameOrigin|readBearer|readCookie|Authorization|headers\.get\("Origin"\)/.test(fs.readFileSync(path.join(ROOT, "functions", "api", f), "utf8"))), []);
+}
+
+/* ───────────── SEC-02: the website's ranking counts only real contracts, each once ───────────── */
+{
+  section();
+  const cookie = await cookieFor("google:sec02");
+  const put = async (entries) => (await web("PUT", "/api/ranking", cookie, { body: { entries } })).body;
+  const fake = Array.from({ length: 2000 }, () => ({ d: "Expert", s: 18, t: 1, l: 0, k: 0, p: 0 }));
+  const invented = Array.from({ length: 50 }, (_, i) => ({ c: `made-up-${i}`, d: "Expert", s: 18, t: 1 }));
+  const pad = await put(fake), made = await put(invented);
+  eq("SEC-02: 2000 entries without an id, or 50 with ids no case has: nothing counts", [pad.ok, pad.stats.solved, pad.stats.score, made.stats.solved], [true, 0, 0, 0]);
+  const real = await put([{ c: "m1", d: "Expert", s: 18, t: 900 }, { c: "m1", d: "Expert", s: 18, t: 1 }, { c: "tut1", d: "Tutorial", t: 180 }, { c: "x1", d: "Expert", t: 60 }, { c: "daily-2026-11-16", d: "Expert", t: 300 }, { c: "daily-2026-11-18", d: "Very Easy", t: 300 }, { c: "daily-2026-10-01", d: "Easy", t: 300 }, { c: "daily-2026-11-31", d: "Easy", t: 300 }]);
+  const { contractPoints } = await import("../src/ranking.js");
+  const want = contractPoints({ d: "Medium", s: 18, t: 900 }).points + contractPoints({ d: "Tutorial", t: 180 }).points + contractPoints({ d: "Very Easy", t: 300 }).points;
+  eq("…a site story case counts once at the index's difficulty, a released daily at the plan's; an app Story case, a daily not out yet, before the first or on no real date: not at all", [real.stats.solved, real.stats.score], [3, want]);
 }
 
 console.log(`${n} checks, ${bad.length} failed`);

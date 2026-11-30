@@ -11,6 +11,7 @@ import { flag, snapshot } from "./context.js";
 import { claimQuest, questBumps, questDefs } from "./quests.js";
 import { ON, achievementStatements, unlocksOf } from "./achievements.js";
 import { solveInfinite } from "./infinite.js";
+import { proofOf, proofPays, proofReady, storedAnswer } from "./proof.js";
 import {
   CASE_ID_RE, CLIENT_ID_RE, COSMETIC_GROUP, HINTS_PER_DAY, SOCIAL_NETWORKS, SOCIAL_REWARD, STREAK_CYCLE,
   addDays, clampAt, clampTz, dailyCase, dayKey, dayStart, difficultyKey, intIn, questCounts, randomInt, solveReward,
@@ -26,6 +27,9 @@ export const localHour = (at, tz) => new Date(at + tz * 60000).getUTCHours();
  * difficulty the server has for the case: the tutorial/story/classic index, or the weekday plan for a daily. An Infinite
  * board (dealt by the server, not in case_index) has its own rules: infinite.js solveInfinite.
  * A solve faster than the board's minimum counts as progress, pays nothing and raises a flag.
+ * Since migration 0016 the event's `placements` are checked against the case's answer (proof.js): the verdict is kept on the row
+ * and answered as `proof`; where SOLVE_PROOF enforces it for this caller (proof.js proofRule: "enforce", or "auto" for a build that
+ * sends placements) a missing or wrong proof is refused (proof_missing / proof_wrong), nothing written.
  */
 async function solve(ctx, ev, at, day) {
   const { d, id, cfg, now } = ctx;
@@ -40,14 +44,22 @@ async function solve(ctx, ev, at, day) {
   }
   const min = cfg.min_solve_seconds[info.size] || 0;
   const fast = seconds < min;
+  // the solve proof (proof.js, SEC-03): the placements against the answer the server keeps; refused only where proofRule enforces it
+  const checks = await proofReady(d), proof = checks ? proofOf(await storedAnswer(d, ev.caseId), ev.placements) : null;
+  if (proof && !proofPays(ctx, proof)) {
+    if (await d.prepare("SELECT 1 AS x FROM solves WHERE account_id = ? AND case_id = ?").bind(id, ev.caseId).first()) return { result: "duplicate" };
+    if (proof === "wrong") await flag(d, id, "solve_proof", { caseId: ev.caseId, proof }, now).run();
+    return rejected(`proof_${proof}`);
+  }
   const reward = fast ? 0 : solveReward(info.difficulty);
   const op = newOp(), mine = when.gate("solves", op);
   const stmts = [
     d.prepare(
-      `INSERT INTO solves (account_id, case_id, mode, difficulty, seconds, hints, device_at, at, day, paid, flagged, op)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (account_id, case_id) DO NOTHING RETURNING case_id`,
-    ).bind(id, ev.caseId, info.mode, info.difficulty, seconds, hints, Number.isFinite(ev.at) ? Math.trunc(ev.at) : 0, now, day, reward, fast ? 1 : 0, op),
+      `INSERT INTO solves (account_id, case_id, mode, difficulty, seconds, hints, device_at, at, day, paid, flagged, op${checks ? ", proof" : ""})
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?${checks ? ", ?" : ""}) ON CONFLICT (account_id, case_id) DO NOTHING RETURNING case_id`,
+    ).bind(id, ev.caseId, info.mode, info.difficulty, seconds, hints, Number.isFinite(ev.at) ? Math.trunc(ev.at) : 0, now, day, reward, fast ? 1 : 0, op, ...(checks ? [proof] : [])),
   ];
+  if (proof === "wrong") stmts.push(flag(d, id, "solve_proof", { caseId: ev.caseId, proof }, now, mine));
   if (reward > 0) stmts.push(...post(d, { id: newOp(), account: id, delta: reward, reason: "solve", ref: ev.caseId, day, at: now, meta: { mode: info.mode, difficulty: info.difficulty }, guards: [mine] }));
   if (fast) stmts.push(flag(d, id, "fast_solve", { caseId: ev.caseId, seconds, min }, now, mine));
   stmts.push(...questBumps(ctx, await questDefs(ctx), day, (kind) => questCounts(kind, { hints, difficulty: info.difficulty, mode: info.mode }), mine));
@@ -59,7 +71,7 @@ async function solve(ctx, ev, at, day) {
   const res = await d.batch(stmts);
   if (!wrote(res[0])) return { result: "duplicate" };
   const unlocked = ach.length ? await unlocksOf(ctx, op) : [];
-  return { ...(fast ? { result: "ok", reward: 0, flagged: "fast_solve" } : { result: "ok", reward }), ...(unlocked.length ? { unlocked } : {}) };
+  return { ...(fast ? { result: "ok", reward: 0, flagged: "fast_solve" } : { result: "ok", reward }), ...(proof ? { proof } : {}), ...(unlocked.length ? { unlocked } : {}) };
 }
 
 /* ───────────── hints ───────────── */
@@ -209,17 +221,22 @@ async function applyEvent(ctx, ev, floor) {
  * POST /api/app/sync: the phone's outbox, in order. → { status, body: { results: [{ eventId, result, … }], state } }.
  * Events are independent: one that is refused does not stop the ones after it. A resend of the whole batch changes nothing.
  * `body.tz` (minutes east of UTC) moves where the account's day starts; day keys are dates, so changing it cannot repeat a day.
+ * `hold(ev)` (Play Integrity enforced, sync.js): an event it names is not applied but answered "deferred" with reason "integrity", and
+ * last_sync stays where it was, so a held event keeps its own time (and day) when it is sent again.
  */
-export async function runSync(ctx, body) {
+export async function runSync(ctx, body, { hold = null } = {}) {
   const { d, id, cfg, account, now } = ctx;
   if (!Array.isArray(body.events)) return { status: 400, body: { error: "format" } };
   if (body.tz !== undefined) ctx.tz = clampTz(body.tz);
   const floor = account.last_sync || account.created;
   const results = [];
+  let held = 0;
   for (const [i, ev] of body.events.entries()) {
     const eventId = ev && typeof ev.eventId === "string" ? ev.eventId.slice(0, 64) : "";
-    results.push({ eventId, ...(i < cfg.sync_max_events ? await applyEvent(ctx, ev, floor) : { result: "deferred" }) });
+    const keep = i < cfg.sync_max_events && hold && hold(ev);
+    if (keep) held++;
+    results.push({ eventId, ...(i >= cfg.sync_max_events ? { result: "deferred" } : keep ? { result: "deferred", reason: "integrity" } : await applyEvent(ctx, ev, floor)) });
   }
-  await d.prepare("UPDATE accounts SET last_sync = ?, tz_offset = ? WHERE id = ?").bind(now, ctx.tz, id).run();
+  await d.prepare(`UPDATE accounts SET ${held ? "" : "last_sync = ?, "}tz_offset = ? WHERE id = ?`).bind(...(held ? [] : [now]), ctx.tz, id).run();
   return { status: 200, body: { results, state: await snapshot(ctx) } };
 }

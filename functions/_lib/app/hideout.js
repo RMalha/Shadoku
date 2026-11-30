@@ -333,6 +333,16 @@ export async function getHideout(ctx) {
 }
 
 /**
+ * Another account's hideout, read only (a friend's card: friends.js) → { rooms: [{ room, size, x, y, name, floor, tiles, edges, layout }], updated }
+ * as GET shows them to their owner, without the prices, versions or what the owner could buy next; null until migration 0005.
+ */
+export async function hideoutFor(d, id) {
+  if (!(await ready(d))) return null;
+  const v = await view({ d, id });
+  return { rooms: v.rooms.map(({ room, size, x, y, name, floor, tiles, edges, layout }) => ({ room, size, x, y, name, floor, tiles, edges, layout })), updated: v.updated };
+}
+
+/**
  * PUT /api/app/hideout { room?, version, layout?, name?, floor?, tiles?, edges? } → { status, body: { ok, room, hideout, unlocked } }.
  * room: 1 when left out. Each of layout, name, floor, tiles and edges is saved when sent and left as it is when left out (an older
  * app sends { room?, layout, version } and keeps working); at least one must be sent. Every save is +1 on the room's version.

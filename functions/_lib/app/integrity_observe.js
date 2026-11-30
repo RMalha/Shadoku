@@ -8,6 +8,10 @@
  * "integrity" (at most one per account and action an hour, so a phone that cannot get tokens does not fill the table). Google being
  * unreachable files nothing. Without PLAY_SERVICE_ACCOUNT the whole thing is a no-op.
  *
+ * ENFORCEMENT (INTEGRITY_ENFORCE=1, architecture 4.26) is not here: integrity_enforce.js (ad tickets, reward-bearing syncs, the direct
+ * claims) and admob.js (the ad claim) refuse on the rule of integrity_rules.js, and keep verdicts with `observeStatements` below. Guest
+ * creation, billing and the 1v1 queue stay here, in observe mode, either way.
+ *
  * The token travels as the request header `X-Shadoku-Integrity` (CORS lets it through: cors.js). Its request hash is bound to the call,
  * `integrityHash(action, ref)` = base64url(SHA-256("shadoku-integrity|<action>|<ref>")), so a token cannot be lifted from another action:
  *

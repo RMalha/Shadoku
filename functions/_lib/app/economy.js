@@ -9,11 +9,15 @@
 export const REWARDS = Object.freeze({ tutorial: 0, very_easy: 5, easy: 10, medium: 15, hard: 20, expert: 25 });
 /** Coins for one rewarded ad of the "coins" placement (how many a day: CONFIG_DEFAULTS.ad_coins_per_day). */
 export const AD_COIN_REWARD = 5;
-/** Coins for visiting one of our social pages, once per network for the life of the account. */
-export const SOCIAL_REWARD = 25;
-export const SOCIAL_NETWORKS = Object.freeze(["facebook", "instagram", "tiktok"]);
+/** Coins for visiting one of our social pages, once per network for the life of the account (the author, 2026-11-29: 20; it was 25). */
+export const SOCIAL_REWARD = 20;
+/** The networks of the site's footer (src/ShadokuHome.jsx SOCIALS, mail left out), in its order. A network taken off this list
+ *  keeps its paid ledger lines; it can no longer be opened or claimed. */
+export const SOCIAL_NETWORKS = Object.freeze(["instagram", "facebook", "youtube", "tiktok", "x"]);
 /** The Daily Reward list is this long, then starts over. */
 export const STREAK_CYCLE = 30;
+/** The most packs of one kind one Shop buy may take (POST /shop/buy `qty`: shop.js; the app's stepper stops here too). */
+export const PACK_BUY_MAX = 10;
 /** Monday .. Sunday: the daily contract's difficulty and board side (DAILY_PLAN in engine/shadoku_engine.py). */
 export const DAILY_PLAN = Object.freeze([["very_easy", 6], ["easy", 7], ["easy", 7], ["medium", 8], ["medium", 8], ["hard", 9], ["expert", 12]]);
 /** Sunday's Expert was a 10 x 10 until the contract of 2026-11-22 (the author, 2026-11-19: Expert starts at 12 x 12): older Sundays keep that side. */

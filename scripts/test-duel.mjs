@@ -1,5 +1,5 @@
 // The live 1v1 (functions/_lib/app/duel.js and duel_rules.js, /api/app/duel/**, migrations/0008_app_duel.sql, the pool tool
-// scripts/duel-pool-push.mjs), tested in plain node:   npm run test:duel
+// scripts/duel-pool-push.mjs; the ghost runs of migration 0014 and scripts/duel-ghosts-push.mjs), tested in plain node:   npm run test:duel
 // Like scripts/test-app-hideout.mjs: every call goes through functions/api/_middleware.js into the real handler, as the app
 // calls it, against a SQLite database with the real migrations/ applied. The clock is the test's own (env.NOW): a match is
 // played by moving it. What is checked, above all: the server alone decides a board and a match (who finished first, a
@@ -13,9 +13,11 @@ import { openD1 } from "./lib/d1-sqlite.mjs";
 import { APP_ORIGIN } from "../functions/_lib/app/cors.js";
 import { setCodename } from "../functions/_lib/auth.js";
 import { onRequest as middleware } from "../functions/api/_middleware.js";
-import { DUEL, band, mayMeet, eloDelta, kFor, place, fold, correctCount, isSolved, poolRow, botFromWalk, paceMs } from "../functions/_lib/app/duel_rules.js";
+import { DUEL, GHOST, band, mayMeet, eloDelta, kFor, place, fold, correctCount, isSolved, poolRow, botFromWalk, paceMs, ghostRun, botFromGhost, ghostSkillFor } from "../functions/_lib/app/duel_rules.js";
 import { sweepDuels } from "../functions/_lib/app/duel.js";
+import { pairKey } from "../functions/_lib/app/friends.js";
 import { poolRows, poolSql } from "./duel-pool-push.mjs";
+import { ghostRows, ghostSql, ghostProblems } from "./duel-ghosts-push.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.shadoku.net";
@@ -109,6 +111,30 @@ const leaks = (v) => SECRET_KEYS.filter((k) => keysOf(v).has(k));
     [plan.track.map((e) => e[1]), isSolved(fold(plan.track), row.solution), plan.ms, plan.track[plan.track.length - 1][0], JSON.stringify(plan) === JSON.stringify(again), plan.track.every((e, i) => i === 0 || e[0] >= plan.track[i - 1][0])],
     [["D", "C", "B", "A", "S"], true, 80000, 80000, true, true]);
   eq("…faster the higher the rating it stands in for, never under 1.5 s a piece", [paceMs(5, 1600, 5), paceMs(7, 400, 7), paceMs(5, 9000, 5)], [40000, 340000, 7500]);
+  // ghost runs
+  const g7 = poolRow(mkCase("unit7", 7)), runOf = (skill, seed = "g:1") => ghostRun({ walk: g7.walk, solution: g7.solution, body: g7.body, size: 7, skill, seed });
+  const runs = GHOST.skills.map((k) => runOf(k));
+  eq("a ghost run: the solver's order (S. H. Adow last), solved at its last event, every check passed, the same run for the same seed",
+    [runs.map((r) => r.track.filter((e, i, t) => i === t.length - 1 || t[i + 1][1] !== e[1]).map((e) => e[1]).join("")), runs.map((r) => isSolved(fold(r.track), g7.solution) && r.ms === r.track[r.track.length - 1][0]),
+      runs.map((r) => ghostProblems(r, g7)), JSON.stringify(runOf("steady")) === JSON.stringify(runs[1]), JSON.stringify(runOf("steady", "g:2")) === JSON.stringify(runs[1])],
+    [Array(3).fill("FEDCBAS"), [true, true, true], [[], [], []], true, false]);
+  const many = Array.from({ length: 60 }, (_, i) => GHOST.skills.map((k) => runOf(k, `m:${i}`)));
+  const errs = GHOST.skills.map((_, k) => many.reduce((x, r) => x + r[k].mistakes, 0)), lens = many.map((r) => r[1].ms).sort((x, y) => x - y);
+  eq("…some runs put a piece on a wrong tile first and move it (never more than 2), the shaky style most and the sharp one least; about the walkthrough's pace",
+    [errs[0] > errs[1] && errs[1] > errs[2] && errs[2] >= 0, many.flat().every((r) => r.mistakes <= GHOST.maxMistakes && !ghostProblems(r, g7).length), many.flat().some((r) => r.mistakes > 0),
+      lens[30] > paceMs(7, 1000, 7) * 0.8 && lens[30] < paceMs(7, 1000, 7) * 1.35],
+    [true, true, true, true]);
+  const fast = botFromGhost(runs[1], 1600), slow = botFromGhost(runs[1], 400), floor = botFromGhost(runs[1], 9000, { floorMs: 30000 });
+  const gaps = (t) => t.every((e, i) => e[0] - (i ? t[i - 1][0] : 0) >= DUEL.minStepMs);
+  eq("…scaled to the player: faster above 1000 points, slower below, the same moves, never two events closer than 1.5 s, never under the board's floor",
+    [fast.source, fast.ms < runs[1].ms && slow.ms > runs[1].ms, fast.track.map((e) => e.slice(1)), [fast, slow, floor].every((x) => gaps(x.track)), floor.ms, isSolved(fold(floor.track), g7.solution)],
+    ["ghost", true, runs[1].track.map((e) => e.slice(1)), true, 30000, true]);
+  eq("…the style follows the rating: shaky below 950, steady to 1150, sharp above", [800, 949, 950, 1150, 1151, 2000].map(ghostSkillFor), ["shaky", "shaky", "steady", "steady", "sharp", "sharp"]);
+  const realDir = path.join(ROOT, "engine", "puzzles_duel");
+  if (fs.existsSync(realDir)) { // the real pool, where it is at hand (master only): every run of every board passes, as the push requires
+    const { rows: pool } = poolRows(realDir), made = ghostRows(pool);
+    eq("the real pool: three runs a board, none refused", [made.rows.length === pool.length * 3, made.refused.slice(0, 3)], [true, []]);
+  }
   // the real thing, where the engine's folder is at hand (master only): a shipped 7 x 7 splits cleanly (it is refused later, as public)
   const real = path.join(ROOT, "engine", "puzzles", "shadoku_case3.json");
   if (fs.existsSync(real)) {
@@ -145,6 +171,23 @@ const leaks = (v) => SECRET_KEYS.filter((k) => keysOf(v).has(k));
   eq("before 0008: 503 schema on the duel, the wallet as always, the sweep and an account deletion do nothing wrong",
     [answer(await quiet(() => app("GET", "/api/app/duel", p.token))), answer(await quiet(() => app("POST", "/api/app/duel/queue", p.token, {}))), answer(await app("GET", "/api/app/wallet", p.token)), await sweepDuels(env, { now: T }), answer(await app("DELETE", "/api/account", p.token))],
     ["503 schema", "503 schema", 200, { due: 0, closed: 0 }, 200]);
+}
+
+/* ───────────── without migration 0014: a bot match replays the walkthrough, as before ───────────── */
+{
+  const dir = fs.mkdtempSync(path.join(tmp, "mig14-"));
+  for (const f of fs.readdirSync(path.join(ROOT, "migrations")).filter((f) => f.endsWith(".sql") && !f.startsWith("0014"))) fs.copyFileSync(path.join(ROOT, "migrations", f), path.join(dir, f));
+  const old = openD1(dir);
+  await siteTables(old);
+  env = envOf(old);
+  pushBoards(old, [mkCase("n5a", 5), mkCase("n6a", 6), mkCase("n7a", 7)]);
+  const p = await full("pre-14");
+  await app("POST", "/api/app/duel/queue", p.token, {});
+  for (let i = 0; i < 31; i++) { T += 2000; await app("GET", "/api/app/duel", p.token); }
+  const s = (await app("GET", "/api/app/duel", p.token)).body;
+  const plans = JSON.parse(old.raw.prepare("SELECT bot FROM duel_matches WHERE id = ?").get(s.match.id).bot);
+  eq("before 0014: the bot match is made and follows the walkthrough", [s.state, s.match.opponent.bot, plans.map((x) => x.source)], ["match", true, ["walk", "walk", "walk"]]);
+  await app("POST", "/api/app/duel/leave", p.token, { match: s.match.id });
 }
 
 /* ───────────── the database of the rest of the file ───────────── */
@@ -206,7 +249,7 @@ let botMatch;
   const s = await st(P);
   botMatch = s.match.id; P.seq = 0;
   eq("60 seconds: a bot, ranked, at the player's own rating; the first board starts in 10 seconds", [s.state, s.match.kind, s.match.opponent, s.match.board, s.match.boards.map((b) => [b.n, b.size, b.startsAt - T, b.deadline - b.startsAt, b.endedAt]), s.match.case, rows("SELECT * FROM duel_queue").length],
-    ["match", "ranked", { bot: true, name: "", avatar: "", rating: 1000 }, 1, [[1, 5, 10000, 180000, null]], undefined, 0]);
+    ["match", "ranked", { bot: true, ghost: true, name: "", avatar: "", rating: 1000 }, 1, [[1, 5, 10000, 180000, null]], undefined, 0]);
   const m = matchRow(botMatch), plans = JSON.parse(m.bot);
   eq("its plan: the walkthrough of each board at the pace of 1000 points", [plans.map((p) => [p.source, p.ms]), plans.map((p) => p.track.map((e) => e[1]).join("")), m.b, m.a_k],
     [[["walk", 80000], ["walk", 120000], ["walk", 170000]], ["DCBAS", "EDCBAS", "FEDCBAS"], null, 40]);
@@ -255,7 +298,7 @@ let firstMatch;
   eq("the second to wait finds the first: one match, both in it, nobody waiting", [ja.body.state, jb.body.state, sa.state, sa.match.id === firstMatch, sa.match.you, jb.body.match.you, rows("SELECT * FROM duel_queue").length, rows("SELECT * FROM duel_matches WHERE state = 'live'").length],
     ["queue", "match", "match", true, "a", "b", 0, 1]);
   eq("each sees the other's codename and rating, never the account", [sa.match.opponent, jb.body.match.opponent, JSON.stringify(sa).includes(B.account.id), JSON.stringify(jb.body).includes(A.account.id)],
-    [{ bot: false, name: "Lantern_B", avatar: "", rating: 1000 }, { bot: false, name: "Lantern_A", avatar: "", rating: 1000 }, false, false]);
+    [{ bot: false, ghost: false, name: "Lantern_B", avatar: "", rating: 1000 }, { bot: false, ghost: false, name: "Lantern_A", avatar: "", rating: 1000 }, false, false]);
   eq("in a match nobody can wait for another", [answer(await join(A)), (await join(A)).body.match.id === firstMatch], ["409 in_match", true]);
   await toStart(firstMatch, [A, B]);
   // what an answer says about a placement: nothing. A right tile and a wrong one are answered alike
@@ -441,6 +484,9 @@ const E = await full("net-e"), F = await full("net-f");
   eq("a changed file under an old id is not loaded over it", JSON.parse(one("SELECT body FROM duel_pool WHERE id = 'd5a'").body).title, "Board d5a");
 }
 
+/** Two accounts become friends (friends.js does it through a request and its answer: scripts/test-social.mjs). */
+const befriend = (a, b) => d1.raw.prepare("INSERT INTO friendships (id, requester, addressee, pair, state, created, answered) VALUES (?, ?, ?, ?, 'accepted', ?, ?) ON CONFLICT (pair) DO NOTHING").run(crypto.randomUUID(), a, b, pairKey(a, b), T, T);
+
 /* ───────────── a friendly match: by invitation, and it changes nothing ───────────── */
 {
   const Y = await full("friend-y"), Z = await full("friend-z");
@@ -448,7 +494,11 @@ const E = await full("net-e"), F = await full("net-f");
   const before = { a: one("SELECT * FROM duel_ratings WHERE account_id = ?", A.account.id), recs: rows("SELECT COUNT(*) AS n FROM duel_recordings")[0].n };
   eq("an invitation needs a signed-in account that is not the caller's", [answer(await app("POST", "/api/app/duel/invites", A.token, { to: A.account.id })), answer(await app("POST", "/api/app/duel/invites", A.token, { to: "google:nobody" })), answer(await app("POST", "/api/app/duel/invites", A.token, { to: (await guest()).account.id })), answer(await app("POST", "/api/app/duel/invites", A.token, {}))],
     ["400 self", "404 no_account", "404 no_account", "400 format"]);
-  const inv = await app("POST", "/api/app/duel/invites", A.token, { to: Y.account.id }), id = inv.body.invite.id;
+  // since migration 0017 an invitation is for a friend only (friends.js; scripts/test-social.mjs tests the friends themselves)
+  eq("…and a friend: Y is not A's friend yet, by account id or by codename", [answer(await app("POST", "/api/app/duel/invites", A.token, { to: Y.account.id })), answer(await app("POST", "/api/app/duel/invites", A.token, { codename: "Lantern_Y" })), answer(await app("POST", "/api/app/duel/invites", A.token, { codename: "No_Such_One" }))],
+    ["403 not_friend", "403 not_friend", "404 no_account"]);
+  befriend(A.account.id, Y.account.id);
+  const inv = await app("POST", "/api/app/duel/invites", A.token, { codename: "Lantern_Y" }), id = inv.body.invite.id;
   eq("A invites Y: open for a day; asked twice it is the same invitation", [inv.status, inv.body.invite.from, inv.body.invite.to, inv.body.invite.expires - T, inv.body.invite.state, (await app("POST", "/api/app/duel/invites", A.token, { to: Y.account.id })).body],
     [200, "you", "Lantern_Y", 86400000, "open", { ok: true, duplicate: true, invite: inv.body.invite }]);
   const inbox = (await app("GET", "/api/app/duel/invites", Y.token)).body;
@@ -562,6 +612,35 @@ const E = await full("net-e"), F = await full("net-f");
     [200, true, 1020, true, true, true, false, 403]);
 }
 
+/* ───────────── a Ghost: no recording near the player, so the ghost run of its style, scaled to its rating ───────────── */
+{
+  const pool = rows("SELECT id, size, difficulty, people, body, solution, walk FROM duel_pool WHERE active = 1").map((r) => ({ ...r, body: JSON.parse(r.body), solution: JSON.parse(r.solution), walk: JSON.parse(r.walk) }));
+  const made = ghostRows(pool);
+  d1.raw.exec(ghostSql(made.rows, { now: T }));
+  eq("the ghost runs are loaded: three a board, none refused", [made.refused, one("SELECT COUNT(*) AS n FROM duel_ghosts").n], [[], pool.length * 3]);
+  const G = await full("ghost-g");
+  d1.raw.prepare("INSERT INTO duel_ratings (account_id, rating, best_rating) VALUES (?, 1600, 1600)").run(G.account.id); // far from every recording
+  await join(G);
+  await wait(60000, [G], 2000);
+  const s = await st(G), m = matchRow(s.match.id), plans = JSON.parse(m.bot), ids = JSON.parse(m.boards);
+  const want = ids.map((id) => botFromGhost({ track: JSON.parse(one("SELECT track FROM duel_ghosts WHERE board_id = ? AND skill = 'sharp'", id).track) }, 1600));
+  eq("a Ghost: every board replays the sharp run of that board, scaled to 1600 points; still a bot to the rules (no account, ranked at the player's rating)",
+    [s.match.opponent, plans.map((x) => x.source), plans.map((x) => x.track.map((e) => e.slice(1))), plans.every((x, i) => x.ms >= want[i].ms), m.b, m.kind, leaks(s)],
+    [{ bot: true, ghost: true, name: "", avatar: "", rating: 1600 }, ["ghost", "ghost", "ghost"], want.map((x) => x.track.map((e) => e.slice(1))), true, null, "ranked", []]);
+  await toStart(s.match.id, [G]);
+  const first = plans[0].track[0][0];
+  await wait(first - 500, [G], 500);
+  const before = (await st(G)).match.placed.them;
+  T += 1000;
+  const after = (await st(G)).match.placed.them;
+  await wait(plans[0].ms - first, [G], 2000);
+  const b1 = (await st(G)).match.boards[0];
+  eq("…it plays by its run's times: nothing before its first placement, one piece after it, and the board is its at the run's end",
+    [before, after, b1.winner, b1.how, b1.them.ms], [0, 1, "them", "finish", plans[0].ms]);
+  await leave(G, s.match.id);
+  eq("…and nothing of a Ghost goes in a recording", rows("SELECT seat FROM duel_recordings WHERE match_id = ?", s.match.id).every((r) => r.seat === "a"), true);
+}
+
 /* ───────────── only one place moves a rating; deleting an account ───────────── */
 {
   const writers = [];
@@ -570,6 +649,9 @@ const E = await full("net-e"), F = await full("net-f");
   eq("only duel.js writes a rating", writers, ["functions/_lib/app/duel.js"]);
   eq("no duel endpoint is a hint or an answer endpoint", fs.readdirSync(path.join(ROOT, "functions", "api", "app", "duel"), { recursive: true }).map(String).map((f) => f.replace(/\\/g, "/")).sort(), ["events.js", "index.js", "invites", "invites/index.js", "invites/respond.js", "leave.js", "queue.js", "ranking.js"]);
   const names = () => ["duel_ratings", "duel_queue", "duel_dealt", "duel_recordings"].map((t) => rows(`SELECT COUNT(*) AS n FROM ${t} WHERE account_id = ?`, B.account.id)[0].n);
+  // DEAD-02: a ranked match that ended unlocked the 1v1 achievements of both players in its own batch (duel.js endStatements)
+  eq("the ranked matches A and B played unlocked duel_played for both, in the match's batch", ["duel_played"].map((x) => [A, B].map((p) => rows("SELECT tier FROM achievements WHERE account_id = ? AND achievement = ?", p.account.id, x).length > 0)), [[true, true]]);
+  befriend(A.account.id, B.account.id);
   await app("POST", "/api/app/duel/invites", B.token, { to: A.account.id });
   await app("POST", "/api/app/duel/invites", A.token, { to: B.account.id });
   await join(B);

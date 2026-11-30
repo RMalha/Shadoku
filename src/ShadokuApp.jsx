@@ -1171,6 +1171,10 @@ html:has(.sh-playroot),html:has(.sh-playroot) body{overflow:hidden;overscroll-be
   .sh-dos-ok{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sh-dos-mini{padding:4px 8px}
   .sh-dos-text{max-height:calc(4 * 1.38em);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin} /* four lines, the rest scrolls */
+  /* with a task (or a done line) the Master's story scrolls in three lines and the task sits under it, always whole (SITE-03: it was the part that was cut) */
+  .sh-dos-text.has-t{display:flex;flex-direction:column;max-height:none;overflow:visible}
+  .sh-dos-text.has-t .q{max-height:calc(3 * 1.38em);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .sh-dos-text.has-t .t{flex:none}
   .sh-dos-cue{display:none}
   .sh-dos.fin .sh-dos-note{display:none}
   .sh-enter{flex:1 1 100%;padding:9px 12px;font-size:14px}

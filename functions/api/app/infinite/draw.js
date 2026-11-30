@@ -1,6 +1,6 @@
 // POST /api/app/infinite/draw { ticket } | { difficulty }  →  { draw, puzzleId, difficulty, version, replay, reward, board }
-// One Infinite board for one paid "infinite" ad ticket (a ticket deals once), or, for an account with No ads or a membership,
-// for the difficulty alone. The board is one this account was never served; when its difficulty has none left, the one
+// One Infinite board for one paid "infinite" ad ticket (a ticket deals once), or, for an account with No ads or a membership
+// and for the browser build (X-Shadoku-Platform: web: Infinite is free there), for the difficulty alone. The board is one this account was never served; when its difficulty has none left, the one
 // served longest ago comes back as a replay that pays nothing. Errors and rules: functions/_lib/app/infinite.js drawBoard.
 import { json } from "../../../_lib/auth.js";
 import { readBody } from "../../../_lib/db.js";

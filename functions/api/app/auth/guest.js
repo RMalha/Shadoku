@@ -1,4 +1,5 @@
-// POST /api/app/auth/guest { installId?, appVersion?, tz?, birthYear? }  →  { token, expires, account: { id, kind: "guest", provider }, device }
+// POST /api/app/auth/guest { installId?, appVersion?, tz? }  →  { token, expires, account: { id, kind: "guest", provider }, device }
+// (A year of birth is never read or kept here: it stays on the phone, app/src/store/age.js.)
 // The app's first launch, silently: a new guest account ("guest:<uuid>"), this phone's device row and its bearer token (30 days,
 // renewed by POST /api/app/auth/refresh). A guest plays, earns and spends coins at once; real-money purchases and everything
 // with other players wait for a sign-in (functions/_lib/app/accounts.js: what the guest keeps then). No cookie is read or set.

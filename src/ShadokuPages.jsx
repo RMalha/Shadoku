@@ -17,7 +17,7 @@
  * with the backend, src/sync.js merges that storage with the account's copy, so the numbers are the same on every device.
  * Every string is a ui.about.*, ui.contact.*, ui.legal.*, ui.deleteAccount.*, ui.appGate.* or ui.profile.* key in src/locales/en.json.
  */
-import React, { useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { SiteHeader, SiteFooter, useLang, useAuth, useModals, AuthButtons, Avatar, Rich, CONTACT_EMAIL, PROFILE_PAGES, ContractEnvelope, CoffeeCard, LegalText } from "./ShadokuHome.jsx";
 import { AvatarMaker } from "./ShadokuAvatar.jsx";
 import { PUZZLES, normalizePuzzles, readPlayStats, fmtTime, dailyRecords } from "./ShadokuGame.jsx";
@@ -42,7 +42,20 @@ export function usePageTitle(key) {
 }
 
 /** Header + a centred column + footer. `current` marks the page in the ☰ menu. */
+/** A host that draws its own frame round a page (the Android app's screen: its own bar and back arrow, no site header or footer).
+ *  Its value is a component ({ current, wide, children }); the page's body comes as `children`, with the pages' stylesheet. The website sets none. */
+export const PageFrame = createContext(null);
+
 export function Page({ go, current, children, wide = false }) {
+  const Frame = useContext(PageFrame);
+  if (Frame) {
+    return (
+      <Frame current={current} wide={wide}>
+        <style data-shadoku="pages">{PAGES_CSS}</style>
+        <div className={`sh-page${wide ? " wide" : ""}`}>{children}</div>
+      </Frame>
+    );
+  }
   return (
     <div className="sh-root sh-pageroot">
       <style data-shadoku="pages">{PAGES_CSS}</style>

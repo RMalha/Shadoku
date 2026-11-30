@@ -15,7 +15,7 @@
  * Data goes through src/community.js (the backend, or this browser's storage without one). Strings: ui.ranking.*, ui.community.*,
  * ui.rate.*, ui.create.* in src/locales/en.json.
  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useLang, useAuth, useModals, Avatar, Rich, store } from "./ShadokuHome.jsx";
 import { Page, usePageTitle } from "./ShadokuPages.jsx";
 import { Board, BZ, buildGeometry, GAME_CSS, PUZZLES, DAILIES, readBestTimes } from "./ShadokuGame.jsx";
@@ -26,6 +26,17 @@ import CATALOG from "./creatorCatalog.json";
 import * as core from "./creatorCore.js";
 import { hasBadWords } from "./wordFilter.js";
 import { fetchRanking, listCommunity, publishCommunity, deleteCommunity, rateCommunity, RANKED_EVENT } from "./community.js";
+
+/* ═════════════════════════ a host's player ═════════════════════════ */
+/** A host with its own sign-in (the Android app) names the player and how to sign in: { user: { username, avatar } | null, openSignIn }.
+ *  The website sets none: the site's own session and sign-in window are used. */
+export const CommunityHost = createContext(null);
+function usePlayer() {
+  const host = useContext(CommunityHost);
+  const { user } = useAuth();
+  const modals = useModals();
+  return host ? { user: host.user || null, openSignIn: host.openSignIn || (() => {}) } : { user, openSignIn: modals.openSignIn };
+}
 
 /* ═════════════════════════ small pieces ═════════════════════════ */
 class ArtBoundary extends React.Component {
@@ -198,15 +209,14 @@ export function CommunityPage({ go }) {
 /** `meta`: the puzzle's list row; `initial`: the player's earlier rating (0 = none). */
 export function RateBox({ id, meta, initial = 0 }) {
   const { t } = useLang();
-  const { user } = useAuth();
-  const modals = useModals();
+  const { user, openSignIn } = usePlayer();
   const [stars, setStars] = useState(initial);
   const [hover, setHover] = useState(0);
   const [state, setState] = useState(initial ? "done" : ""); // "" | "busy" | "done" | error code
   const [agg, setAgg] = useState(meta ? { avg: meta.stars, count: meta.ratings } : null);
   if (meta && meta.mine) return <div className="sk-rate"><Styles /><b>{t("rate.title")}</b><p>{t("rate.own")}</p></div>;
   const rate = async (n) => {
-    if (!user) { modals.openSignIn(); return; }
+    if (!user) { openSignIn(); return; }
     setStars(n); setState("busy");
     const r = await rateCommunity(id, n);
     if (r.ok) { setAgg({ avg: r.avg, count: r.count }); setState("done"); } else setState(r.error || "error");
@@ -222,7 +232,7 @@ export function RateBox({ id, meta, initial = 0 }) {
             onPointerEnter={() => setHover(n)} onFocus={() => setHover(n)} onBlur={() => setHover(0)} onClick={() => rate(n)}>★</button>
         ))}
       </div>
-      {!user ? <button type="button" className="sh-link" onClick={modals.openSignIn}>{t("rate.signIn")}</button>
+      {!user ? <button type="button" className="sh-link" onClick={openSignIn}>{t("rate.signIn")}</button>
         : state === "done" ? <p>{t("rate.thanks")}{agg && agg.count ? ` ${t("rate.avg", { avg: agg.avg, n: agg.count })}` : ""}</p>
           : state && state !== "busy" ? <p className="bad" role="alert">{t(state === "own" ? "rate.own" : "rate.error")}</p>
             : <p>{t("rate.prompt")}</p>}
@@ -436,8 +446,7 @@ const PropIcon = ({ kind }) => (
 /* ═════════════════════════ /community/create ═════════════════════════ */
 export function CreatePage({ go }) {
   const { t } = useLang();
-  const { user } = useAuth();
-  const modals = useModals();
+  const { user, openSignIn } = usePlayer();
   usePageTitle("page.create");
   const diffName = useDiffName();
   const [tab, setTab] = useState(() => (store.get(DRAFT_KEY) ? "workshop" : "guide"));
@@ -590,10 +599,10 @@ export function CreatePage({ go }) {
   const errors = problems.filter((p) => p.level === "error");
   const canPublish = !errors.length && check.status === "unique";
   const publish = async () => {
-    if (!user) { modals.openSignIn(); return; }
+    if (!user) { openSignIn(); return; }
     setPub("busy");
     const r = await publishCommunity(draftCase(dr), check.difficulty, user);
-    if (r.ok) setPub({ id: r.id }); else { setPub(r); if (r.error === "auth") modals.openSignIn(); }
+    if (r.ok) setPub({ id: r.id }); else { setPub(r); if (r.error === "auth") openSignIn(); }
   };
   const playTest = () => { store.set("shadoku-create-test", JSON.stringify({ ...draftCase(dr, "draft-test"), difficulty: check.difficulty || "Easy" })); go("/community/play/draft-test"); };
 
@@ -913,7 +922,7 @@ const COMMUNITY_CSS = `
 .sh-cm-sizes{margin:0}.sh-tabs button{padding:9px 14px;border:0;border-radius:9px;background:none;color:var(--sh-cream);font:600 15px 'Barlow',sans-serif;cursor:pointer}
 .sh-tabs button:hover{background:rgba(217,155,38,.1)}.sh-tabs button.on{background:var(--sh-brass);color:#1a1408}.sh-tabs button small{opacity:.7;font-size:12px}
 .sh-cm-sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sh-cm-sort label{display:inline-flex;align-items:center;gap:8px;color:var(--sh-muted);font-weight:600;font-size:14px}
-.sh-cm-select,.sh-cr-select{padding:7px 30px 7px 12px;border-radius:9px;border:1px solid var(--sh-line);background:#1c1c25;color:var(--sh-cream);font:600 14px 'Barlow',sans-serif}
+.sh-cm-select,.sh-cr-select{padding:7px 30px 7px 12px;border-radius:9px;border:1px solid var(--sh-line);background:#1c1c25;color:var(--sh-cream);font:600 16px 'Barlow',sans-serif}
 .sh-cm-note{text-align:center;margin:24px 0}
 .sh-cm-empty{text-align:center}.sh-cm-group{margin:0 0 26px}
 .sh-cm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -955,7 +964,7 @@ const COMMUNITY_CSS = `
 .sh-cr-propgroup h4{margin:6px 0 6px;font-size:14px}.sh-cr-propgroup h4 small{color:var(--sh-muted);font-weight:500}
 .sh-cr-cls{display:inline-block;padding:1px 8px;border-radius:5px;font:700 12px 'Barlow',sans-serif;letter-spacing:.05em;text-transform:uppercase;background:#2a2a36}
 .sh-cr-cls.c-tall{background:#5a2b2b}.sh-cr-cls.c-perch{background:#5a4220}.sh-cr-cls.c-short{background:#24425a}.sh-cr-cls.c-low{background:#2b5a3a}
-.sh-cr-check{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.sh-cr-select.sm{padding:4px 24px 4px 8px;font-size:13px}
+.sh-cr-check{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.sh-cr-select.sm{padding:4px 24px 4px 8px;font-size:16px}
 .sh-cr-cast{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .sh-cr-cast li{display:flex;align-items:center;gap:6px;padding:4px;border-radius:12px;border:1px solid transparent}.sh-cr-cast li.on{border-color:var(--sh-brass);background:rgba(217,155,38,.08)}
 .sh-cr-face{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;color:var(--sh-cream);text-align:start;cursor:pointer;padding:0}

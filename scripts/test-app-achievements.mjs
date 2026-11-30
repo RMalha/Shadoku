@@ -100,7 +100,8 @@ const holds = (id) => rows("SELECT item_id FROM inventory WHERE account_id = ? A
   eq("a new account: every tier listed, none done, no badge", [body.achievements.length, body.achievements.filter((a) => a.done).length, body.badges, body.unlocked], [ACHIEVEMENTS.reduce((s, a) => s + a.tiers.length, 0), 0, [], []]);
   eq("an entry", body.achievements.find((a) => a.id === "contracts:3"), { id: "contracts:3", achievement: "contracts", group: "contracts", tier: 3, tiers: 10, target: 10, progress: 0, done: false, doneAt: null, reward: { badge: "wood" }, live: true });
   eq("every tutorial contract: progress is cases solved out of the set", (({ target, progress, reward }) => ({ target, progress, reward }))(body.achievements.find((a) => a.id === "tutorial:1")), { target: 2, progress: 0, reward: { items: ["ASSASSIN_PERMIT"], coins: 25 } });
-  eq("what is not built is listed, not live", body.achievements.filter((a) => !a.live).map((a) => a.achievement).filter((x, i, all) => all.indexOf(x) === i), ["invite_friend", "infinite", "duel_played", "duel_clean", "duel_comeback", "duel_streak", "duel_elo"]);
+  // DEAD-02 (2026-11-29): Infinite, the 1v1 and inviting a friend count now; one waits only while its table is missing (migrations 0008, 0010, 0017)
+  eq("every achievement is live once its feature's tables are there", body.achievements.filter((a) => !a.live).map((a) => a.achievement), []);
 }
 
 /* ───────────── contracts ───────────── */
@@ -178,6 +179,24 @@ const A = await guest(), AID = A.account.id;
   eq("nothing that is not built was unlocked", all.achievements.filter((a) => !a.live && a.done), []);
   eq("every reward item arrived once", rows("SELECT item_id, qty FROM inventory WHERE account_id = ? AND item_id IN (SELECT value FROM json_each(?))", AID, JSON.stringify(REWARD_ITEMS)).filter((r) => r.qty !== 1), []);
   eq("the only coins: the tutorial's 25", rows("SELECT delta, ref FROM ledger WHERE account_id = ? AND reason = 'achievement'", AID).map((l) => `${l.ref}:${l.delta}`), ["tutorial:1:25"]);
+}
+
+/* ───────────── DEAD-02: Infinite and the 1v1 count (their own tables; duel.js and infinite.js also unlock them as they happen) ───────────── */
+{
+  const P = await guest(), PID = P.account.id, X = "google:rival";
+  d1.raw.prepare("INSERT INTO solves (account_id, case_id, mode, difficulty, seconds, hints, at, day, op) VALUES (?, 'inf-1', 'infinite', 'easy', 300, 0, 0, '2026-11-25', 'x')").run(PID);
+  d1.raw.prepare("INSERT INTO duel_ratings (account_id, rating, played, wins, streak, best_streak, best_rating, updated) VALUES (?, 1210, 2, 2, 2, 2, 1210, 0)").run(PID);
+  const match = (id, a, b, result, aw, bw, firstWinner) => {
+    d1.raw.prepare(`INSERT INTO duel_matches (id, kind, a, b, a_rating, b_rating, boards, created, a_seen, b_seen, state, result, how, a_wins, b_wins, op)
+      VALUES (?, 'ranked', ?, ?, 1000, 1000, '[]', 0, 0, 0, 'done', ?, 'boards', ?, ?, 'x')`).run(id, a, b, result, aw, bw);
+    d1.raw.prepare("INSERT INTO duel_boards (match_id, n, board_id, starts_at, deadline, ended_at, winner, how) VALUES (?, 1, 'b1', 0, 1, 1, ?, 'finish')").run(id, firstWinner);
+  };
+  match("m-clean", PID, X, "a", 2, 0, "a"); // P won 2-0
+  match("m-back", X, PID, "b", 1, 2, "a"); // P (seat b) lost the first board and won 2-1
+  const got = (await list(P)).unlocked.map((u) => `${u.id}:${u.tier}`).sort();
+  eq("the catch-up: the first Infinite board, two ranked matches, a 2-0, a comeback, two wins in a row, 1200 points",
+    got.filter((x) => /^(infinite|duel_)/.test(x)), ["duel_clean:1", "duel_comeback:1", "duel_elo:1", "duel_played:1", "duel_streak:1", "infinite:1"]);
+  eq("…with the rewards first written (the punching bag, the never-give-up hat)", ["PUNCHING_BAG", "hat-neverGiveUp"].every((i) => holds(PID).includes(i)), true);
 }
 
 /* ───────────── a guest who signs in, deleting the account ───────────── */

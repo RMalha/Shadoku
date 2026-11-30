@@ -33,10 +33,11 @@
  *     Checks the signature of AdMob's server-side verification callback over the query string exactly as received, and returns
  *     transaction_id, custom_data (our ticket id), user_id (our account id) and ad_unit. AdMob's reward_amount is ignored.
  * @property {(p: { accountId: string, ticketId: string, integrity: unknown }) =>
- *   Promise<{ ok: true, transactionId: string, verified: "client" | "dev", integrity?: object } | { ok: false, error: "unconfigured" | "invalid" }>} verifyClientClaim
+ *   Promise<{ ok: true, transactionId: string, verified: "client" | "dev", integrity?: object } | { ok: false, error: "unconfigured" | "invalid" | "integrity_required" | "integrity_failed" | "integrity_unavailable", reason?: string, integrity?: object }>} verifyClientClaim
  *     The fallback when the callback is late or lost: the phone says the ad finished and proves it is a genuine install with a
  *     Play Integrity token. ads.js allows only a few of these a day. `integrity`: the verdict (integrity.js), for ads.js to
- *     keep and flag; in observe mode it refuses nothing.
+ *     keep and flag; in observe mode it refuses nothing, with INTEGRITY_ENFORCE=1 a verdict integrity_rules.js does not admit
+ *     is an `integrity_*` error (architecture 4.26).
  * @property {number} [claimWaitMs]
  *     A fallback claim made sooner than this after its ticket was made is refused as too early (ads.js claimTicket). Only the
  *     real verifier sets it: a test build is paid at once.

@@ -3,7 +3,8 @@
 // fixtures of scripts/fixtures/verifiers/ (README.md there says what each one is and which are recordings). No network.
 // What is checked, above all: with nothing configured nothing is granted and Google is never asked; a purchase, a callback or a
 // notification is believed only when Google says so, for OUR app, product, ad unit and account; each pays or is taken back
-// once; and a Play Integrity verdict is kept and flagged but never refuses anything (observe mode).
+// once; a Play Integrity verdict is kept and flagged but never refuses anything in observe mode; and with INTEGRITY_ENFORCE=1 an ad
+// ticket, an ad claim and every reward-bearing call pay only on a verdict the rule admits (integrity_rules.js; architecture 4.26).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,9 +13,11 @@ import { sha256b64u } from "../functions/_lib/auth.js";
 import { sealAppToken } from "../functions/_lib/app/context.js";
 import { accountHash } from "../functions/_lib/app/billing.js";
 import { integrityHash } from "../functions/_lib/app/integrity.js";
-import { derToRaw, adUnits, SSV_KEYS_URL, SSV_KEYS_KV } from "../functions/_lib/app/admob.js";
+import { derToRaw, adUnits, ssvParams, SSV_KEYS_URL, SSV_KEYS_KV } from "../functions/_lib/app/admob.js";
 import { PLAY_PACKAGE } from "../functions/_lib/app/google.js";
 import { AD_CLAIM_WAIT_MS } from "../functions/_lib/app/economy.js";
+import { REFRESH_MS, STANDING_MS, integrityEnforced, refusalAnswer, refusalOf, standingAdmits } from "../functions/_lib/app/integrity_rules.js";
+import { admitReward, integrityExempt, laneOf } from "../functions/_lib/app/integrity_enforce.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIX = path.join(ROOT, "scripts", "fixtures", "verifiers");
@@ -25,7 +28,7 @@ const enc = new TextEncoder();
 let n = 0; const bad = [];
 const ok = (what, cond) => { n++; if (!cond) bad.push(what); };
 const eq = (what, got, want) => ok(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`, JSON.stringify(got) === JSON.stringify(want));
-{ const { warn } = console; console.warn = (...a) => { if (!/"at":"google"/.test(String(a[0]))) warn(...a); }; const { log } = console; console.log = (...a) => { if (!/"at":"retention"/.test(String(a[0]))) log(...a); }; }
+{ const { warn } = console; console.warn = (...a) => { if (!/"at":"(google|integrity)"/.test(String(a[0]))) warn(...a); }; const { log } = console; console.log = (...a) => { if (!/"at":"retention"/.test(String(a[0]))) log(...a); }; }
 
 /* ───────────── keys made for this run (nothing secret is kept in the repository) ───────────── */
 const b64 = (buf) => Buffer.from(buf).toString("base64"), b64u = (buf) => Buffer.from(buf).toString("base64url");
@@ -130,11 +133,11 @@ const FILES = { "/api/app/ads/ticket": "app/ads/ticket/index.js", "/api/cron/ret
 const tokens = new Map();
 const tokenFor = async (id) => { if (!tokens.has(id)) tokens.set(id, await sealAppToken(BARE, { id })); return tokens.get(id); };
 /** Calls an endpoint. `as`: an account id (a token without a device is made for it); `token`: a bearer token as it is. → { status, body } */
-async function hit(method, where, { as, token, body, env = LIVE, host = SITE } = {}) {
+async function hit(method, where, { as, token, body, env = LIVE, host = SITE, headers = {} } = {}) {
   const url = new URL(host + where);
   const file = FILES[url.pathname] || `${url.pathname.slice("/api/".length)}.js`;
   const handler = (await import(pathToFileURL(path.join(ROOT, "functions", "api", file)).href))[`onRequest${method[0]}${method.slice(1).toLowerCase()}`];
-  const h = new Headers({ "CF-Connecting-IP": "10.9.0.1" });
+  const h = new Headers({ "CF-Connecting-IP": "10.9.0.1", ...headers });
   if (as) h.set("Authorization", `Bearer ${await tokenFor(as)}`);
   if (token) h.set("Authorization", `Bearer ${token}`);
   const request = new Request(url, { method, headers: h, body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body) });
@@ -389,6 +392,15 @@ const ticketRow = (id, account, placement = "coins") => d1.raw.prepare("INSERT I
   const decSent = Object.entries(decParams).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
   const decSig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, adKey.privateKey, enc.encode(decodeURIComponent(decSent))));
   eq("a callback signed the way Google signs it (over the decoded query) and sent encoded, the way AdMob sends it: paid", [(await ssv(`?${decSent}&signature=${b64u(rawToDer(decSig))}&key_id=${AD_KEY_ID}`)).status, one("SELECT verified FROM ad_tickets WHERE id = 'dec-ticket-0001'").verified], [200, "ssv"]);
+  // SEC-01 (2026-11-29): somebody's OWN ad unit, with custom_data "<ticket>&ad_unit=<ours>". Google signs the decoded query, which then
+  // names ad_unit twice; re-escaping their "&ad_unit=" as %26 made the query as received read OUR unit first. Read from what verified: refused.
+  ticketRow("sec01-ticket-001", A, "hint");
+  const attack = { ad_network: "5450213213286189855", ad_unit: "1111111111", custom_data: `sec01-ticket-001&ad_unit=${AD_UNIT}`, reward_amount: "1", reward_item: "x", timestamp: String(NOW), transaction_id: "sec01tx000001", user_id: A };
+  const attackSigned = Object.entries(attack).map(([k, v]) => `${k}=${v}`).join("&");
+  const attackSig = `&signature=${b64u(rawToDer(new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, adKey.privateKey, enc.encode(attackSigned)))))}&key_id=${AD_KEY_ID}`;
+  const asSent = Object.entries(attack).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&"), rewritten = attackSigned.replace("&ad_unit=1111111111", "%26ad_unit%3D1111111111");
+  eq("SEC-01: another publisher's callback whose custom_data carries our ad unit, as sent or with its escapes moved: refused, nothing paid", [(await ssv(`?${asSent}${attackSig}`)).status, (await ssv(`?${rewritten}${attackSig}`)).status, one("SELECT paid_at FROM ad_tickets WHERE id = 'sec01-ticket-001'").paid_at], [403, 403, null]);
+  eq("SEC-01: ad_unit, custom_data, user_id or transaction_id twice is no callback of Google's; other names may repeat", [ssvParams("ad_unit=1&ad_unit=2", true), ssvParams("custom_data=a&x=1&custom_data=b", false), ssvParams("user_id=a&user_id=a", true), ssvParams("transaction_id=1&transaction_id=1", false), ssvParams("x=1&x=2&ad_unit=3", true)?.get("ad_unit"), ssvParams("user_id=guest%3Aabc", false)?.get("user_id"), ssvParams("user_id=guest:a%3Ab", true)?.get("user_id")], [null, null, null, null, "3", "guest:abc", "guest:a%3Ab"]);
 
   // 24 hours
   const m2 = G.calls.length;
@@ -491,6 +503,181 @@ const integrityToken = (requestHash, change = {}) => {
   eq("a failing verdict is answered exactly like a passing one, kept and flagged; nothing is blocked", [failing.status, failing.body, fdev().state, fdev().licence, flagsOf(fid).map((f) => [f.for, f.state, f.why]), (await hit("GET", "/api/app/wallet", fw)).status], [200, { ok: true }, "fail", "UNLICENSED", [["device", "fail", ["device"]]], 200]);
   eq("a token made for another account, no token, no service account", [(await report(integrityToken(await integrityHash("device", id)), fw)).body, flagsOf(fid).at(-1).why, (await report("", fw)).status, (await report(undefined, fw)).status, (await report("x", fw, { ...BARE, ADMOB_AD_UNITS: AD_UNIT })).status], [{ ok: true }, ["request"], 400, 400, 503]);
   eq("a caller with no device row (the site's own test sign-in) has a flag when it fails and nothing else kept", [(await report(integrityToken(await integrityHash("device", B), { "appIntegrity.appRecognitionVerdict": "UNEVALUATED" }), { as: B })).body, flagsOf(B).map((f) => [f.state, f.why, f.dev])], [{ ok: true }, [["fail", ["app"], ""]]]);
+}
+
+/* ───────────── Play Integrity ENFORCED: INTEGRITY_ENFORCE=1 (integrity_rules.js, integrity_enforce.js; architecture 4.26) ───────────── */
+{
+  // the rule, by itself
+  const PASS = { state: "pass", why: [], app: "PLAY_RECOGNIZED", device: ["MEETS_DEVICE_INTEGRITY"], licence: "LICENSED" };
+  const failing = (change) => ({ ...PASS, state: "fail", ...change });
+  eq("the rule: Play-recognised app, device integrity, our fresh token for this call; the licence is not required", [
+    refusalOf(PASS), refusalOf({ ...PASS, device: ["MEETS_BASIC_INTEGRITY", "MEETS_DEVICE_INTEGRITY", "MEETS_STRONG_INTEGRITY"] }),
+    refusalOf({ ...PASS, licence: "UNLICENSED" }), refusalOf({ ...PASS, licence: "UNEVALUATED" }),
+    refusalOf(failing({ why: ["device"], device: [] })), refusalOf(failing({ why: ["device"], device: ["MEETS_BASIC_INTEGRITY"] })), refusalOf(failing({ why: ["device"], device: ["MEETS_VIRTUAL_INTEGRITY"] })),
+    refusalOf(failing({ why: ["app"], app: "UNRECOGNIZED_VERSION" })), refusalOf(failing({ why: ["app"], app: "UNEVALUATED" })),
+    refusalOf(failing({ why: ["stale"] })), refusalOf(failing({ why: ["request"] })), refusalOf(failing({ why: ["package"] })), refusalOf({ ...PASS, device: "MEETS_DEVICE_INTEGRITY" }),
+    refusalOf({ state: "missing" }), refusalOf({ state: "invalid" }), refusalOf({ state: "error" }), refusalOf({ state: "unconfigured" }), refusalOf(null), refusalOf({ state: "maybe" }), refusalOf({ ...PASS, state: undefined }),
+  ], ["", "", "", "", "device", "device", "device", "app", "app", "token", "token", "token", "device", "missing", "invalid", "unavailable", "unavailable", "missing", "invalid", "invalid"]);
+  eq("…and the answer each refusal gets", ["unavailable", "missing", "unsupported", "device", "app", "token", "invalid"].map((w) => { const a = refusalAnswer(w); return `${a.status} ${a.error}`; }),
+    ["503 integrity_unavailable", "403 integrity_required", "403 integrity_unsupported", "403 integrity_failed", "403 integrity_failed", "403 integrity_failed", "403 integrity_failed"]);
+  eq("only INTEGRITY_ENFORCE=1 switches it on", [{ INTEGRITY_ENFORCE: "1" }, { INTEGRITY_ENFORCE: " 1 " }, { INTEGRITY_ENFORCE: "0" }, { INTEGRITY_ENFORCE: "" }, {}, { INTEGRITY_ENFORCE: "true" }, { INTEGRITY_ENFORCE: "yes" }, null].map(integrityEnforced),
+    [true, true, false, false, false, false, false, false]);
+  eq("a pass kept on a phone vouches for it for 15 minutes, a failing one never", [standingAdmits(PASS, NOW - STANDING_MS + 1, NOW), standingAdmits(PASS, NOW - STANDING_MS, NOW), standingAdmits(PASS, NOW + 1000, NOW),
+    standingAdmits(PASS, null, NOW), standingAdmits(PASS, undefined, NOW), standingAdmits(failing({ why: ["device"], device: [] }), NOW, NOW), REFRESH_MS < STANDING_MS], [true, false, false, false, false, false, true]);
+  // the lanes: a bearer token is the Android app; a website session has no lane yet (the hook for a web or iOS client)
+  const ENF = { ...LIVE, INTEGRITY_ENFORCE: "1" };
+  const bearer = new Request(`${SITE}/api/app/sync`, { headers: { Authorization: "Bearer x" } }), site = new Request(`${SITE}/api/app/sync`);
+  const bare = { d: d1, env: ENF, id: "google:lane", dev: "", now: NOW };
+  eq("lanes: the app's bearer token is held to Play Integrity; a website session is refused under enforcement, admitted in observe mode", [
+    laneOf(bare, bearer), laneOf(bare, site), await admitReward(bare, site, "sync", "e1"), await admitReward({ ...bare, env: LIVE }, site, "sync", "e1"),
+  ], ["android", "site", { ok: false, status: 403, body: { error: "integrity_unsupported" }, why: "unsupported", verdict: null }, { ok: true, observe: true }]);
+  const preview = new Request("https://test.shadoku.pages.dev/api/app/sync"), localhost = new Request("http://localhost:8788/api/app/sync");
+  eq("a test host with a DEV flag stays in observe mode; the production domain never does", [
+    integrityExempt({ DEV_ADS: "1" }, preview), integrityExempt({ DEV_KIT: "1" }, localhost), integrityExempt({ DEV_BILLING: "1" }, preview), integrityExempt({}, preview), integrityExempt({ DEV_ADS: "1" }, site),
+  ], [true, true, true, false, false]);
+
+  let ipn = 0;
+  const enfGuest = async () => (await hit("POST", "/api/app/auth/guest", { body: {}, env: ENF, headers: { "CF-Connecting-IP": `10.9.8.${++ipn}` } })).body;
+  const H = (token) => (token ? { "X-Shadoku-Integrity": token } : {});
+  const decodes = () => asked(/decodeIntegrityToken/).length;
+  const devRow = (id) => { const r = one("SELECT integrity, integrity_at FROM devices WHERE account_id = ?", id); return r && r.integrity ? { ...JSON.parse(r.integrity), at: r.integrity_at } : null; };
+  const googleDown = () => G.fail.push({ match: /decodeIntegrityToken/, status: 500 }, { match: /decodeIntegrityToken/, status: 500 }, { match: /decodeIntegrityToken/, status: 500 });
+  const today = () => new Date(NOW).toISOString().slice(0, 10);
+
+  /* the ad ticket: no ticket, no ad, nothing for AdMob's callback or the fallback to pay */
+  {
+    const g = await enfGuest(), who = { token: g.token }, id = g.account.id;
+    eq("guest creation stays in observe mode: made with no token", [typeof g.token, typeof g.device], ["string", "string"]);
+    const ticket = (token, env = ENF, placement = "hint") => hit("POST", "/api/app/ads/ticket", { ...who, body: { placement }, headers: H(token), env });
+    const tickets = () => one("SELECT COUNT(*) AS n FROM ad_tickets WHERE account_id = ?", id).n;
+    const hashT = (placement = "hint") => integrityHash("ad_ticket", `${id}|${placement}`);
+    let m = decodes(), r = await ticket("");
+    eq("enforced: a ticket with no token and nothing kept on the phone is refused, no ticket, Google not asked", [r.status, r.body, tickets(), decodes() - m], [403, { error: "integrity_required" }, 0, 0]);
+    r = await ticket(integrityToken(await hashT(), { "deviceIntegrity.deviceRecognitionVerdict": ["MEETS_BASIC_INTEGRITY"] }));
+    eq("…a phone that meets only basic integrity: refused, no ticket, the verdict kept and flagged", [r.status, r.body, tickets(), devRow(id).state, flagsOf(id).map((f) => [f.for, f.state, f.why])],
+      [403, { error: "integrity_failed", reason: "device" }, 0, "fail", [["ad_ticket", "fail", ["device"]]]]);
+    eq("…a build Play does not know, a token made for another placement, one Google cannot decode", [
+      (await ticket(integrityToken(await hashT(), { "appIntegrity.appRecognitionVerdict": "UNRECOGNIZED_VERSION" }))).body.reason,
+      (await ticket(integrityToken(await hashT("coins")))).body.reason, (await ticket("not-a-token-play-ever-made")).body.reason, tickets(),
+    ], ["app", "token", "invalid", 0]);
+    m = decodes();
+    r = await ticket(integrityToken(await hashT()));
+    eq("a passing token: the ticket is made, and the pass is kept on the phone's row", [r.status, typeof r.body.ticket, tickets(), devRow(id).state, devRow(id).for, devRow(id).at, decodes() - m], [200, "string", 1, "pass", "ad_ticket", NOW, 1]);
+    const passedAt = NOW;
+    NOW += 60 * 1000; m = decodes();
+    const s1 = await ticket(""), s2 = await ticket(integrityToken(await hashT()));
+    eq("for 5 minutes that pass stands: with a token or without, no Google call", [s1.status, s2.status, decodes() - m, devRow(id).at], [200, 200, 0, passedAt]);
+    NOW += REFRESH_MS; m = decodes();
+    r = await ticket(integrityToken(await hashT()));
+    eq("after 5 minutes a token sent is decoded again, and the pass renewed", [r.status, decodes() - m, devRow(id).at], [200, 1, NOW]);
+    NOW += STANDING_MS - 60 * 1000; m = decodes();
+    r = await ticket("");
+    eq("a pass under 15 minutes old admits a call with no token", [r.status, decodes() - m], [200, 0]);
+    NOW += 2 * 60 * 1000;
+    r = await ticket("");
+    eq("…an older one does not", [r.status, r.body], [403, { error: "integrity_required" }]);
+    googleDown();
+    r = await ticket(integrityToken(await hashT()));
+    eq("Google cannot be asked and no pass stands: 503, try later, no ticket", [r.status, r.body], [503, { error: "integrity_unavailable" }]);
+    await ticket(integrityToken(await hashT()));
+    NOW += REFRESH_MS + 60 * 1000;
+    googleDown();
+    r = await ticket(integrityToken(await hashT()));
+    eq("…with a pass from the last 15 minutes, Google being down admits the call on that pass", r.status, 200);
+    r = await ticket(integrityToken(await hashT(), { "deviceIntegrity.deviceRecognitionVerdict": [] }));
+    eq("a fresh failing verdict outweighs the pass kept before it", [r.status, r.body.reason, devRow(id).state], [403, "device", "fail"]);
+    eq("…and no pass is left to stand for the next call", (await ticket("")).body, { error: "integrity_required" });
+    eq("observe mode (INTEGRITY_ENFORCE=0) refuses nothing: the same phone gets a ticket with no token", (await ticket("", { ...LIVE, INTEGRITY_ENFORCE: "0" })).status, 200);
+  }
+
+  /* the fallback claim: its own token, for its own ticket */
+  {
+    const g = await enfGuest(), who = { token: g.token }, id = g.account.id;
+    const newTicket = async (placement = "hint") => (await hit("POST", "/api/app/ads/ticket", { ...who, body: { placement }, headers: H(integrityToken(await integrityHash("ad_ticket", `${id}|${placement}`))), env: ENF })).body.ticket;
+    const claim = (ticket, token, env = ENF) => hit("POST", "/api/app/ads/claim", { ...who, body: { ticket }, headers: H(token), env });
+    const paid = (t) => one("SELECT paid_at FROM ad_tickets WHERE id = ?", t).paid_at;
+    const t1 = await newTicket();
+    NOW += AD_CLAIM_WAIT_MS;
+    let r = await claim(t1, "");
+    eq("enforced: a claim with no token is refused, even with a pass standing on the phone (the claim needs its own)", [r.status, r.body, paid(t1)], [403, { error: "integrity_required" }, null]);
+    r = await claim(t1, integrityToken(await integrityHash("ad_claim", t1), { "deviceIntegrity.deviceRecognitionVerdict": [] }));
+    eq("…a failing device: refused, unpaid, the verdict kept on the phone's row", [r.status, r.body, paid(t1), devRow(id).state, devRow(id).for], [403, { error: "integrity_failed", reason: "device" }, null, "fail", "ad_claim"]);
+    r = await claim(t1, integrityToken(await integrityHash("ad_claim", "some-other-ticket")));
+    eq("…a token made for another ticket", [r.status, r.body.reason, paid(t1)], [403, "token", null]);
+    googleDown();
+    r = await claim(t1, integrityToken(await integrityHash("ad_claim", t1)));
+    eq("…Google cannot be asked: 503, unpaid", [r.status, r.body, paid(t1)], [503, { error: "integrity_unavailable" }, null]);
+    r = await claim(t1, integrityToken(await integrityHash("ad_claim", t1)));
+    eq("a passing token made for this ticket pays it, once", [r.status, r.body.result, r.body.reward, !!paid(t1), (await claim(t1, integrityToken(await integrityHash("ad_claim", t1)))).body.result], [200, "ok", { hints: 1 }, true, "duplicate"]);
+    const t3 = await newTicket();
+    NOW += AD_CLAIM_WAIT_MS;
+    eq("without the service account the fallback is shut as before (503 ads_unavailable)", (await claim(t3, "x", { ...ENF, PLAY_SERVICE_ACCOUNT: "" })).body, { error: "ads_unavailable" });
+    const t2 = await newTicket("coins");
+    NOW += 2000;
+    const cb = await hit("GET", `/api/app/ads/ssv${await signedCallback({ ad_network: "5450213213286189855", ad_unit: AD_UNIT, custom_data: t2, reward_amount: "1", reward_item: "Reward", timestamp: String(NOW), transaction_id: "feedc0de0e01", user_id: id })}`, { env: ENF });
+    eq("AdMob's own callback pays a ticket the gate let through (it comes from Google: no phone verdict to read)", [cb.status, cb.body.result, one("SELECT verified FROM ad_tickets WHERE id = ?", t2).verified], [200, "ok", "ssv"]);
+  }
+
+  /* test hosts, and a server with no key */
+  {
+    const g = await enfGuest(), who = { token: g.token };
+    const PREVIEW = "https://test.shadoku.pages.dev", DEV = { ...ENF, DEV_ADS: "1", DEV_KIT: "1" };
+    const t = await hit("POST", "/api/app/ads/ticket", { ...who, body: { placement: "hint" }, env: DEV, host: PREVIEW });
+    const c = await hit("POST", "/api/app/ads/claim", { ...who, body: { ticket: t.body.ticket }, env: DEV, host: PREVIEW });
+    eq("the test server (DEV_ADS on a preview address) works as before, enforcement or not", [t.status, c.status, c.body.result], [200, 200, "ok"]);
+    eq("…but DEV_ADS on the production domain exempts nothing", (await hit("POST", "/api/app/ads/ticket", { ...who, body: { placement: "hint" }, env: DEV })).body, { error: "integrity_required" });
+    const NOKEY = { ...ENF, PLAY_SERVICE_ACCOUNT: "" }, m = decodes();
+    const sy = await hit("POST", "/api/app/sync", { ...who, body: { events: [{ eventId: "enf-nokey-1", type: "streak_claim", date: today() }], tz: 0 }, env: NOKEY });
+    eq("enforced on a server with no service account: every reward refused (fail closed), and Google never asked", [
+      (await hit("POST", "/api/app/ads/ticket", { ...who, body: { placement: "hint" }, env: NOKEY, headers: H("some.token") })).body,
+      (await hit("POST", "/api/app/streak/claim", { ...who, body: { date: today() }, env: NOKEY })).body, sy.body.results[0].result, sy.body.integrity, decodes() - m,
+    ], [{ error: "integrity_unavailable" }, { error: "integrity_unavailable" }, "deferred", { error: "integrity_unavailable" }, 0]);
+    eq("a purchase stays in observe mode: Google verified it, it is granted with no token", (await verify(A, "coins_500", bought(), ENF)).status, 200);
+  }
+
+  /* a sync: the reward-bearing events are held, the rest applied */
+  {
+    const g = await enfGuest(), who = { token: g.token }, id = g.account.id;
+    const sync = (events, token, env = ENF) => hit("POST", "/api/app/sync", { ...who, body: { events, tz: 0 }, headers: H(token), env });
+    const res = (r) => r.body.results.map((x) => `${x.eventId}:${x.result}${x.reason ? `:${x.reason}` : ""}`);
+    const acc = () => one("SELECT a.last_sync, s.last_date FROM accounts a LEFT JOIN streaks s ON s.account_id = a.id WHERE a.id = ?", id);
+    const streak = { eventId: "enf-streak-1", type: "streak_claim", date: today() };
+    const before = acc();
+    let r = await sync([{ eventId: "enf-hint-01", type: "hint_use", caseId: "S1" }, streak]);
+    eq("enforced: a reward-bearing batch with no token and no pass: the reward is held, the rest applied, the answer says why", [r.status, res(r)[1], res(r)[0].includes("deferred"), r.body.integrity, acc()],
+      [200, "enf-streak-1:deferred:integrity", false, { error: "integrity_required" }, before]);
+    r = await sync([streak], integrityToken(await integrityHash("sync", "enf-streak-1"), { "appIntegrity.appRecognitionVerdict": "UNEVALUATED" }));
+    eq("…a failing token: still held, with the reason", [res(r), r.body.integrity, acc().last_date], [["enf-streak-1:deferred:integrity"], { error: "integrity_failed", reason: "app" }, before.last_date]);
+    r = await sync([streak], integrityToken(await integrityHash("sync", "enf-streak-1")));
+    eq("…sent again with a passing token: paid", [res(r), r.body.integrity, acc().last_date], [["enf-streak-1:ok"], undefined, today()]);
+    NOW += 3 * 60 * 1000;
+    r = await sync([{ eventId: "enf-quest-1", type: "quest_claim", questId: "no-such-quest" }]);
+    eq("for 15 minutes the pass kept on the phone admits a batch with no token (the phone asks Play every 5 minutes)", [res(r), r.body.integrity], [["enf-quest-1:rejected:unknown_quest"], undefined]);
+    NOW += STANDING_MS + 60 * 1000;
+    r = await sync([{ eventId: "enf-quest-2", type: "quest_claim", questId: "no-such-quest" }, { eventId: "enf-hint-02", type: "hint_use", caseId: "S1" }]);
+    eq("…then it needs a token again", [res(r)[0], r.body.integrity, res(r)[1].includes("deferred")], ["enf-quest-2:deferred:integrity", { error: "integrity_required" }, false]);
+    r = await sync([{ eventId: "enf-hint-03", type: "hint_use", caseId: "S1" }]);
+    eq("a batch with no reward in it needs no token", [res(r)[0].includes("deferred"), r.body.integrity], [false, undefined]);
+  }
+
+  /* the direct claims (the app sends these as sync events; the endpoints must not be a way around the sync) */
+  {
+    const g = await enfGuest(), who = { token: g.token }, id = g.account.id;
+    const direct = (where, body, token) => hit("POST", where, { ...who, body, headers: H(token), env: ENF });
+    eq("enforced: /streak/claim, /quests/claim and /social/claim pay nothing without a verdict", [
+      (await direct("/api/app/streak/claim", { date: today() })).body, (await direct("/api/app/quests/claim", { questId: "q" })).body, (await direct("/api/app/social/claim", { network: "facebook" })).body,
+    ], Array(3).fill({ error: "integrity_required" }));
+    const r = await direct("/api/app/streak/claim", { date: today() }, integrityToken(await integrityHash("claim", id)));
+    eq("…with a token made for them they answer as before, and the pass then stands for the next", [r.status, r.body.result, (await direct("/api/app/social/claim", { network: "facebook" })).body.reason], [200, "ok", "not_opened"]);
+  }
+
+  /* a session with no device row (only tests and the site's test sign-in make one) */
+  {
+    const hashB = await integrityHash("ad_ticket", `${B}|hint`);
+    const r1 = await hit("POST", "/api/app/ads/ticket", { as: B, body: { placement: "hint" }, headers: H(integrityToken(hashB)), env: ENF });
+    const r2 = await hit("POST", "/api/app/ads/ticket", { as: B, body: { placement: "hint" }, env: ENF });
+    eq("a session with no device row has nowhere to keep a pass: each call needs its own token", [r1.status, r2.status, r2.body.error], [200, 403, "integrity_required"]);
+  }
 }
 
 /* ───────────── in all ───────────── */

@@ -12,7 +12,7 @@ import { randomToken } from "../auth.js";
 import { AD_COIN_REWARD, AD_TICKET_TTL_MS, dayKey } from "./economy.js";
 import { snapshot } from "./context.js";
 import { integrityStatements } from "./integrity.js";
-import { INFINITE_DIFFICULTIES, hasBoards, infiniteReady } from "./infinite.js";
+import { INFINITE_DIFFICULTIES, hasBoards, infiniteReady, lockedAnswer } from "./infinite.js";
 
 const PLACEMENTS = ["coins", "hint", "quest_refresh", "shop_refresh", "infinite"];
 const rewardOf = (placement) => (placement === "coins" ? { coins: AD_COIN_REWARD } : placement === "hint" ? { hints: 1 } : placement === "quest_refresh" ? { questRefresh: 1 }
@@ -20,7 +20,7 @@ const rewardOf = (placement) => (placement === "coins" ? { coins: AD_COIN_REWARD
 
 /**
  * Before the ad: → { status, body: { ticket, placement, reward } }, or 409 "cap" when today's coin ads are used up (no ad should
- * be shown). "infinite" needs `difficulty` (400 difficulty), and answers 409 "empty" when that difficulty has no active board
+ * be shown). "infinite" needs `difficulty` (400 difficulty), answers 403 "infinite_locked" when the account may not open Infinite, 409 "empty" when that difficulty has no active board
  * (no ad is shown for nothing) and 503 "schema" before migration 0010.
  */
 export async function createTicket(ctx, placement, { difficulty } = {}) {
@@ -30,6 +30,8 @@ export async function createTicket(ctx, placement, { difficulty } = {}) {
   if (placement === "infinite") {
     if (!INFINITE_DIFFICULTIES.includes(difficulty)) return { status: 400, body: { error: "difficulty" } };
     if (!(await infiniteReady(d))) return { status: 503, body: { error: "schema" } };
+    const locked = await lockedAnswer(d, id); // 403 infinite_locked: no ad for a draw that would be refused (infinite.js)
+    if (locked) return locked;
     if (!(await hasBoards(d, difficulty))) return { status: 409, body: { error: "empty", difficulty } };
     payload = JSON.stringify({ difficulty });
   }
@@ -97,8 +99,10 @@ export async function payTicket(d, cfg, { ticketId, account, transactionId, adUn
  *   - a claim sooner than the verifier's `claimWaitMs` after the ticket was made is too early: 409 "early" with how long is
  *     left, and Google is not asked (a test build's verifier has no wait and is paid at once);
  *   - a ticket the callback paid meanwhile is "duplicate", and a ticket that is not the caller's is rejected, without asking either;
- *   - then the verifier reads the Play Integrity token. OBSERVE MODE: its verdict is kept on the device and flagged when it is
- *     not a pass (integrity.js), and the claim stands whatever it says, inside the few-a-day limit payTicket keeps.
+ *   - then the verifier reads the Play Integrity token. Its verdict is kept on the device and flagged when it is not a pass
+ *     (integrity.js). In observe mode the claim stands whatever it says, inside the few-a-day limit payTicket keeps; with
+ *     INTEGRITY_ENFORCE=1 a verdict integrity_rules.js does not admit is refused (403 integrity_required | integrity_failed,
+ *     503 integrity_unavailable) and nothing is paid.
  * → { status, body }
  */
 export async function claimTicket(ctx, verifier, { ticket, integrity }) {
@@ -111,9 +115,16 @@ export async function claimTicket(ctx, verifier, { ticket, integrity }) {
     if (now - t.created < wait) return { status: 409, body: { error: "early", retryInMs: wait - (now - t.created) } };
   }
   const v = await verifier.verifyClientClaim({ accountId: id, ticketId: ticket, integrity });
-  if (!v || !v.ok) return v && v.error === "unconfigured" ? { status: 503, body: { error: "ads_unavailable" } } : { status: 403, body: { error: "integrity" } };
-  const noted = integrityStatements(ctx, v.integrity, "ad_claim");
+  const noted = v ? integrityStatements(ctx, v.integrity, "ad_claim") : []; // kept and flagged whether it pays or not
   if (noted.length) await d.batch(noted);
+  if (!v || !v.ok) {
+    if (v && v.error === "unconfigured") return { status: 503, body: { error: "ads_unavailable" } };
+    // Play Integrity enforced (admob.js; architecture 4.26): 503 integrity_unavailable (try later), 403 integrity_required | integrity_failed { reason }
+    if (v && typeof v.error === "string" && v.error.startsWith("integrity_")) {
+      return { status: v.error === "integrity_unavailable" ? 503 : 403, body: { error: v.error, ...(v.error === "integrity_failed" && v.reason ? { reason: v.reason } : {}) } };
+    }
+    return { status: 403, body: { error: "integrity" } };
+  }
   const out = await payTicket(d, cfg, { ticketId: ticket, account: id, transactionId: v.transactionId, verified: v.verified === "dev" ? "dev" : "client", now });
   return { status: out.result === "rejected" ? 409 : 200, body: { ...out, state: await snapshot(ctx) } };
 }

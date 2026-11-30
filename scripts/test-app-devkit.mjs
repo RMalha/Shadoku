@@ -83,7 +83,7 @@ const cards = () => rows("SELECT id, kind, rarity FROM items WHERE active = 1 AN
   const r = await kit(G.token);
   eq("the kit answers 200 with what it did", [r.status, r.body.ok, r.body.kit.catalogueAdded, r.body.kit.coinsAdded, r.body.kit.hintsAdded, r.body.kit.coinsTo, r.body.kit.hintsTo],
     [200, true, KIT_CATALOGUE.length, KIT_COINS, KIT_HINTS, KIT_COINS, KIT_HINTS]);
-  ok("the catalogue covers every card prop and every card avatar cosmetic (common .. legendary)", KIT_CATALOGUE.length === 151 + 100);
+  ok("the catalogue covers every card prop and every card avatar cosmetic (common .. legendary)", KIT_CATALOGUE.length === 151 + 99); // 100 cards until acc-plaster was retired (2026-11-29, migration 0015)
   eq("every prop of the hideout list is now an item, the starting set aside", Object.keys(HIDEOUT_PROPS.props).filter((p) => !HIDEOUT_PROPS.starters.includes(p) && !one("SELECT 1 AS x FROM items WHERE id = ?", p)), []);
   eq("the answer's state is the wallet snapshot", [r.body.state.coins, r.body.state.hints, typeof r.body.state.inventory, typeof r.body.state.variants, Array.isArray(r.body.state.entitlements)], [KIT_COINS, KIT_HINTS, "object", "object", true]);
   const s = (await app("GET", "/api/app/wallet", G.token)).body.state;

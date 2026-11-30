@@ -6,14 +6,14 @@ import { json } from "../../_lib/auth.js";
 import { appContext, snapshot } from "../../_lib/app/context.js";
 import { accountHash } from "../../_lib/app/billing.js";
 import { signIns } from "../../_lib/app/accounts.js";
-import { questDefs } from "../../_lib/app/quests.js";
+import { dealable, questDefs } from "../../_lib/app/quests.js";
 import { REWARDS, AD_COIN_REWARD, SOCIAL_REWARD, SOCIAL_NETWORKS, STREAK_CYCLE, DAILY_PLAN, COSMETIC_PRICES, HINTS_PER_DAY, MERGE_COUNT, VARIANTS, addDays, dayKey, dealQuests, periodKey } from "../../_lib/app/economy.js";
 
 export async function onRequestGet({ request, env }) {
   const ctx = await appContext(request, env);
   if (ctx.error) return ctx.error;
   const streakRewards = (await ctx.d.prepare("SELECT day, kind, amount, item FROM streak_rewards ORDER BY day").all()).results;
-  const defs = await questDefs(ctx), today = dayKey(ctx.now, ctx.tz);
+  const defs = dealable(ctx, await questDefs(ctx)), today = dayKey(ctx.now, ctx.tz);
   const coming = Array.from({ length: 7 }, (_, i) => addDays(today, i)).map((day) => ({
     day,
     daily: dealQuests(defs, "daily", ctx.id, periodKey("daily", day), ctx.cfg.daily_quests),

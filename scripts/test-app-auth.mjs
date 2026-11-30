@@ -172,10 +172,10 @@ const CASES = { tut1: ["tutorial", "Tutorial", 5], tut2: ["tutorial", "Tutorial"
 for (const [id, [mode, difficulty, size]] of Object.entries(CASES)) d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size) VALUES (?, ?, ?, ?)").run(id, mode, difficulty, size);
 // a tutorial nobody solves here, so the "every tutorial contract" achievement (25 coins) stays out of these totals (scripts/test-app-achievements.mjs tests it); a tutorial solve itself pays nothing, so x2 and x3 (Expert, 25 each) stand in as coin sources
 d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size) VALUES ('tut_never', 'tutorial', 'Tutorial', 5)").run();
-d1.raw.prepare("INSERT INTO items (id, kind, rarity, price_coins, data) VALUES ('hints3', 'hint_bundle', '', 30, '{\"hints\":3}'), ('hints35', 'hint_bundle', '', 35, '{\"hints\":4}')").run();
+d1.raw.prepare("INSERT INTO items (id, kind, rarity, price_coins, data) VALUES ('hints3', 'hint_bundle', '', 25, '{\"hints\":3}'), ('hints35', 'hint_bundle', '', 30, '{\"hints\":4}')").run();
 setConfig("daily_quests", 50); setConfig("weekly_quests", 50); // every quest dealt to everyone: an account's quests do not depend on its id
 
-/** A guest's afternoon: four contracts (75), a hint, the Daily Reward (a Silver Pack), a social visit (25), three hints bought (30). → 70 coins, 3 hints, 1 pack */
+/** A guest's afternoon: four contracts (75), a hint, the Daily Reward (a Silver Pack), a social visit (20), three hints bought (25). → 70 coins, 3 hints, 1 pack */
 async function afternoon(token) {
   const outbox = [solveEv("x2"), solveEv("x3"), solveEv("e1"), solveEv("m1"), { eventId: uid(), type: "hint_use", caseId: "e1" }];
   await sync(token, outbox);
@@ -191,8 +191,8 @@ async function afternoon(token) {
   section();
   const res = await call("POST /auth/guest", { body: { installId: "install-0001", appVersion: "1.1.0 (2)", tz: 60, birthYear: 1990 } }), g = res.body;
   eq("a guest account is made", [res.status, /^guest:[0-9a-f-]{36}$/.test(g.account.id), g.account.kind, g.account.provider, typeof g.token, g.expires > Date.now() + 29 * DAY], [200, true, "guest", "guest", "string", true]);
-  eq("…with its row, an empty wallet and a device", [account(g.account.id), wallet(g.account.id), one("SELECT account_id, install_id, app_version, revoked_at FROM devices WHERE id = ?", g.device)],
-    [{ kind: "guest", merged_into: null, merge_how: null, banned: 0, tz_offset: 60, birth_year: 1990 }, { coins: 0, hints: 0 }, { account_id: g.account.id, install_id: "install-0001", app_version: "1.1.0 (2)", revoked_at: null }]);
+  eq("…with its row (the year of birth it sent is not kept: it stays on the phone), an empty wallet and a device", [account(g.account.id), wallet(g.account.id), one("SELECT account_id, install_id, app_version, revoked_at FROM devices WHERE id = ?", g.device)],
+    [{ kind: "guest", merged_into: null, merge_how: null, banned: 0, tz_offset: 60, birth_year: null }, { coins: 0, hints: 0 }, { account_id: g.account.id, install_id: "install-0001", app_version: "1.1.0 (2)", revoked_at: null }]);
   const payload = await unseal(baseEnv, g.token);
   eq("the token is the app's, names the account and its device, and lasts 30 days", [payload.id, payload.aud, payload.dev, payload.provider, payload.exp - Math.floor(payload.iat / 1000)], [g.account.id, "app", g.device, "guest", APP_TOKEN_SEC]);
   ok("no cookie is set", !res.headers.get("Set-Cookie"));
@@ -328,8 +328,8 @@ async function afternoon(token) {
   eq("THE GUEST KEEPS ITS COINS: the account has them, the guest account has none", [coins(T), wallet(T).hints, wallet(G)], [70, 3, { coins: 0, hints: 0 }]);
   eq("…and the pack, the streak, the quests, the social visit and the day's hints: the player's file is the same", has, had);
   eq("a `merge` line on each side, and the social visit under its own key", rows("SELECT account_id, currency, delta, reason, ref, balance_after FROM ledger WHERE (account_id = ? AND reason = 'merge') OR account_id = ? ORDER BY seq", G, T).map((l) => `${l.account_id === G ? "guest" : "account"} ${l.currency} ${l.delta} ${l.reason} → ${l.balance_after}`),
-    ["guest coin -70 merge → 0", "guest hint -3 merge → 0", "account coin 25 social → 25", "account coin 45 merge → 70", "account hint 3 merge → 3"]);
-  eq("the guest account is closed", [account(G).merged_into, account(G).merge_how, account(T).tz_offset, account(T).birth_year, one("SELECT account_id FROM devices WHERE id = ?", g.device).account_id], [T, "moved", 60, 1988, T]);
+    ["guest coin -70 merge → 0", "guest hint -3 merge → 0", "account coin 20 social → 20", "account coin 50 merge → 70", "account hint 3 merge → 3"]);
+  eq("the guest account is closed (no year of birth on either side: the server never keeps one)", [account(G).merged_into, account(G).merge_how, account(T).tz_offset, account(T).birth_year, account(G).birth_year, one("SELECT account_id FROM devices WHERE id = ?", g.device).account_id], [T, "moved", 60, null, null, T]);
   eq("its token says where it went", [(await call("GET /wallet", { token: g.token })).status, (await call("GET /wallet", { token: g.token })).body, (await sync(g.token, [solveEv("e2")])).body.error, (await call("POST /auth/refresh", { token: g.token })).body], [409, { error: "merged", into: T }, "merged", { error: "merged", into: T }]);
   eq("nothing of it is left behind", ["inventory", "solves", "quest_state", "streaks", "social_visits", "hint_uses"].filter((t) => one(`SELECT 1 AS x FROM ${t} WHERE account_id = ?`, G)), []);
 
@@ -364,11 +364,11 @@ async function afternoon(token) {
     await call("POST /social/open", { token: g.token, body: { network: "tiktok" } });
     await call("POST /social/claim", { token: g.token, body: { network: "tiktok" } });
   }
-  await call("POST /shop/buy", { token: a.token, body: { itemId: "hints3", requestId: uid() } });  // 35 - 30: 5 coins left
-  await call("POST /shop/buy", { token: b.token, body: { itemId: "hints35", requestId: uid() } }); // 35 - 35: nothing left
+  await call("POST /shop/buy", { token: a.token, body: { itemId: "hints3", requestId: uid() } });  // 30 - 25: 5 coins left
+  await call("POST /shop/buy", { token: b.token, body: { itemId: "hints35", requestId: uid() } }); // 30 - 30: nothing left
   const sa = await signIn(1101, { token: a.token }), sb = await signIn(1102, { token: b.token });
-  eq("a guest who spent most of it brings what is left", [sa.body.merge, wallet("google:1101"), rows("SELECT delta, reason FROM ledger WHERE account_id = 'google:1101' AND currency = 'coin' ORDER BY seq").map((l) => `${l.reason} ${l.delta}`)], [{ result: "moved", coins: 5, hints: 3 }, { coins: 5, hints: 3 }, ["social 25", "merge -20"]]);
-  eq("a guest who spent all of it brings no coins", [sb.body.merge, wallet("google:1102"), rows("SELECT delta, reason FROM ledger WHERE account_id = 'google:1102' AND currency = 'coin' ORDER BY seq").map((l) => `${l.reason} ${l.delta}`)], [{ result: "moved", coins: 0, hints: 4 }, { coins: 0, hints: 4 }, ["social 25", "merge -25"]]);
+  eq("a guest who spent most of it brings what is left", [sa.body.merge, wallet("google:1101"), rows("SELECT delta, reason FROM ledger WHERE account_id = 'google:1101' AND currency = 'coin' ORDER BY seq").map((l) => `${l.reason} ${l.delta}`)], [{ result: "moved", coins: 5, hints: 3 }, { coins: 5, hints: 3 }, ["social 20", "merge -15"]]);
+  eq("a guest who spent all of it brings no coins", [sb.body.merge, wallet("google:1102"), rows("SELECT delta, reason FROM ledger WHERE account_id = 'google:1102' AND currency = 'coin' ORDER BY seq").map((l) => `${l.reason} ${l.delta}`)], [{ result: "moved", coins: 0, hints: 4 }, { coins: 0, hints: 4 }, ["social 20", "merge -20"]]);
   eq("…and the social visit stays collected", [(await call("POST /social/claim", { token: sa.body.token, body: { network: "tiktok" } })).body.result, (await call("POST /social/claim", { token: sb.body.token, body: { network: "tiktok" } })).body.result, coins("google:1101"), coins("google:1102")], ["duplicate", "duplicate", 5, 0]);
 
   const c = await guest();
@@ -674,7 +674,7 @@ async function afternoon(token) {
   const cors = (res) => [res.headers.get("Access-Control-Allow-Origin"), res.headers.get("Access-Control-Allow-Credentials")];
 
   const pre = await through(new Request(`${SITE}/api/app/sync`, { method: "OPTIONS", headers: { Origin: APP_ORIGIN, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "authorization,content-type" } }));
-  eq("the app's preflight is answered", [pre.res.status, cors(pre.res), pre.res.headers.get("Access-Control-Allow-Headers"), pre.res.headers.get("Access-Control-Allow-Methods").includes("POST"), pre.res.headers.get("Vary"), pre.reached], [204, [APP_ORIGIN, null], "authorization, content-type, x-shadoku-integrity", true, "Origin", null]);
+  eq("the app's preflight is answered", [pre.res.status, cors(pre.res), pre.res.headers.get("Access-Control-Allow-Headers"), pre.res.headers.get("Access-Control-Allow-Methods").includes("POST"), pre.res.headers.get("Vary"), pre.reached], [204, [APP_ORIGIN, null], "authorization, content-type, x-shadoku-integrity, x-shadoku-platform", true, "Origin", null]);
   const evilPre = await through(new Request(`${SITE}/api/app/sync`, { method: "OPTIONS", headers: { Origin: "https://evil.example", "Access-Control-Request-Method": "POST" } }));
   eq("another origin's preflight gets no permission", [cors(evilPre.res), !!evilPre.reached], [[null, null], true]);
 
@@ -727,6 +727,15 @@ async function afternoon(token) {
   eq("an expired site session is over: the year of grace is the app's renewal only", [await unseal(baseEnv, await seal(baseEnv, { id: "google:6001" }, -60)), (await unseal(baseEnv, await seal(baseEnv, { id: "google:6001" }, -60), 3600)).id], [null, "google:6001"]);
   const logout = (await site("logout.js")).onRequestPost;
   eq("signing out of the site is same-origin only, as before", [(await logout({ request: new Request(`${SITE}/api/auth/logout`, { method: "POST", headers: { Origin: SITE } }), env: baseEnv })).status, (await logout({ request: new Request(`${SITE}/api/auth/logout`, { method: "POST", headers: { Origin: APP_ORIGIN } }), env: baseEnv })).status], [200, 403]);
+  // SEC-08 (2026-11-29): the sign-out ends the session on the server, so a copy of the cookie is dead too; a new sign-in works
+  const sessionOf = async (cookie) => (await (await (await site("session.js")).onRequestGet({ request: new Request(`${SITE}/api/auth/session`, { headers: { Cookie: `__Host-sh_session=${cookie}` } }), env: baseEnv })).json()).user;
+  const copied = await seal(baseEnv, { id: "google:6002", provider: "google", name: "Copied", email: "", avatar: "" }, 30 * 86400);
+  const before = (await sessionOf(copied))?.id;
+  await new Promise((r) => setTimeout(r, 2));
+  const out = await logout({ request: new Request(`${SITE}/api/auth/logout`, { method: "POST", headers: { Origin: SITE, Cookie: `__Host-sh_session=${copied}` } }), env: baseEnv });
+  await new Promise((r) => setTimeout(r, 2));
+  const again = await seal(baseEnv, { id: "google:6002", provider: "google", name: "Copied", email: "", avatar: "" }, 30 * 86400);
+  eq("SEC-08: after a sign-out the old cookie (or any copy of it) is nobody; a session made after it works; another account is untouched", [before, out.status, await sessionOf(copied), (await sessionOf(again))?.id, (await sessionOf(session))?.id], ["google:6002", 200, null, "google:6002", "google:6001"]);
   eq("a site sign-in is still the account <provider>:<sub>: the callback does not read `identities`", /identities|accounts\.js/.test(fs.readFileSync(path.join(ROOT, "functions", "api", "auth", "[provider]", "callback.js"), "utf8")), false);
 }
 

@@ -168,9 +168,16 @@ export async function readSession(request, env) {
 /** → false for a session of an account deleted after it was issued (on this device or another): the session is over, or its
  *  next sync would bring the erased progress and scores back into a new account. */
 export async function sessionAlive(env, s) {
-  const gone = env.SHADOKU_KV ? Number(await env.SHADOKU_KV.get(goneKey(s.id))) : 0;
+  const [gone, out] = env.SHADOKU_KV ? (await Promise.all([env.SHADOKU_KV.get(goneKey(s.id)), env.SHADOKU_KV.get(outKey(s.id))])).map(Number) : [0, 0];
   const issued = Number(s.iat) || (s.exp - SESSION_DAYS * 86400) * 1000; // sessions from before `iat`: their exp says when
-  return !(gone && issued <= gone);
+  return !(gone && issued <= gone) && !(out && issued <= out);
+}
+
+/** The account signed out of the site (POST /api/auth/logout; SEC-08, 2026-11-29): every site session issued until now ends, in
+ *  every browser, so a copied cookie dies with its owner's sign-out. Same shape as the `gone` mark: the account id and the time,
+ *  expiring with the longest session. The app's bearer tokens are not site sessions (each phone's device is revoked on its own). */
+export async function endSiteSessions(env, id, at = Date.now()) {
+  if (env.SHADOKU_KV) await env.SHADOKU_KV.put(outKey(id), String(at), { expirationTtl: SESSION_DAYS * 86400 + 86400 });
 }
 
 /** The account is being deleted: every session issued until now stops working (readSession). The mark outlives the longest session,
@@ -180,6 +187,7 @@ export async function endSessions(env, id) {
 }
 
 const goneKey = (id) => `gone:${id}`;
+const outKey = (id) => `out:${id}`;
 const userKey = (id) => `user:${id}`;
 const nameKey = (name) => `name:${name.toLowerCase()}`;
 const progressKey = (id) => `progress:${id}`;
@@ -209,6 +217,21 @@ export async function codenameFree(env, name, id) {
   if (!env.SHADOKU_KV) return true;
   const owner = await env.SHADOKU_KV.get(nameKey(name));
   return !owner || owner === id;
+}
+
+/** → the account id that holds the codename `name` (any case), or null (friends.js: finding a player by codename). */
+export async function codenameOwner(env, name) {
+  if (!env.SHADOKU_KV || typeof name !== "string" || !USERNAME_RE.test(name)) return null;
+  return (await env.SHADOKU_KV.get(nameKey(name))) || null;
+}
+
+/** → up to `max` [lowercased codename, account id] whose codename starts with `prefix` (KV's own list: eventually consistent). */
+export async function codenamesStarting(env, prefix, max = 10) {
+  if (!env.SHADOKU_KV || typeof env.SHADOKU_KV.list !== "function" || typeof prefix !== "string" || !/^[A-Za-z0-9_]{1,20}$/.test(prefix)) return [];
+  const listed = await env.SHADOKU_KV.list({ prefix: nameKey(prefix), limit: max });
+  const keys = (listed && listed.keys ? listed.keys : []).map((k) => k.name).slice(0, max);
+  const ids = await Promise.all(keys.map((k) => env.SHADOKU_KV.get(k)));
+  return keys.map((k, i) => [k.slice("name:".length), ids[i]]).filter(([, id]) => typeof id === "string" && id);
 }
 
 /** Reserves `name` for `id` and releases the account's previous one. KV is not transactional: a same-instant race on one name is possible and harmless.

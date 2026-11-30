@@ -1,0 +1,76 @@
+// Prints the SQL of an author message for every player's Inbox (migration 0017 inbox_broadcasts; functions/_lib/app/inbox.js).
+// It writes nothing: the author runs the printed SQL himself (no endpoint writes that table).
+//
+//   node scripts/inbox-broadcast.mjs --title "New boards" --body "Ten new contracts are out." [--title.pt "…" --body.pt "…"]
+//        [--coins 100] [--hints 3] [--pack PACK_BRONZE] [--before 2026-12-01] [--expires 2027-01-01] [--id news-2026-12] [--at 2026-12-01]
+//   node scripts/inbox-broadcast.mjs --withdraw news-2026-12          (takes a message off every Inbox; claims already made stay)
+// then:
+//   node scripts/inbox-broadcast.mjs … > .wrangler/inbox.sql
+//   npx wrangler d1 execute shadoku --local  --file .wrangler/inbox.sql      (try it on the local database first)
+//   npx wrangler d1 execute shadoku --remote --file .wrangler/inbox.sql      (production: the author only)
+//
+// --title / --body: the English text (required); --title.<locale> / --body.<locale>: the same in another language (the app shows
+// the player's language, else English). --coins (0-10000), --hints (0-100), --pack (an `items` id of kind pack): the reward, claimed
+// once per signed-in account through the ledger. --before: only accounts created before that date (UTC midnight) see it.
+// --expires: not shown from that date on. --at: shown from then on (default: now). --id: the message's id (default: made from the date).
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const quote = (s) => `'${String(s).replace(/'/g, "''")}'`;
+const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const LOCALE_RE = /^[a-z]{2}(-[A-Z]{2})?$/;
+
+/** argv → { id, title, body, coins, hints, pack, before, expires, at } | { withdraw } (throws with the reason on a bad option). */
+export function parseArgs(argv, now = Date.now()) {
+  const o = { title: {}, body: {} };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i], v = argv[i + 1];
+    const need = () => { if (v === undefined) throw new Error(`${a} needs a value`); i++; return v; };
+    const m = /^--(title|body)(?:\.(.+))?$/.exec(a);
+    if (m) {
+      const loc = m[2] || "en";
+      if (!LOCALE_RE.test(loc)) throw new Error(`${a}: "${loc}" is not a locale (en, pt, zh-CN …)`);
+      o[m[1]][loc] = need();
+    } else if (a === "--coins" || a === "--hints") o[a.slice(2)] = Number(need());
+    else if (["--pack", "--id", "--withdraw"].includes(a)) o[a.slice(2)] = need();
+    else if (["--before", "--expires", "--at"].includes(a)) {
+      const t = Date.parse(`${need()}T00:00:00Z`);
+      if (!Number.isFinite(t)) throw new Error(`${a} must be a date, YYYY-MM-DD`);
+      o[a.slice(2)] = t;
+    } else throw new Error(`unknown option ${a}`);
+  }
+  if (o.withdraw !== undefined) {
+    if (!ID_RE.test(o.withdraw)) throw new Error("--withdraw needs a message id");
+    return { withdraw: o.withdraw };
+  }
+  if (!o.title.en || !o.body.en) throw new Error("--title and --body (English) are required");
+  for (const k of ["title", "body"]) for (const [loc, text] of Object.entries(o[k])) if (text.length > (k === "title" ? 80 : 2000)) throw new Error(`--${k}.${loc} is too long`);
+  const coins = o.coins === undefined ? 0 : o.coins, hints = o.hints === undefined ? 0 : o.hints;
+  if (!Number.isInteger(coins) || coins < 0 || coins > 10000) throw new Error("--coins: a whole number 0-10000");
+  if (!Number.isInteger(hints) || hints < 0 || hints > 100) throw new Error("--hints: a whole number 0-100");
+  if (o.pack !== undefined && !ID_RE.test(o.pack)) throw new Error("--pack: an items id");
+  const at = o.at === undefined ? now : o.at;
+  const id = o.id === undefined ? `msg-${new Date(at).toISOString().slice(0, 10)}-${crypto.randomBytes(3).toString("hex")}` : o.id;
+  if (!ID_RE.test(id)) throw new Error("--id: letters, digits, _ and - only");
+  return { id, title: o.title, body: o.body, coins, hints, pack: o.pack || null, before: o.before ?? null, expires: o.expires ?? null, at };
+}
+
+/** The SQL for parsed options. A pack that is not an `items` row of kind pack makes the INSERT write nothing (the SELECT finds no row). */
+export function broadcastSql(m) {
+  if (m.withdraw) return `UPDATE inbox_broadcasts SET active = 0 WHERE id = ${quote(m.withdraw)};\n`;
+  const cols = "id, title, body, reward_coins, reward_hints, reward_pack, created, before, expires";
+  const vals = [quote(m.id), quote(JSON.stringify(m.title)), quote(JSON.stringify(m.body)), m.coins, m.hints, m.pack ? quote(m.pack) : "NULL", Math.trunc(m.at), m.before ?? "NULL", m.expires ?? "NULL"].join(", ");
+  return m.pack
+    ? `INSERT INTO inbox_broadcasts (${cols}) SELECT ${vals} WHERE EXISTS (SELECT 1 FROM items WHERE id = ${quote(m.pack)} AND kind = 'pack');\n`
+    : `INSERT INTO inbox_broadcasts (${cols}) VALUES (${vals});\n`;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    process.stdout.write(`-- generated by scripts/inbox-broadcast.mjs\n${broadcastSql(parseArgs(process.argv.slice(2)))}`);
+  } catch (e) {
+    console.error(`inbox-broadcast: ${e.message}`);
+    process.exit(1);
+  }
+}

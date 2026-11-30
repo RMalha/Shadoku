@@ -13,7 +13,7 @@
  * accessory), `bgArt` (the background) and `tiers` ({ hat, glassesStyle, tie, clothing, bgArt, acc }: 0-4).
  */
 import { fixLook, genderOk, GLASSES, HAIR_META, HAT_META, SUSPECT_COLORS } from "./ShadokuArt.jsx";
-import { AVATAR_RE, BASE_FIELDS, TIER_SLOTS, cosmeticAt, hasVariants, parseCode } from "./avatarCosmetics.js";
+import { AVATAR_RE, BASE_FIELDS, TIER_SLOTS, cosmeticAt, hasVariants, lookBadge, parseCode, withBadge } from "./avatarCosmetics.js";
 import AVATAR_HATS from "./avatarHats.json"; // made with the avatar kit (scripts/avatar-kit/build.mjs): which hair fits under which hat
 
 /** Whether the avatar kit draws `hair` under `hat` cleanly (no hair above or beside the hat). The suspects' kit has its own rule. */
@@ -23,6 +23,13 @@ export function avatarHatFits(hat, hair) {
 }
 /** Whether the avatar kit draws no hair at all under `hat`. */
 export const avatarHatHides = (hat) => AVATAR_HATS.hides.includes(hat);
+/** Clothes whose hood is always up (N. O. Ir's cloak, the author 2026-11-29): no hat goes with them (the maker offers none and a saved
+ *  look drops it) and no hair shows (AvatarFigure.jsx draws none), like the hijab. */
+export const HOODED = new Set(["noirCloak"]);
+export const hoodUp = (L) => !!L && HOODED.has(L.clothing);
+/** Accessories worn over an eye (the author, 2026-11-29): a look wears them or glasses, never both. In the maker the last one picked
+ *  stays (ShadokuAvatar.jsx withField); in a saved look that has both, the accessory stays and the glasses go. */
+export const OVER_EYES = new Set(["monocle", "eyepatch", "domino", "masquerade", "magnifier", "goldMonocle"]);
 /** fixLook for an avatar: the same repairs, but the hat follows the avatar kit's rule (avatarHatFits) instead of the suspects'
  *  kit's, so a hair chosen in the maker is never swapped; a hat that does not fit the hair is taken off. */
 export function fixAvatarLook(L) {
@@ -40,8 +47,11 @@ export function fixAvatarLook(L) {
   if (isCos("glassesStyle", src.glassesStyle)) { o.glassesStyle = src.glassesStyle; o.glasses = true; }
   o.acc = isCos("acc", src.acc) ? src.acc : "none";
   o.bgArt = isCos("bgArt", src.bgArt) ? src.bgArt : "none";
+  if (hoodUp(o)) o.hat = "none"; // the hood is up: no hat
+  if (OVER_EYES.has(o.acc)) { o.glassesStyle = "none"; o.glasses = false; } // a monocle, patch or mask takes the glasses' place
   const t = src.tiers || {};
   o.tiers = Object.fromEntries(TIER_SLOTS.map((k) => [k, hasVariants(cosmeticAt(k, o[k])) && Number.isInteger(t[k]) && t[k] >= 0 && t[k] <= 4 ? t[k] : 0]));
+  o.badge = typeof src.badge === "string" && src.badge ? src.badge : "none"; // the badge pinned on the chest (src/badgePin.js): a token or "none"
   return o;
 }
 
@@ -78,12 +88,13 @@ export function encodeLook(L) {
   const f = fixAvatarLook(L);
   const back = Math.max(0, SUSPECT_COLORS.indexOf(f.back));
   const v = LOOK_FIELDS.map((k) => (k === "back" ? back : NUMERIC.has(k) ? f[k] || 0 : String(f[k] || "none")));
-  if (!wearsCos(f)) return `L:${v.join(".")}`;
+  const pinned = (code) => (f.badge !== "none" ? withBadge(code, f.badge) : code); // the badge on the chest: avatarCosmetics.js writes it
+  if (!wearsCos(f)) return pinned(`L:${v.join(".")}`);
   if (f.bgArt !== "none") v[LOOK_FIELDS.indexOf("back")] = f.bgArt;
   const digits = TIER_SLOTS.map((k) => f.tiers[k] || 0).join("");
   if (digits !== "000000") v.push(f.acc, digits);
   else if (f.acc !== "none") v.push(f.acc);
-  return `L:${v.join(".")}`;
+  return pinned(`L:${v.join(".")}`);
 }
 
 /** "L:…" → a complete look (repaired by fixAvatarLook), or null when it is not an avatar code. A v2 code brings its cosmetics and
@@ -99,7 +110,7 @@ export function decodeLook(code) {
   o.back = SUSPECT_COLORS[o.back % SUSPECT_COLORS.length];
   o.hairLength = o.hairStyle === "bald" ? "bald" : (HAIR_META[o.hairStyle] || [])[1] || "short";
   o.glasses = o.glassesStyle !== "none";
-  return fixAvatarLook({ ...o, ...cos, acc: p ? p.acc : "none", tiers: p ? p.tiers : {} });
+  return fixAvatarLook({ ...o, ...cos, acc: p ? p.acc : "none", tiers: p ? p.tiers : {}, badge: lookBadge(code) || "none" });
 }
 
 /** What <Avatar> draws for a player: "" (S. H. Adow), an https picture URL, or an "L:" code. `user`: { avatar, avatarUrl }. */

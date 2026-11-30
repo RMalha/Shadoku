@@ -19,8 +19,10 @@
  * for a coffee machine) and "Create your Avatar" (the sync event `avatar_created`, which a guest can send too: the avatar is
  * saved on the phone until sign-in; faking it gains a pair of sunglasses any player gets by opening the avatar screen).
  *
- * Not built yet, so listed with live: false and never unlocked: 1v1 (played, 2-0, comeback, wins in a row, ELO), Infinite,
- * inviting a friend. Each says what it waits for.
+ * Infinite, the 1v1 (played, 2-0, comeback, wins in a row, ELO) and inviting a friend count since 2026-11-29 (DEAD-02): each
+ * names in `needs` the table its count reads, and while that table is missing (its migration not applied) it is listed with
+ * live: false and never unlocked. The 1v1 ones move at the end of a ranked match (duel.js, for both players), Infinite with its
+ * solve, the friend one when a request this account sent is accepted (friends.js); the GET catch-up reaches them all too.
  *
  * Until migration 0006 is applied, every function here does nothing (the events work as before) and GET answers 503 schema.
  */
@@ -69,14 +71,21 @@ export const ACHIEVEMENTS = Object.freeze([
   { id: "hideout_size", group: "hideout", tiers: ladder([5, 6, 7, 8, 9, 10], 4), value: { sql: "COALESCE((SELECT MAX(r.size) FROM hideout_rooms r WHERE r.account_id = ?), 4)", n: 1 } },
   { id: "hideout_room", group: "hideout", tiers: [{ target: 1, items: ["DOOR_FRONT", "DOOR_SIDE"] }], value: { sql: "(SELECT COUNT(*) FROM hideout_rooms r WHERE r.account_id = ? AND r.room > 1)", n: 1 } },
   { id: "avatar", group: "avatar", tiers: [{ target: 1, items: ["glasses-wayfarers"] }], value: null },
-  // not built yet
-  { id: "invite_friend", group: "social", tiers: [{ target: 1, items: ["acc-friendship"] }], value: null, live: false, waits: "friends (Social phase)" },
-  { id: "infinite", group: "infinite", tiers: COUNTED, value: null, live: false, waits: "Infinite" },
-  { id: "duel_played", group: "duel", tiers: COUNTED, value: null, live: false, waits: "1v1" },
-  { id: "duel_clean", group: "duel", tiers: [{ target: 1, items: ["PUNCHING_BAG"] }], value: null, live: false, waits: "1v1 (a match won 2-0)" },
-  { id: "duel_comeback", group: "duel", tiers: [{ target: 1, items: ["hat-neverGiveUp"] }], value: null, live: false, waits: "1v1 (won 2-1 after losing the first round)" },
-  { id: "duel_streak", group: "duel", tiers: ladder([2, 3, 5, 7, 11, 13, 17, 19, 23, 29]), value: null, live: false, waits: "1v1 (matches won in a row)" },
-  { id: "duel_elo", group: "duel", tiers: ladder([1200, 1400, 1600, 1800, 2000, 2500], 4), value: null, live: false, waits: "1v1 (ELO)" },
+  // live since 2026-11-29 (DEAD-02; rewards as first written): each reads its feature's own tables, and `needs` names the table
+  // its count reads, so until that migration is applied the achievement waits (listed live: false) instead of failing the list.
+  // A friend you invited: a friend request this account SENT that was accepted (friends.js, migration 0016).
+  { id: "invite_friend", group: "social", tiers: [{ target: 1, items: ["acc-friendship"] }], needs: "friendships", waits: "friends",
+    value: { sql: "(SELECT COUNT(*) FROM friendships f WHERE f.requester = ? AND f.state = 'accepted')", n: 1 } },
+  // Infinite boards solved: their first solve is a `solves` row of mode 'infinite' (infinite.js), a replay adds none
+  { id: "infinite", group: "infinite", tiers: COUNTED, needs: "infinite_draws", waits: "Infinite", value: { sql: "(SELECT COUNT(*) FROM solves s WHERE s.account_id = ? AND s.mode = 'infinite')", n: 1 } },
+  // the 1v1: ranked matches only (a friendly match counts for nothing, duel.js); duel_ratings is written by duel.js alone
+  { id: "duel_played", group: "duel", tiers: COUNTED, needs: "duel_ratings", waits: "1v1", value: { sql: "COALESCE((SELECT r.played FROM duel_ratings r WHERE r.account_id = ?), 0)", n: 1 } },
+  { id: "duel_clean", group: "duel", tiers: [{ target: 1, items: ["PUNCHING_BAG"] }], needs: "duel_ratings", waits: "1v1 (a match won 2-0)",
+    value: { sql: "(SELECT COUNT(*) FROM duel_matches m WHERE m.state = 'done' AND m.kind = 'ranked' AND m.how = 'boards' AND ((m.a = ? AND m.result = 'a' AND m.a_wins = 2 AND m.b_wins = 0) OR (m.b = ? AND m.result = 'b' AND m.b_wins = 2 AND m.a_wins = 0)))", n: 2 } },
+  { id: "duel_comeback", group: "duel", tiers: [{ target: 1, items: ["hat-neverGiveUp"] }], needs: "duel_ratings", waits: "1v1 (won 2-1 after losing the first round)",
+    value: { sql: "(SELECT COUNT(*) FROM duel_matches m JOIN duel_boards b ON b.match_id = m.id AND b.n = 1 WHERE m.state = 'done' AND m.kind = 'ranked' AND m.how = 'boards' AND ((m.a = ? AND m.result = 'a' AND b.winner = 'b') OR (m.b = ? AND m.result = 'b' AND b.winner = 'a')))", n: 2 } },
+  { id: "duel_streak", group: "duel", tiers: ladder([2, 3, 5, 7, 11, 13, 17, 19, 23, 29]), needs: "duel_ratings", waits: "1v1 (matches won in a row)", value: { sql: "COALESCE((SELECT r.best_streak FROM duel_ratings r WHERE r.account_id = ?), 0)", n: 1 } },
+  { id: "duel_elo", group: "duel", tiers: ladder([1200, 1400, 1600, 1800, 2000, 2500], 4), needs: "duel_ratings", waits: "1v1 (ELO)", value: { sql: "COALESCE((SELECT r.best_rating FROM duel_ratings r WHERE r.account_id = ?), 0)", n: 1 } },
 ]);
 const BY_ID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
 /** Every item an achievement gives (migrations/0006 seeds an `items` row for each: kind prop or avatar, rarity "unique"). */
@@ -87,7 +96,10 @@ export const ON = Object.freeze({
   solve: ({ mode, difficulty, hints }) => [
     ...(mode === "tutorial" ? ["tutorial"] : ["contracts", `contracts_${difficulty}`, ...(hints === 0 ? [`no_hints_${difficulty}`] : [])]),
     ...(mode === "story" ? ["act1", "act2"] : []),
+    ...(mode === "infinite" ? ["infinite"] : []),
   ].filter((id) => BY_ID.has(id)),
+  duel: ["duel_played", "duel_clean", "duel_comeback", "duel_streak", "duel_elo"], // a ranked match ended (duel.js endStatements)
+  friend: ["invite_friend"], // a friend request was accepted (friends.js; counted for the one who sent it)
   pack: ["packs", "collect_all"],
   cosmetic: ["collect_all"], // a card bought or won
   streak: ["streak", "collect_all"],
@@ -115,12 +127,33 @@ const tierRow = (id, achievement, tier, op) => ({ sql: "EXISTS (SELECT 1 FROM ac
  * with no count (value null) unlock their first tier outright: the caller decided that the event is the achievement.
  * Returns [] until migration 0006 is applied.
  */
-export async function achievementStatements(ctx, ids, { op, day, guard = null }) {
+export async function achievementStatements(ctx, ids, opts) {
   if (!ids.length || !(await achievementsReady(ctx))) return [];
+  await tablesReady(ctx);
+  return unlockStatements(ctx, ids, opts);
+}
+
+/** The tables the achievements' `needs` name, as this database has them: ctx.achievementTables (a Set), read once per request. */
+async function tablesReady(ctx) {
+  if (ctx.achievementTables) return ctx.achievementTables;
+  const names = [...new Set(ACHIEVEMENTS.map((a) => a.needs).filter(Boolean))];
+  const rows = (await ctx.d.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${names.map(() => "?").join(", ")})`).bind(...names).all()).results;
+  ctx.achievementTables = new Set(rows.map((r) => r.name));
+  return ctx.achievementTables;
+}
+/** → true when the achievement counts here: built, and its table there. Needs tablesReady(ctx) first for an achievement with `needs`. */
+const countsHere = (ctx, a) => a.live !== false && (!a.needs || !!(ctx.achievementTables && ctx.achievementTables.has(a.needs)));
+
+/**
+ * achievementStatements without its checks, for a caller that cannot wait (duel.js endStatements is not async): only after
+ * achievementsReady(ctx) and tablesReady(ctx) were awaited on this ctx (prepareUnlocks does both); otherwise it gives [].
+ */
+export function unlockStatements(ctx, ids, { op, day, guard = null }) {
+  if (!ids.length || !ctx.achievementsReady && !seen) return [];
   const { d, id, now } = ctx, out = [];
   for (const aid of ids) {
     const a = BY_ID.get(aid);
-    if (!a || a.live === false) continue;
+    if (!a || !countsHere(ctx, a)) continue;
     const values = a.tiers.map((t, i) => `(${i + 1}, ${t.target})`).join(", ");
     const binds = a.value ? Array(a.value.n).fill(id) : [];
     const reached = !a.value ? "t.column1 = 1" : a.value.of ? `${a.value.sql} >= ${a.value.of} AND ${a.value.of} > 0` : `${a.value.sql} >= t.column2`;
@@ -138,6 +171,14 @@ export async function achievementStatements(ctx, ids, { op, day, guard = null })
     });
   }
   return out;
+}
+
+/** Awaits what unlockStatements needs on this ctx (and copies it to `into`, a ctx for another account of the same request). */
+export async function prepareUnlocks(ctx, into = null) {
+  const ready = await achievementsReady(ctx);
+  if (ready) await tablesReady(ctx);
+  if (into) { into.achievementsReady = ready; into.achievementTables = ctx.achievementTables; }
+  return ready;
 }
 
 /** What a tier gives, as the app shows it. */
@@ -163,7 +204,8 @@ export async function listAchievements(ctx) {
   const { d, id } = ctx;
   if (!(await achievementsReady(ctx))) return { status: 503, body: { error: "schema" } };
   const op = newOp();
-  const counted = ACHIEVEMENTS.filter((a) => a.value && a.live !== false);
+  await tablesReady(ctx);
+  const counted = ACHIEVEMENTS.filter((a) => a.value && countsHere(ctx, a));
   await d.batch(await achievementStatements(ctx, counted.map((a) => a.id), { op, day: dayKey(ctx.now, ctx.tz) }));
   const res = await d.batch([
     d.prepare("SELECT achievement, tier, at FROM achievements WHERE account_id = ?").bind(id),
@@ -180,7 +222,7 @@ export async function listAchievements(ctx) {
       const progress = c ? c.v : at !== null ? t.target : 0;
       achievements.push({
         id: key, achievement: a.id, group: a.group, tier: i + 1, tiers: a.tiers.length, target, progress, done: at !== null, doneAt: at,
-        reward: rewardOf(t), live: a.live !== false, ...(a.waits ? { waits: a.waits } : {}),
+        reward: rewardOf(t), live: countsHere(ctx, a), ...(a.waits && !countsHere(ctx, a) ? { waits: a.waits } : {}),
       });
     });
   }

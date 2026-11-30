@@ -6,9 +6,10 @@
  * our service account: google.js); a token is decoded ONCE, never again (Google blanks the verdicts of a token it has
  * already decoded, which is its replay protection).
  *
- * OBSERVE MODE ONLY: a verdict never refuses anything. The last decoded verdict is kept on the phone's `devices` row
- * (integrity, integrity_at: migration 0003) and anything short of a pass files a `flags` row of kind "integrity". Blocking
- * comes only after real data was looked at, and it is not built.
+ * This file never refuses anything: the last decoded verdict is kept on the phone's `devices` row (integrity, integrity_at:
+ * migration 0003) and anything short of a pass files a `flags` row of kind "integrity". Refusing on a verdict is
+ * integrity_rules.js (the rule) and integrity_enforce.js / admob.js (the calls), switched on by INTEGRITY_ENFORCE=1
+ * (architecture 4.26); off, everything is observe mode as before.
  *
  * A verdict's `state`:
  *   pass     Play recognises the app, the device meets device integrity, the token is ours, fresh and made for this request

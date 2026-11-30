@@ -1,4 +1,4 @@
-// POST /api/app/social/open { network: "facebook" | "instagram" | "tiktok" }  →  { result }   the player tapped the card; the app
+// POST /api/app/social/open { network: one of economy.js SOCIAL_NETWORKS (instagram, facebook, youtube, tiktok, x) }  →  { result }   the player tapped the card; the app
 // then opens the page. The reward (social/claim) is for this visit: the server never asks whether anyone liked or followed.
 import { json } from "../../../_lib/auth.js";
 import { readBody } from "../../../_lib/db.js";

@@ -21,9 +21,11 @@
  * "Lights On" is always on: placed suspects light their orthogonal sightlines (walls, VOID and tall props
  * stop the ray) and the Light Switch lifts the shadow on a tile by hand. There is no fog toggle.
  */
-import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import React, { createContext, useContext, useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { useText, TextContext, tEn } from "./i18n.js";
 import { boldNodes } from "./rich.jsx";
+import { gameSfx, hasSoundHost, setSiteSound } from "./sound.js";
+import { useDialogFocus } from "./dialogFocus.js";
 import { BOARDS_KEY, TIMES_KEY, BESTS_KEY, PROGRESS_EVENT, markProgress, stampBoard } from "./sync.js";
 import { localizeHead, localizeCase, trOf } from "./caseText.js";
 import { RelicCard, ObsidianEnvelope, OmegaFolder, EvidenceBoard, FinalDossier, acceptFinale, allRelics, isRelicCase, isUnlocked, UMBRA_HARD, UMBRA_FINALE } from "./umbra.jsx";
@@ -89,6 +91,7 @@ export const DEFAULT_SETTINGS = {
   lightTint: "warm", myTint: "warm", // light colours (LIGHT_TINTS): the scapegoats' sightlines · the tiles lit with the Light Switch
   symbols: false, // the Note Symbols palette under the scapegoats (NOTE_SYMBOLS)
   symbolSet: "otqx", // …and which of its symbols are offered: their ids (NOTE_SYMBOLS keys), all of them by default
+  sound: false, // short sound effects (sound.js); off by default on the website. The Android app hides this switch: its own Settings hold it
 };
 /** ⚙ Note Symbols: pencil marks that stand for nobody. A tap notes one in a tile beside the scapegoats' letters (in `notes`), a hold marks the
  *  tile with it in big (`syms`); neither ever counts toward the solution. The ids are lowercase so they never clash with the letters. */
@@ -273,10 +276,11 @@ const edgeKey = (a, b) => { const ka = key(a[0], a[1]), kb = key(b[0], b[1]); re
 
 /* ---- Geometry: mirror of shadoku_board.Board (VOID, N×M, the four V10 prop classes, multi-tile spans) ----
  * Classes come from the case's own "propClasses" (propClassOf), falling back to ShadokuArt's PROP_CLASS table.
- * Sight (Board._cast): orthogonal rays stop at the border, VOID, a wall (doors pass), and a TALL or PERCH prop.
+ * Sight (Board._cast / Board.seen): orthogonal rays stop at the border, VOID, a wall (doors pass), and a TALL or PERCH prop.
  * A PERCH tile is occupiable, so it is SEEN (whoever sits at it or rides it is in plain view) and the ray stops there;
- * a TALL prop is not seen and stays in the dark: it only stops the ray. SHORT, LOW and the
- * Corpse are transparent. Nobody stands on TALL, SHORT, the Corpse or VOID (Board.is_occupiable).
+ * a TALL prop is SEEN too and lit (the author, 2026-11-27: "Tall props are also seen"), but nothing beyond it is: the ray
+ * stops on it. The sight-count clues count it (Board.seen). SHORT, LOW and the Corpse are transparent. Nobody stands on
+ * TALL, SHORT, the Corpse or VOID (Board.is_occupiable).
  * Windows on inside walls (Board.inner / blocks_sight, 2026-11-19): a "windows" entry [row, col, side] whose side faces
  * another floor tile sits on the wall between two areas. Sight passes that edge both ways, like a doorway gap; for
  * everything else it is still a wall (`isWall` stays true: the wall is drawn, the areas stay apart, props face away from it). */
@@ -315,9 +319,9 @@ export function buildGeometry(p) {
       for (;;) {
         const r1 = r0 + dr, c1 = c0 + dc;
         if (!inside(r1, c1) || isVoid(r1, c1) || stopsSight([r0, c0], [r1, c1])) break;
-        if (blocksSight(r1, c1)) {
-          if (occupiable(r1, c1)) { cells.push([r1, c1]); set.add(key(r1, c1)); } // PERCH: the rider is seen, then the ray stops
-          break; // TALL: the prop stops the ray and stays in the dark itself (the author, 2026-11-19)
+        if (blocksSight(r1, c1)) { // PERCH: the rider is seen, then the ray stops; TALL: the prop is seen and lit, then the ray stops (2026-11-27)
+          cells.push([r1, c1]); set.add(key(r1, c1));
+          break;
         }
         cells.push([r1, c1]); set.add(key(r1, c1)); r0 = r1; c0 = c1;
       }
@@ -513,12 +517,13 @@ const withToken = (cs, id, r, c) => { // moves `id` here, bumping whoever stood 
 };
 /** A scapegoat just placed watches its sightlines, so nobody can stand there: the scapegoat letters noted on those tiles go, and so do
  *  the Light Switch marks and the X marks when `lights` (the auto light now shows those tiles, so an X there says nothing new).
- *  Note symbols stay: they are the player's own marks. */
-const withSightCleared = (cs, geo, r, c, lights) => {
+ *  Note symbols stay: they are the player's own marks. `keepNotes`: the initiation leaves the letters alone, because its next lesson is rubbing
+ *  out the very note the new watcher has made a lie (SITE-01: it was wiped on the placement, so the step could never be completed). */
+const withSightCleared = (cs, geo, r, c, lights, keepNotes = false) => {
   let notes = cs.notes, lit = cs.lights, xs = cs.crosses;
   geo.rays(r, c).flat().forEach(([rr, cc]) => {
     const k = key(rr, cc), n = notes[k];
-    if (n) {
+    if (n && !keepNotes) {
       const t = [...n].filter(isSym).join("");
       if (t !== n) { if (notes === cs.notes) notes = { ...notes }; if (t) notes[k] = t; else delete notes[k]; }
     }
@@ -744,9 +749,17 @@ const LetterToken = ({ cx, cy, id, fill, ink, ring, dashed = false }) => (
 /* ---------------------------------------------------------------------- */
 /*  Board — always "Lights On"                                             */
 /* ---------------------------------------------------------------------- */
+/** The app's Story (additive, the site never sets it): `hider` = { figure(zoom, cy, sw), back } draws the player's avatar where S. H. Adow's picture would be
+ *  (the hider is the player); `castAs` = { O: "S" } lets an extra assassin wear another member's picture (the duets: S. H. Adow or N. O. Ir); `victimName` names the Corpse (its look and
+ *  gender come from the name), so the story's target on the board is the one in the dialogue. */
+const StoryCtx = createContext(null);
+const useStory = () => useContext(StoryCtx) || NO_STORY;
+const NO_STORY = { hider: null, castAs: null, victimName: null };
+
 function Board({ p, geo, st, looks, colorOf, active, tool = "suspect", focus, solved, flash, hover, onStroke, onHover, onKey, onCell, hold, coachCells, describe, uid = "main", opts = null, hiCells = null }) {
   const svg = useRef(null);
-  const t = useText();
+  const [rov, setRov] = useState(null); // the one tile the Tab key reaches (roving tabindex); the arrow keys move it
+  const t = useText(), story = useStory();
   const o = { ...BOARD_OPTS, ...(opts || {}) }, LB = o.coords ? COORD_BAND : 0, seaM = seaBand(p);
   const R = geo.R, C = geo.C, X = (c) => LAB + c * CELL, Y = (r) => LAB + r * CELL;
   const W = C * CELL + 2 * BZ, H = R * CELL + 2 * BZ;
@@ -950,7 +963,7 @@ function Board({ p, geo, st, looks, colorOf, active, tool = "suspect", focus, so
           overlap correctly. A multi-tile object is ONE item drawn across its span (box origin = its top-left cell). */}
       {props.map((it) => (
         <g key={`p${it.r}-${it.c}-${it.kind}`} transform={`translate(${X(it.c)} ${Y(it.r)})${+o.objSize ? ` translate(${it.cw * CELL / 2} ${it.ch * CELL / 2}) scale(${1 + +o.objSize}) translate(${-it.cw * CELL / 2} ${-it.ch * CELL / 2})` : ""}${it.squeeze ? " translate(32 58) scale(.84) translate(-32 -58)" : ""}`} pointerEvents="none">
-          <PropSprite kind={it.kind} cw={it.cw} ch={it.ch} len={it.len} horizontal={it.horizontal} cells={it.cells.map(([r, c]) => [r - it.r, c - it.c])} flip={it.flip} victim={victimNameOf(p)} dummy={victimIsDummy(p)} master={p.id === UMBRA_FINALE} second={p.id === UMBRA_HARD} />
+          <PropSprite kind={it.kind} cw={it.cw} ch={it.ch} len={it.len} horizontal={it.horizontal} cells={it.cells.map(([r, c]) => [r - it.r, c - it.c])} flip={it.flip} victim={story.victimName || victimNameOf(p)} dummy={victimIsDummy(p)} master={p.id === UMBRA_FINALE} second={p.id === UMBRA_HARD} />
         </g>
       ))}
 
@@ -1076,12 +1089,12 @@ function Board({ p, geo, st, looks, colorOf, active, tool = "suspect", focus, so
           <g key="tokS" pointerEvents="none">
             {solved && <circle cx={cx} cy={cy} r="28" fill="none" stroke={BRASS} strokeWidth="4" className="sk-catch" />}
             {solved && <circle cx={cx} cy={cy} r="30" fill={BRASS} fillOpacity=".2" />}
-            {letter ? <LetterToken cx={cx} cy={cy} id="S" fill="#171a26" ink={BRASS} ring={BRASS} dashed /> : <AdowToken cx={cx} cy={cy} uid={uid} beach={beach} />}{sel}{bad}
+            {letter ? <LetterToken cx={cx} cy={cy} id="S" fill="#171a26" ink={BRASS} ring={BRASS} dashed /> : <AdowToken cx={cx} cy={cy} uid={uid} beach={beach} hider={story.hider} />}{sel}{bad}
           </g>
         );
         if (hiders.includes(id)) return (
           <g key={`tok${id}`} pointerEvents="none">
-            {letter ? <LetterToken cx={cx} cy={cy} id={id} fill="#171a26" ink={colorOf(id)} ring={colorOf(id)} dashed /> : <AssassinToken cx={cx} cy={cy} uid={uid} who={id} />}{sel}{bad}
+            {letter ? <LetterToken cx={cx} cy={cy} id={id} fill="#171a26" ink={colorOf(id)} ring={colorOf(id)} dashed /> : <AssassinToken cx={cx} cy={cy} uid={uid} who={id} as={story.castAs && story.castAs[id]} />}{sel}{bad}
           </g>
         );
         return (
@@ -1126,15 +1139,41 @@ function Board({ p, geo, st, looks, colorOf, active, tool = "suspect", focus, so
       })()}
       {flash > 0 && <rect key={flash} className="sk-flash" x={LAB - BZ} y={LAB - BZ} width={W} height={H} rx="14" fill={BRASS} pointerEvents="none" />}
 
-      {real.map(([r, c]) => {
-        const k = key(r, c), kind = geo.kind(r, c);
-        return (
-          <rect key={`h${r}-${c}`} className="hit" x={X(c)} y={Y(r)} width={CELL} height={CELL} fill="transparent" tabIndex={0} role="gridcell"
-            aria-label={t("game.tileAria", { coord: t("fmt.coord", { row: r + 1, col: c + 1 }), room: (p.roomLabels || p.roomNames)[geo.room(r, c)], prop: kind ? t("game.tileProp", { prop: describe ? describe(kind) : (LABEL[kind] || kind) }) : "", token: tokenAt.has(k) ? t("game.tileToken", { token: tokenAt.get(k) }) : "", notes: (s.notes[k] || s.syms[k]) && !tokenAt.has(k) && !s.crosses[k] ? t("game.tileNotes", { notes: tileNoteText(s, k, t) }) : "", lit: s.lights[k] ? t("game.tileLit") : s.crosses[k] ? t("game.tileCrossed") : "" })}
-            style={{ cursor: geo.occupiable(r, c) ? "pointer" : "default" }}
-            onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && onKey) { e.preventDefault(); onKey(r, c, e); } }} />
-        );
-      })}
+      {(() => {
+        const rows = new Map();
+        real.forEach(([r, c]) => { if (!rows.has(r)) rows.set(r, []); rows.get(r).push(c); });
+        const isReal = (r, c) => geo.inside(r, c) && !geo.isVoid(r, c);
+        const cur = rov && isReal(rov[0], rov[1]) ? rov : real[0];
+        const go = (r, c, dr, dc) => { // the next tile in that direction (void gaps skipped), or null at the edge
+          for (let i = 1; i <= Math.max(R, C); i++) { const r1 = r + dr * i, c1 = c + dc * i; if (r1 < 0 || c1 < 0 || r1 >= R || c1 >= C) return null; if (isReal(r1, c1)) return [r1, c1]; }
+          return null;
+        };
+        const ARROWS = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+        return [...rows.entries()].map(([r, cs]) => (
+          <g key={`row${r}`} role="row">
+            {cs.map((c) => {
+              const k = key(r, c), kind = geo.kind(r, c), tab = cur && cur[0] === r && cur[1] === c;
+              return (
+                <rect key={`h${r}-${c}`} className="hit" data-rc={`${r}-${c}`} x={X(c)} y={Y(r)} width={CELL} height={CELL} fill="transparent" tabIndex={tab ? 0 : -1} role="gridcell"
+                  aria-label={t("game.tileAria", { coord: t("fmt.coord", { row: r + 1, col: c + 1 }), room: (p.roomLabels || p.roomNames)[geo.room(r, c)], prop: kind ? t("game.tileProp", { prop: describe ? describe(kind) : (LABEL[kind] || kind) }) : "", token: tokenAt.has(k) ? t("game.tileToken", { token: tokenAt.get(k) }) : "", notes: (s.notes[k] || s.syms[k]) && !tokenAt.has(k) && !s.crosses[k] ? t("game.tileNotes", { notes: tileNoteText(s, k, t) }) : "", lit: s.lights[k] ? t("game.tileLit") : s.crosses[k] ? t("game.tileCrossed") : "" })}
+                  style={{ cursor: geo.occupiable(r, c) ? "pointer" : "default" }}
+                  onFocus={() => setRov((v) => (v && v[0] === r && v[1] === c ? v : [r, c]))}
+                  onKeyDown={(e) => {
+                    if ((e.key === "Enter" || e.key === " ") && onKey) { e.preventDefault(); onKey(r, c, e); return; }
+                    const d = ARROWS[e.key];
+                    if (!d || e.altKey || e.ctrlKey || e.metaKey) return;
+                    e.preventDefault();
+                    const n = go(r, c, d[0], d[1]);
+                    if (!n) return;
+                    setRov(n);
+                    const el = svg.current && svg.current.querySelector(`[data-rc="${n[0]}-${n[1]}"]`);
+                    if (el) el.focus();
+                  }} />
+              );
+            })}
+          </g>
+        ));
+      })()}
     </svg>
   );
 }
@@ -1275,6 +1314,7 @@ const HOW_TABS = ["play", "keywords", "advanced", "faq"];
 
 export function HowTo({ onClose, children = null }) {
   const t = useText();
+  const dlg = useDialogFocus();
   const [tab, setTab] = useState("play");
   useEffect(() => {
     const esc = (e) => { if (e.key === "Escape") onClose(); };
@@ -1289,7 +1329,7 @@ export function HowTo({ onClose, children = null }) {
     </div>
   );
   return (
-    <div className="sk-modal sk-howwrap" role="dialog" aria-modal="true" aria-label={t("howto.title")} onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="sk-modal sk-howwrap" role="dialog" aria-modal="true" aria-label={t("howto.title")} tabIndex={-1} ref={dlg} onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="sk-how">
         <div className="sk-how-h">
           <h2>{t("howto.title")}</h2>
@@ -1504,12 +1544,12 @@ function SuspectCard({ q, look, color, on, placed, emph, onPick, onInspect, coac
   );
 }
 function AdowCard({ beach, on, placed, solved, onPick, onInspect, coach, hint, hi = false }) {
-  const t = useText();
+  const t = useText(), story = useStory();
   const text = t("game.adowHidden"); // the alibi never changes, solved or not (the solved banner says where S. H. Adow was)
   return (
     <div className="sk-cardw">
       <button type="button" className={`sk-card adow v${on ? " on" : ""}${placed ? " placed" : ""}${coach ? " coach" : ""}${hi ? " hi" : ""}`} style={{ "--sc": BRASS }} aria-pressed={on} onClick={onPick}>
-        <span className="sk-photo"><AdowPolaroid size={120} beach={beach} /></span>
+        <span className="sk-photo"><AdowPolaroid size={120} beach={beach} hider={story.hider} /></span>
         <span className="sk-alibi"><b className="sk-nm" style={{ "--nc": BRASS }}>{t("assassin.S")}</b> {text}</span>
         {placed && <span className="sk-stamp" aria-label={t(solved ? "game.caught" : "game.placed")}>✓</span>}
       </button>
@@ -1520,11 +1560,11 @@ function AdowCard({ beach, on, placed, solved, onPick, onInspect, coach, hint, h
 
 /** An extra assassin's card: the shadowed Polaroid and the clue that places them (it names them itself). */
 function AssassinCard({ a, color, on, placed, emph, onPick, onInspect, coach, hint, hi = false }) {
-  const t = useText(), name = t(`assassin.${a.id}`);
+  const t = useText(), story = useStory(), name = t(`assassin.${a.id}`);
   return (
     <div className="sk-cardw">
       <button type="button" className={`sk-card adow v${on ? " on" : ""}${placed ? " placed" : ""}${coach ? " coach" : ""}${hi ? " hi" : ""}`} style={{ "--sc": color }} aria-pressed={on} title={hint} onClick={onPick}>
-        <span className="sk-photo"><AssassinPolaroid who={a.id} size={120} /></span>
+        <span className="sk-photo"><AssassinPolaroid who={a.id} size={120} as={story.castAs && story.castAs[a.id]} /></span>
         <span className="sk-alibi">{emph(a.clue)}</span>
         {placed && <span className="sk-stamp" aria-label={t("game.placed")}>✓</span>}
       </button>
@@ -1538,7 +1578,7 @@ function AssassinCard({ a, color, on, placed, emph, onPick, onInspect, coach, hi
 const synAccent = (id, color) => (id === "S" ? ASSASSINS.S.tie : color);
 /** The Suspect card (an assassin's: the Syndicate card): the polaroid, the name, what they look like and what they said. A green check shows once they are on the board. */
 function SuspectSheet({ q, look, color, placed, emph, beach, onClose, gender = null }) {
-  const t = useText();
+  const t = useText(), story = useStory();
   useEffect(() => {
     const esc = (e) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", esc);
@@ -1554,7 +1594,7 @@ function SuspectSheet({ q, look, color, placed, emph, beach, onClose, gender = n
         <div className="sk-sheet-eyebrow">{t(hider ? "game.syndicateCard" : "game.suspectCard")}</div>
         <div className="sk-sheet-body">
           <div className="sk-sheet-pic">
-            {adow ? <AdowPolaroid size={168} beach={beach} /> : hider ? <AssassinPolaroid who={q.id} size={168} /> : <SuspectPolaroid name={q.name} id={q.id} look={look} size={168} placed />}
+            {adow ? <AdowPolaroid size={168} beach={beach} hider={story.hider} /> : hider ? <AssassinPolaroid who={q.id} size={168} as={story.castAs && story.castAs[q.id]} /> : <SuspectPolaroid name={q.name} id={q.id} look={look} size={168} placed />}
             {placed && <span className="sk-sheet-ok" role="img" aria-label={t("game.placedOnBoard")}>✓</span>}
           </div>
           <div className="sk-sheet-info">
@@ -1576,8 +1616,11 @@ function SuspectSheet({ q, look, color, placed, emph, beach, onClose, gender = n
  * The game. Extra props used by the shadoku.net wrapper (all optional, the bare game works without them):
  *  - lockCaseMenu    freezes the case picker, the ‹ › arrows and "Next Case" (first-time tutorial)
  *  - forcePuzzleId   opens this case (and keeps it open while set); the choice is not saved as "last case"
- *  - onGameEvent     ({type, id?}) for "select" ({id}) | "note" ({id,r,c,drag}) | "place" ({id,r,c}) | "unplace" | "light" ({r,c,on}) | "cross" ({r,c,on}) | "erase" ({r,c} or {all:true}) | "undo" | "tool" ({tool}) | "hint" ({open}) | "solved" | "view" ({view: "play" | "lab"})
- *  - onHintRequest   ({ id, hid, fresh }) => false to refuse: asked when the player opens the hint panel (not when it closes). `hid` is the hint on offer (null when nothing is left to hint),
+ *  - onGameEvent     ({type, id?}) for "select" ({id}) | "note" ({id,r,c,drag}) | "place" ({id,r,c}) | "unplace" | "light" ({r,c,on}) | "cross" ({r,c,on}) | "erase" ({r,c} or {all:true}) | "undo" | "tool" ({tool}) | "hint" ({open}) | "hintUse" ({id, hid}: the first rung of a hint was just opened, saved in hintLog) | "solved" | "view" ({view: "play" | "lab"})
+ *                    | "conflict" ({n}: more pairs of scapegoats see each other than before, the red pulse) | "verdict" ({wrong, total}: Submit found mistakes).
+ *                    Every event also plays its sound (sound.js gameSfx: the website's Sound switch, or the app's engine)
+ *  - onHintRequest   ({ id, hid, fresh }) => false to refuse: asked when the player opens the hint panel (not when it closes), and again before the first rung of any
+ *                    later hint while the panel stays open (rung 3's button moves on to the next one; a refusal there closes the panel). `hid` is the hint on offer (null when nothing is left to hint),
  *                    `fresh` is true when opening it would be the first look at that hint (a hint already opened this run is not asked again). The Android app uses it to stop
  *                    a hint at zero; with no handler (the website) the hint always opens
  *  - helpExtra       node, or ({ close }) => node, appended to the "How to play" dialog (e.g. a "Replay tutorial" button)
@@ -1597,6 +1640,11 @@ function SuspectSheet({ q, look, color, placed, emph, beach, onClose, gender = n
  *  - insetY          px of page chrome the wrapper draws above/below the game (top bar, tutorial strip): the game is 100dvh - insetY
  *  - onCaseChange    (puzzleId) => void, fired when the open case changes (the wrapper shows The Master's dossier on "tutorial")
  *  - t               optional (key, vars) => string from the site's i18n; used for the Prop Inspector (prop.<KIND>, propInspector.*). English when absent
+ *  - duel            true: a live 1v1 board (the Android app's match screen). No hint, no Submit, no timer and no Settings (the app draws its own clocks); the board is never saved or synced
+ *                    (not in the player's boards, not in /api/progress); the hint and answer fields of the case are not needed. Everything else plays as usual
+ *  - locked          true: the board takes no more moves (a duel board that ended). Reading, zooming and the Inspect panel still work
+ *  - seedTokens      { id: [r, c] } the pieces already on the board when a duel board opens (the server's copy after a reconnection)
+ *  - onBoard         (tokens) => void, called with the pieces on the board ({ id: [r, c] }) whenever they change, undo and Eraser included (the duel sends them to the server)
  *  - jumpTo          { id, n, fresh? } opens case `id` (bump `n` to jump again to the same id); `fresh` also wipes its saved board (the tutorial): used by "Enter Case #1 →"
  */
 const GearIcon = () => (
@@ -1698,6 +1746,7 @@ function DoneWindow({ label, closeLabel, onClose, children }) {
 /** `hover` false (a touch screen with no mouse): the options that only act on mouse hover are left out. */
 function SettingsPanel({ s, set, reset, onClose, langPicker = null, sample, hover = true }) {
   const t = useText();
+  const dlg = useDialogFocus();
   useEffect(() => {
     const esc = (e) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", esc);
@@ -1753,7 +1802,7 @@ function SettingsPanel({ s, set, reset, onClose, langPicker = null, sample, hove
     const el = document.getElementById(`sk-settab-${next}`); if (el) el.focus();
   };
   return (
-    <div className="sk-modal sk-setwrap" role="dialog" aria-modal="true" aria-label={t("settings.title")} onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="sk-modal sk-setwrap" role="dialog" aria-modal="true" aria-label={t("settings.title")} tabIndex={-1} ref={dlg} onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="sk-set">
         <div className="sk-set-h"><h2>{t("settings.title")}</h2><button type="button" className="sk-set-x" onClick={onClose} aria-label={t("settings.close")}>×</button></div>
         <div className="sk-set-tabs" role="tablist" aria-label={t("settings.title")} onKeyDown={onTabKey}>
@@ -1767,6 +1816,7 @@ function SettingsPanel({ s, set, reset, onClose, langPicker = null, sample, hove
             {sw("timer", "timer")}
             {sw("autoLight", "autoLight")}
             {sw("preventLight", "preventLight")}
+            {!hasSoundHost() && sw("sound", "sound")}
             {hover && (
               <div className="sk-set-row">
                 <b>{t("settings.rightClick.title")}</b>
@@ -1831,9 +1881,11 @@ function SettingsPanel({ s, set, reset, onClose, langPicker = null, sample, hove
 
 export default function ShadokuGame(props) {
   const ctxT = useText(), t = props.t || ctxT;
-  return <TextContext.Provider value={t}><GameScreen {...props} t={t} /></TextContext.Provider>;
+  const { hider = null, castAs = null, victimName = null } = props;
+  const story = useMemo(() => (hider || castAs || victimName ? { hider, castAs, victimName } : null), [hider, castAs, victimName]);
+  return <TextContext.Provider value={t}><StoryCtx.Provider value={story}><GameScreen {...props} t={t} /></StoryCtx.Provider></TextContext.Provider>;
 }
-function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, lockCaseMenu = false, forcePuzzleId = null, onGameEvent = null, onHintRequest = null, helpExtra = null, insetY = 0, onCaseChange = null, jumpTo = null, coach = null, fixedCase = false, onExit = null, renderEnvelope = null, hideLogo = false, onLogo = null, menu = null, langPicker = null, onLaunch = null, headEnd = null, dossierCard = null, doneExtra = null, exitLabel = null, t }) {
+function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, lockCaseMenu = false, forcePuzzleId = null, onGameEvent = null, onHintRequest = null, helpExtra = null, insetY = 0, onCaseChange = null, jumpTo = null, coach = null, fixedCase = false, onExit = null, renderEnvelope = null, hideLogo = false, onLogo = null, menu = null, langPicker = null, onLaunch = null, headEnd = null, dossierCard = null, doneExtra = null, exitLabel = null, showGender = false, duel = false, locked = false, seedTokens = null, onBoard = null, t }) { // showGender: the ♀ / ♂ marks show whatever the player's Settings say (the app's lesson boards, where the dummies are labelled)
   const puzzles = useMemo(() => normalizePuzzles(puzzlesProp), [puzzlesProp]);
   const heads = useMemo(() => puzzles.map((q) => localizeHead(q, trOf(t))), [puzzles, t]); // title + difficulty in the active language, for the picker / title bar
   const [caseIdx, setCaseIdx] = useState(() => {
@@ -1841,7 +1893,10 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     if (jumpTo && jumpTo.id) { const j = normalizePuzzles(puzzlesProp).findIndex((q) => q.id === jumpTo.id); if (j >= 0) return j; } // a deep link such as /play/the-art-of-the-ghost
     try { return +localStorage.getItem(CASE_KEY) || 0; } catch (e) { return 0; }
   });
-  const [all, setAll] = useState(loadAll);
+  const [all, setAll] = useState(() => {
+    const saved = duel ? {} : loadAll(); // a duel board never reads or writes the player's saved boards
+    return duel && forcePuzzleId ? { ...saved, [forcePuzzleId]: { tokens: seedTokens || {} } } : saved;
+  });
   const [undo, setUndo] = useState({});
   const [redo, setRedo] = useState({}); // per case: the boards Undo took back, for Redo
   const [tool, setTool] = useState("suspect");
@@ -1900,7 +1955,10 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
   evRef.current = onGameEvent;
   onCaseChangeRef.current = onCaseChange;
   const coachCells = coach && coach.cells && coach.cells.length ? coach.cells : null, coachCard = coach ? coach.card || null : null, coachTool = coach ? coach.tool || null : null;
-  const emit = (type, extra) => { try { if (evRef.current) evRef.current({ type, ...extra }); } catch (e) { /* the wrapper must never break the game */ } };
+  const emit = (type, extra) => {
+    try { gameSfx({ type, ...extra }); } catch (e) { /* a sound must never break the game */ }
+    try { if (evRef.current) evRef.current({ type, ...extra }); } catch (e) { /* the wrapper must never break the game */ }
+  };
   const base = puzzles[idx];
   const { puzzle: cast, looks } = useMemo(() => getCastForPuzzle(base, 0), [base]); // cast from the English fields (the clue words decide which looks are locked)
   // "Plain directions": ui.plain.<KEY> (e.g. ui.plain.ATOM.NORTH_OF "was above {other}") stands in for the compass templates
@@ -1921,9 +1979,9 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
   const closeCtx = useCallback(() => setCtx(null), []);
   useEffect(() => setCtx(null), [p.id]);
   const caseNow = () => cleanCase(p, geo, normCase(live.current[p.id]));
-  const suspects = p.suspects;
-  const colorOf = useCallback((id) => (id === "S" ? BRASS : isSym(id) ? NOTE_SYMBOLS[id].color : ASSASSINS[id] && (p.assassins || []).some((a) => a.id === id) ? ASSASSINS[id].tie
-    : (looks[id] && looks[id].back) || suspectColor(Math.max(0, suspects.findIndex((q) => q.id === id)))), [looks, suspects, p.assassins]);
+  const suspects = p.suspects, castAs = useStory().castAs, storyVictim = useStory().victimName;
+  const colorOf = useCallback((id) => (id === "S" ? BRASS : isSym(id) ? NOTE_SYMBOLS[id].color : ASSASSINS[(castAs && castAs[id]) || id] && (p.assassins || []).some((a) => a.id === id) ? ASSASSINS[(castAs && castAs[id]) || id].tie
+    : (looks[id] && looks[id].back) || suspectColor(Math.max(0, suspects.findIndex((q) => q.id === id)))), [looks, suspects, p.assassins, castAs]);
   const emph = useMemo(() => buildEmphasis(p, colorOf, t), [p, colorOf, t]);
   /* A board with an inside / outside clue (areaRegions): what "inside" and "outside" mean here, naming its areas as the board labels
      them and listed the way the clues list things (ui.fmt.list.*). Shown by the two keyword tooltips and in the Inspect panel. */
@@ -1937,7 +1995,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
 
   useEffect(() => () => { if (holdTimer.current) clearTimeout(holdTimer.current); }, []);
   useEffect(() => { // another tab saved, or a sync brought another device's boards: take them (every move here is saved at once, so nothing of this tab's is lost)
-    const h = (e) => { if (e.type === PROGRESS_EVENT || e.key === STORE_KEY) { live.current = loadAll(); setAll(live.current); } };
+    const h = (e) => { if (duel) return; if (e.type === PROGRESS_EVENT || e.key === STORE_KEY) { live.current = loadAll(); setAll(live.current); } };
     window.addEventListener("storage", h);
     window.addEventListener(PROGRESS_EVENT, h);
     return () => { window.removeEventListener("storage", h); window.removeEventListener(PROGRESS_EVENT, h); };
@@ -1969,6 +2027,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
 
   /** Apply `fn` to this case. `push` saves the previous board on the Undo stack. Returns whether anything changed. */
   const mutate = (fn, push = true) => {
+    if (locked) return false; // a duel board that ended
     let cur, next;
     try { cur = caseNow(); } catch (err) { // a damaged save must never freeze the board: start this case over instead, keeping a copy of the old one
       console.warn("[Shadoku] damaged save for", p.id, err);
@@ -1982,12 +2041,15 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     if (cur.done && next.tokens !== cur.tokens) next = { ...next, done: false }; // editing the placements re-opens the case
     setVerdict(null);
     live.current = { ...live.current, [p.id]: next };
-    setAll(live.current); saveCase(p.id, next);
+    setAll(live.current); if (!duel) saveCase(p.id, next);
     return true;
   };
   useEffect(() => { emit("tool", { tool }); }, [tool]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { emit("hint", { open: hintOpen }); }, [hintOpen]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { emit("view", { view }); }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
+  const boardJson = JSON.stringify(st.tokens), onBoardRef = useRef(onBoard);
+  onBoardRef.current = onBoard;
+  useEffect(() => { if (onBoardRef.current) onBoardRef.current(JSON.parse(boardJson)); }, [boardJson]);
   const stack = undo[p.id] || [], redoStack = redo[p.id] || [];
   const doUndo = () => {
     if (!stack.length) return;
@@ -2052,7 +2114,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     }
     if (other === id) return;
     // notes on the tile itself stay stored (hidden while placed) and come back if the suspect is lifted; a scapegoat's sightlines are cleared
-    if (mutate((x) => (hidersOf(p).includes(id) ? withToken(x, id, r, c) : withSightCleared(withToken(x, id, r, c), geo, r, c, autoLight)))) emit("place", { id, r, c });
+    if (mutate((x) => (hidersOf(p).includes(id) ? withToken(x, id, r, c) : withSightCleared(withToken(x, id, r, c), geo, r, c, autoLight, legacy)))) emit("place", { id, r, c });
     try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) { /* ignore */ }
   };
   const cancelHold = () => { if (showTimer.current) { clearTimeout(showTimer.current); showTimer.current = null; } if (holdTimer.current) { clearTimeout(holdTimer.current); holdTimer.current = null; } setHoldCell((h) => (h ? null : h)); };
@@ -2288,9 +2350,14 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
   useEffect(() => { setHintRung(revealed); setNoteOn(-1); setHintPick(-1); setWhyOpen(false); setGroupOpen(new Set()); }, [cur && cur.hid, p.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // placing a scapegoat can drop lines, and with them the card on show: fall back to "none" so the Next button comes back (followup-engine-01)
   useEffect(() => { if (noteOn >= notes.length) setNoteOn(-1); }, [noteOn, notes.length]);
-  const showRung = (r) => {
+  // `asked`: onHint already put this look to onHintRequest. Any other first look at a hint asks here, so a panel left open (rung 3's
+  // button moves the board on to the next hint) cannot run past the player's stock. A first look also emits "hintUse" at once.
+  const showRung = (r, asked = false) => {
     if (!cur) return;
+    const first = !revealed && r >= 1;
+    if (first && !asked && onHintRequest && onHintRequest({ id: p.id, hid: cur.hid, fresh: true }) === false) { setHintOpen(false); return; }
     if (r > revealed) mutate((cs) => ({ ...cs, hintLog: { ...cs.hintLog, [cur.hid]: Math.max(cs.hintLog[cur.hid] || 0, r) } }), false);
+    if (first) emit("hintUse", { id: p.id, hid: cur.hid });
     setNoteOn(-1); setHintRung(r); setHintPick(-1);
   };
   const showNote = (k) => {
@@ -2300,7 +2367,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     setNoteOn(k); setHintPick(-1);
   };
   // the next thing to show: an unread note card while the rungs are still closed, else the highest rung reached
-  const showNext = () => (!revealed && notesSeen < notes.length ? showNote(notesSeen) : showRung(Math.max(1, revealed)));
+  const showNext = (asked = false) => (!revealed && notesSeen < notes.length ? showNote(notesSeen) : showRung(Math.max(1, revealed), asked));
   const keyLines = cur && cur.chain ? cur.key.map((i) => [i, cur.chain[i]]) : [];
   // the groundwork: chain lines that are not key lines, consecutive lines with one rule about the same suspects folded into one run
   const ground = useMemo(() => {
@@ -2342,7 +2409,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     else if (cur.mistake === "cross") mutate((cs) => withCross(cs, k, false));
     else if (cur.mistake === "light") mutate((cs) => withLight(cs, k, false));
     else if (cur.suspect === "S") mutate((cs) => hidersOf(p).reduce((a, id) => withToken(a, id, ...hiderCell(p, id)), cs));
-    else mutate((cs) => withSightCleared(withToken(cs, cur.suspect, ...cur.cell), geo, ...cur.cell, autoLight));
+    else mutate((cs) => withSightCleared(withToken(cs, cur.suspect, ...cur.cell), geo, ...cur.cell, autoLight, legacy));
   };
   const coordsOn = settings.coords || hintOpen; // row / column numbers: always (settings) or while a hint is open
   const LB = coordsOn ? COORD_BAND : 0, seaM = seaBand(p);
@@ -2350,7 +2417,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     if (hintOpen) { setHintOpen(false); return; }
     if (onHintRequest && onHintRequest({ id: p.id, hid: cur ? cur.hid : null, fresh: !!cur && !revealed }) === false) return;
     setHintOpen(true);
-    if (cur && noteOn < 0) showNext(); // a note card on show stays
+    if (cur && noteOn < 0) showNext(true); // a note card on show stays
   };
   useEffect(() => {
     if (!hintOpen) return undefined;
@@ -2371,7 +2438,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     const wrong = suspects.filter((q) => !sameCell(t[q.id], ...q.solution)).length
       + hiders.filter((id) => { const at = hiderCell(p, id); return !at || !sameCell(t[id], ...at); }).length;
     if (!wrong) { setVerdict(null); setHintOpen(false); mutate((cs) => ({ ...cs, done: true }), false); }
-    else { setHintOpen(false); setVerdict({ wrong, total: totalCount }); }
+    else { setHintOpen(false); setVerdict({ wrong, total: totalCount }); emit("verdict", { wrong, total: totalCount }); }
   };
   const go = (d) => { if (!lockCaseMenu) setCaseIdx(Math.max(0, Math.min(puzzles.length - 1, idx + d))); };
   const solvedPrev = useRef(solved), idPrev = useRef(p.id);
@@ -2382,6 +2449,24 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     }
     solvedPrev.current = solved; idPrev.current = p.id;
   }, [solved, p.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* A placement that makes two scapegoats see each other (the board's red pulse): "conflict", once per new pair. Opening a case is not a placement. */
+  const clashes = useMemo(() => {
+    const hid = new Set(hidersOf(p));
+    const placed = Object.entries(st.tokens).filter(([id, cell]) => cell && !hid.has(id));
+    let n = 0;
+    for (let i = 0; i < placed.length; i++) {
+      const seen = geo.visible(...placed[i][1]);
+      for (let j = i + 1; j < placed.length; j++) if (seen.has(key(...placed[j][1]))) n++;
+    }
+    return n;
+  }, [st.tokens, geo, p]);
+  const clashPrev = useRef({ id: p.id, n: clashes });
+  useEffect(() => {
+    const was = clashPrev.current;
+    if (was.id === p.id && clashes > was.n) emit("conflict", { n: clashes });
+    clashPrev.current = { id: p.id, n: clashes };
+  }, [clashes, p.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setSiteSound(Boolean(settings.sound)); }, [settings.sound]);
   /* Opening a contract that is already solved: the board is blurred behind a choice, replay it or view the solution. */
   const gated = solved && gateId !== p.id && !legacy && p.id !== TUTORIAL_ID && view === "play";
   const replay = () => {
@@ -2543,7 +2628,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
   const autoLight = settings.autoLight || legacy; // the tutorial's lessons rely on the automatic lights
   const boardOpts = { coords: coordsOn, roomHover: settings.roomHover, roomLabel: settings.roomLabel, objSize: settings.objSize, walls: settings.walls, autoLight, tokenStyle: settings.tokenStyle, selHi: settings.selHi, lightTint: settings.lightTint, myTint: settings.myTint };
   const naturalW = Math.round(geo.C * CELL + 2 * BZ + LB + 2 * seaM); // "Auto-Scale Board" off: one board unit = one pixel at most
-  const victimG = !settings.gender || victimIsDummy(p) || p.id === UMBRA_HARD ? null : p.id === UMBRA_FINALE ? "m" : victimGenderOf(victimNameOf(p)); // the finale's corpse is Master U. M. Bra; The Uninvited Guests' is hooded N. O. Ir (no gender shown)
+  const victimG = !settings.gender || victimIsDummy(p) || p.id === UMBRA_HARD ? null : p.id === UMBRA_FINALE ? "m" : victimGenderOf(storyVictim || victimNameOf(p)); // the finale's corpse is Master U. M. Bra; The Uninvited Guests' is hooded N. O. Ir (no gender shown)
   /* The Umbra Conspiracy (umbra.jsx): the relic of a solved standard contract, the black envelope once all ten are solved, the
      Omega dossier after "The Uninvited Guests", and the finale's own verdict. `onLaunch(id)` opens a contract (the site's router);
      without it the game switches cases itself. */
@@ -2616,8 +2701,8 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
         {!hideLogo && (onLogo ? <button type="button" className="sk-logobtn" onClick={onLogo} aria-label={t("nav.pHome")}><ShadokuLogo src={logoSrc} /></button> : <ShadokuLogo src={logoSrc} />)}
         {!merged && caseNav}
         <div className="sk-headr">
-          <CaseTimer key={`${p.id}|${timerEpoch}`} caseId={p.id} solved={solved} paused={view !== "play"} hidden={!settings.timer} />
-          <button type="button" className="sk-gear" onClick={() => setSettingsOpen(true)} aria-label={t("settings.open")} title={t("settings.open")}><GearIcon /></button>
+          {!duel && <CaseTimer key={`${p.id}|${timerEpoch}`} caseId={p.id} solved={solved} paused={view !== "play"} hidden={!settings.timer} />}
+          {!duel && <button type="button" className="sk-gear" onClick={() => setSettingsOpen(true)} aria-label={t("settings.open")} title={t("settings.open")}><GearIcon /></button>}
         </div>
         <button type="button" className="sk-help" onClick={() => setHelp(true)} aria-label={t("howto.title")}>?</button>
         {merged && <div className="sk-headend">{headEnd}</div>}
@@ -2638,7 +2723,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
           {suspects.map((q) => (
             <SuspectCard key={q.id} q={q} look={looks[q.id]} color={colorOf(q.id)} on={tool === "suspect" && active === q.id} placed={!!st.tokens[q.id]}
               emph={emph} onPick={() => pick(q.id)} onInspect={() => setSheet(q.id)} coach={coachCard === q.id} hint={tapAgain(q.id)}
-              gender={settings.gender ? genderOf(q) : null} hi={hiCard === q.id || hintCard === q.id} />
+              gender={settings.gender || showGender ? genderOf(q) : null} hi={hiCard === q.id || hintCard === q.id} />
           ))}
           <AdowCard beach={beach} on={tool === "suspect" && active === "S"} placed={!!st.tokens.S} solved={solved} onPick={() => pick("S")} onInspect={() => setSheet("S")} coach={coachCard === "S"} hint={tapAgain("S")} hi={hiCard === "S" || hintCard === "S"} />
           {extra.map((a) => (
@@ -2696,7 +2781,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
           </div>
         )}
 
-        <div className="sk-split" role="separator" aria-orientation="vertical" tabIndex={0} aria-label={tr("game.resize", "Drag to resize the scapegoats and the board")} title={tr("game.resize", "Drag to resize the scapegoats and the board")}
+        <div className="sk-split" role="separator" aria-orientation="vertical" tabIndex={0} aria-valuemin={splitMin} aria-valuemax={Math.round(splitMax())} aria-valuenow={Math.round(split || (stageEl() ? stageEl().offsetWidth : splitMin))} aria-label={tr("game.resize", "Drag to resize the scapegoats and the board")} title={tr("game.resize", "Drag to resize the scapegoats and the board")}
           onPointerDown={onSplitDown} onPointerMove={onSplitMove} onPointerUp={onSplitEnd} onPointerCancel={onSplitEnd} onLostPointerCapture={onSplitEnd} onDoubleClick={() => setSplit(null)} onKeyDown={onSplitKey} />
 
         {overlayOpen && (
@@ -2743,7 +2828,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
                           {noteOn + 1 < notes.length ? <button type="button" className="sk-btn primary" onClick={() => showNote(noteOn + 1)}>{tr("hint.nextNote", "Next note")}</button>
                             : <button type="button" className="sk-btn primary" onClick={() => showRung(1)}>{tr("hint.more", "Show more")}</button>}
                           {noteOn > 0 && <button type="button" className="sk-btn" onClick={() => showNote(noteOn - 1)}>{t("hint.back")}</button>}
-                          <button type="button" className="sk-btn" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button>
+                          <button type="button" className="sk-btn" data-act="hide" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button>
                         </div></>;
                     }
                     if (!hintRung) return <>{head(null)}<p>{tr("hint.ready", "Your board has moved on. Ask for the next hint when you want it.")}</p></>;
@@ -2786,22 +2871,22 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
                         )}
                       </>;
                     } else body = <p>{cur.place.text}</p>;
-                    const act = hintRung < HINT_RUNGS ? <button type="button" className="sk-btn primary" onClick={() => showRung(hintRung + 1)}>{tr("hint.more", "Show more")}</button>
-                      : <button type="button" className="sk-btn primary" onClick={hintAct}>{cur.mistake === "token" ? tr("hint.takeOff", "Take {name} off", { name: nameOf(cur.id) })
+                    const act = hintRung < HINT_RUNGS ? <button type="button" className="sk-btn primary" data-act="more" onClick={() => showRung(hintRung + 1)}>{tr("hint.more", "Show more")}</button>
+                      : <button type="button" className="sk-btn primary" data-act="place" onClick={hintAct}>{cur.mistake === "token" ? tr("hint.takeOff", "Take {name} off", { name: nameOf(cur.id) })
                         : cur.mistake === "cross" ? tr("hint.removeX", "Remove the X") : cur.mistake === "light" ? tr("hint.lightOff", "Switch the light off")
                           : cur.suspect === "S" && hiders.length > 1 ? tr("hint.placeAll", "Place them") : tr("hint.place", "Place {name}", { name: nameOf(cur.suspect) })}</button>;
                     return <>{head(chips)}{body}<div className="sk-hint-act">
                       {act}
                       {hintRung > 1 && <button type="button" className="sk-btn" onClick={() => { setHintRung(hintRung - 1); setHintPick(-1); }}>{t("hint.back")}</button>}
                       {hintRung === 1 && notes.length > 0 && <button type="button" className="sk-btn" onClick={() => showNote(notes.length - 1)}>{t("hint.back")}</button>}
-                      <button type="button" className="sk-btn" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button>
+                      <button type="button" className="sk-btn" data-act="hide" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button>
                     </div></>;
                   })()}
                   {cur && !hintRung && noteOn < 0 && <div className="sk-hint-act">
                     <button type="button" className="sk-btn primary" onClick={showNext}>{t("hint.next")}</button>
-                    <button type="button" className="sk-btn" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button>
+                    <button type="button" className="sk-btn" data-act="hide" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button>
                   </div>}
-                  {!cur && <div className="sk-hint-act"><button type="button" className="sk-btn" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button></div>}
+                  {!cur && <div className="sk-hint-act"><button type="button" className="sk-btn" data-act="hide" onClick={() => setHintOpen(false)}>{t("hint.hide")}</button></div>}
                 </div>
               </div>
             )}
@@ -2822,7 +2907,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
           <button type="button" className="sk-tool" aria-pressed={inspectOpen} aria-expanded={inspectOpen} onClick={() => setInspectOpen((o) => !o)} title={t("tools.inspectTip")}>
             <span className="ic" aria-hidden="true">📋</span><small>{t("tools.inspect")}</small>
           </button>
-          <button type="button" className={`sk-tool${coachTool === "undo" ? " coach" : ""}`} onClick={doUndo} disabled={!stack.length} title={t("tools.undoTip")}>
+          <button type="button" className={`sk-tool sk-undo${coachTool === "undo" ? " coach" : ""}`} onClick={doUndo} disabled={!stack.length} title={t("tools.undoTip")}>
             <span className="ic" aria-hidden="true">↩️</span><small>{t("tools.undo")}</small>
           </button>
           {!legacy && ( /* not in the tutorial: its lesson card already takes the rail's spare height */
@@ -2833,13 +2918,13 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
           {!mobile && zoomBtns && zoomCtl}
         </div>
         <div className="sk-rail-group end">
-          <button type="button" className={`sk-tool${coachTool === "hint" ? " coach" : ""}`} aria-pressed={hintOpen} onClick={onHint} title={t("tools.hintTip")}>
+          {!duel && <button type="button" className={`sk-tool${coachTool === "hint" ? " coach" : ""}`} aria-pressed={hintOpen} onClick={onHint} title={t("tools.hintTip")}>
             <span className="ic" aria-hidden="true">🔎</span><small>{t("tools.hint")}</small>
-          </button>
-          <button type="button" className={`sk-tool sk-submit${allPlaced ? " ready" : ""}${coachTool === "submit" ? " coach" : ""}`} onClick={onSubmit} disabled={!allPlaced || solved}
+          </button>}
+          {!duel && <button type="button" className={`sk-tool sk-submit${allPlaced ? " ready" : ""}${coachTool === "submit" ? " coach" : ""}`} onClick={onSubmit} disabled={!allPlaced || solved}
             title={t(solved ? "tools.submitDone" : allPlaced ? "tools.submitReady" : extra.length ? "tools.submitWaitAll" : "tools.submitWait")}>
             <span className="ic" aria-hidden="true">{solved ? "🏅" : "✅"}</span><small>{t(solved ? "tools.solved" : "tools.submit")}</small><span className="sub keep">{solved ? t("tools.wellDone") : t("tools.placed", { n: placedCount, total: totalCount })}</span>
-          </button>
+          </button>}
           <button type="button" className="sk-tool desk" onClick={() => setHelp(true)} title={t("tools.howTip")}>
             <span className="ic" aria-hidden="true">❓</span><small>{t("tools.how1")}<span className="lb2">{t("tools.how2")}</span></small>
           </button>
@@ -2854,7 +2939,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
       {sheet && (() => {
         const a = extra.find((x) => x.id === sheet);
         const q = sheet === "S" ? { id: "S", name: t("assassin.S"), clue: "" } : a ? { ...a, assassin: true } : suspects.find((x) => x.id === sheet);
-        return q ? <SuspectSheet q={q} look={looks[q.id]} color={colorOf(q.id)} placed={!!st.tokens[q.id]} emph={emph} beach={beach} onClose={() => setSheet(null)} gender={settings.gender && !hiders.includes(q.id) ? genderOf(q) : null} /> : null;
+        return q ? <SuspectSheet q={q} look={looks[q.id]} color={colorOf(q.id)} placed={!!st.tokens[q.id]} emph={emph} beach={beach} onClose={() => setSheet(null)} gender={(settings.gender || showGender) && !hiders.includes(q.id) ? genderOf(q) : null} /> : null;
       })()}
       {inspectOpen && (
         <aside className="sk-insp" role="dialog" aria-label={tr("inspect.title", INSPECTOR_EN.title)}>
@@ -3071,7 +3156,7 @@ const CSS = `
 .sk-nm{font-weight:800;box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--nc,var(--brass)) 55%,transparent)}
 .sk-kw{font-weight:700}
 .sk [data-tip]{cursor:help;border-radius:3px;text-decoration:underline dotted;text-underline-offset:3px;transition:background .12s}.sk [data-tip]:hover{background:rgba(217,155,38,.28)}
-.sk-neg{font-weight:800;color:#a3302d;text-transform:uppercase;font-size:.88em;letter-spacing:.04em}
+.sk-neg{font-weight:800;color:#7a1d1a;text-transform:uppercase;font-size:.88em;letter-spacing:.04em}
 .sk-card.adow .sk-neg,.sk-rule .sk-neg{color:#ff8a86}
 .sk-rm{font-style:normal;font-weight:700;text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:2px}
 .sk-pr{font-style:italic;font-weight:600}
@@ -3328,7 +3413,7 @@ const CSS = `
 .sk-solved button{flex:0 0 auto;padding:9px 14px;border-radius:10px;background:var(--brass);color:#1b1305;font-weight:800}
 .sk-solved-wrap{display:flex;flex-direction:column;gap:0}
 /* the "Contract Completed!" pop-up */
-.sk-done{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;overflow:auto;background:rgba(6,6,10,.78);animation:skIn .25s ease}
+.sk-done{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;background:rgba(6,6,10,.78);animation:skIn .25s ease}
 .sk-done-card{position:relative;width:min(420px,100%);margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 20px 14px;border-radius:18px;border:1px solid var(--brass);text-align:center;color:var(--fg);
   background:linear-gradient(180deg,rgba(44,35,19,.98),rgba(24,22,21,.98));box-shadow:0 0 36px rgba(217,155,38,.32),0 22px 50px rgba(0,0,0,.6)}
 .sk-done-x{position:absolute;top:6px;inset-inline-end:8px;width:32px;height:32px;font-size:24px;line-height:1;color:var(--muted)}
@@ -3555,7 +3640,7 @@ const CSS = `
 @media (max-width:290px){.sk-cast{grid-template-columns:minmax(0,1fr)}}
 
 /* modal */
-.sk-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(8,8,12,.72);animation:skFade .2s ease}
+.sk-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(8,8,12,.72);animation:skFade .2s ease}
 .sk-modal>div{position:relative;max-width:520px;max-height:86vh;max-height:86dvh;overflow:auto;background:var(--paper);color:var(--pink);border-radius:14px;padding:18px 20px}
 .sk-sheetwrap{z-index:55}
 .sk-sheet{position:relative;width:min(520px,100%);max-width:520px;background:var(--paper);color:var(--pink);border-radius:14px;padding:16px 20px 18px;border-top:7px solid var(--sc,var(--brass));box-shadow:0 24px 60px rgba(0,0,0,.55)}

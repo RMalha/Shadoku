@@ -14,7 +14,8 @@
  * Whose progress is it? OWNER_KEY remembers the account this browser last synced with and when (the server's clock). Progress
  * the browser holds for someone else (played signed out, another account, or the same account before it was deleted and made
  * again: functions/_lib/auth.js accountSince) is not merged silently: when it has contracts the account lacks, the player is
- * asked first. Yes merges it; No replaces this browser's copy with the account's. A deleted account does not come back that way.
+ * asked first (a dialog drawn here, or by the host through setMergePrompt: the app). Yes merges it; No replaces this browser's copy with the
+ * account's. A deleted account does not come back that way.
  */
 import { useEffect, useState } from "react";
 import { LOCALES, fillVars } from "./i18n.js";
@@ -80,16 +81,72 @@ function foreignContracts(local, remote) {
   Object.keys(m.boards).forEach((id) => { if (hasPlay(m.boards[id]) && JSON.stringify(m.boards[id]) !== JSON.stringify(r.boards[id])) ids.add(id); });
   return ids.size;
 }
-/** The question, in the player's language (ui.sync.merge.one / .other). */
-function askMerge(n) {
+/** The merge question, told in the player's language: { n, title, text, yes, no } (ui.sync.merge.*). */
+function mergeQuestion(n) {
   let lang = "en";
   try { lang = window.localStorage.getItem(LANG_KEY) || "en"; } catch { /* noop */ }
-  const key = n === 1 ? "ui.sync.merge.one" : "ui.sync.merge.other";
-  const text = (LOCALES[lang] && LOCALES[lang][key]) || (LOCALES.en && LOCALES.en[key])
-    || "This browser has progress your account does not have ({n} contracts). Add it to your account?";
-  const t0 = performance.now(), yes = window.confirm(fillVars(text, { n }));
-  // A browser that suppresses dialogs answers false at once, without showing anything: nobody says No in under 100 ms. Merging never destroys (followup-ui-01).
-  return yes || performance.now() - t0 < 100;
+  const say = (key, fallback) => (LOCALES[lang] && LOCALES[lang][key]) || (LOCALES.en && LOCALES.en[key]) || fallback;
+  return {
+    n,
+    title: say("ui.sync.merge.title", "Progress on this browser"),
+    text: fillVars(say(n === 1 ? "ui.sync.merge.one" : "ui.sync.merge.other", "This browser has progress your account does not have ({n} contracts). Add it to your account?"), { n }),
+    yes: say("ui.sync.merge.yes", "Add it to my account"),
+    no: say("ui.sync.merge.no", "Use my account's"),
+  };
+}
+let mergePrompt = null;
+/** A host (the app) may draw the question in its own look: `fn({ n, title, text, yes, no })` returns (a promise of) true to add this
+ *  browser's progress to the account, false to replace it with the account's. Without one, askMerge draws the built-in dialog below. */
+export function setMergePrompt(fn) { mergePrompt = typeof fn === "function" ? fn : null; }
+
+/** The built-in dialog: plain DOM (this module runs outside React), in the site's dark-and-brass look. A real dialog: it takes focus,
+ *  Tab stays inside it, and focus goes back to where it was. Escape and a click outside do nothing: No replaces this browser's copy,
+ *  so it is only ever a button press. → Promise<boolean>. */
+function domPrompt(q) {
+  return new Promise((resolve) => {
+    const opener = document.activeElement, id = "shsync" + Math.random().toString(36).slice(2, 7);
+    const el = (tag, css, text) => { const e = document.createElement(tag); e.style.cssText = css; if (text != null) e.textContent = text; return e; };
+    const back = el("div", "position:fixed;inset:0;z-index:2147483000;background:rgba(6,6,9,.78);display:flex;align-items:center;justify-content:center;"
+      + "padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));"
+      + "font-family:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F5F0E6;box-sizing:border-box");
+    const box = el("div", "width:min(460px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#1c1c25;border:1px solid #34344a;border-radius:14px;"
+      + "box-shadow:0 30px 80px rgba(0,0,0,.7);padding:20px;outline:none");
+    box.setAttribute("role", "alertdialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", id + "t"); box.setAttribute("aria-describedby", id + "d");
+    box.tabIndex = -1;
+    const h = el("h2", "margin:0 0 12px;font-size:20px;font-weight:700;color:#D99B26", q.title); h.id = id + "t";
+    const p = el("p", "margin:0 0 20px;font-size:15px;line-height:1.45;white-space:pre-line", q.text); p.id = id + "d";
+    const row = el("div", "display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end");
+    const btn = (label, primary) => el("button", "min-height:44px;padding:8px 18px;border-radius:10px;font:700 14px 'Barlow',system-ui,sans-serif;cursor:pointer;border:1px solid "
+      + (primary ? "#D99B26;background:#D99B26;color:#1a1408" : "#34344a;background:transparent;color:#F5F0E6"), label);
+    const no = btn(q.no, false), yes = btn(q.yes, true);
+    no.type = "button"; yes.type = "button";
+    row.append(no, yes); box.append(h, p, row); back.append(box); document.body.append(back);
+    const prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden";
+    const done = (v) => {
+      document.removeEventListener("keydown", onKey, true); back.remove(); document.body.style.overflow = prevOverflow;
+      try { if (opener && opener.focus && document.contains(opener)) opener.focus(); } catch { /* noop */ }
+      resolve(v);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); return; }
+      if (e.key !== "Tab") return;
+      const f = [no, yes], i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[i < 0 ? (e.shiftKey ? f.length - 1 : 0) : (i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    };
+    document.addEventListener("keydown", onKey, true);
+    no.addEventListener("click", () => done(false)); yes.addEventListener("click", () => done(true));
+    yes.focus();
+  });
+}
+/** Asked when this browser holds progress the account lacks. → Promise<boolean>: true adds it to the account, false replaces it. */
+async function askMerge(n) {
+  const q = mergeQuestion(n);
+  try {
+    if (mergePrompt) return !!(await mergePrompt(q));
+    if (typeof document === "undefined" || !document.body) return true; // nowhere to ask: merging never destroys
+    return await domPrompt(q);
+  } catch { return true; } // a prompt that failed to draw: merging never destroys (followup-ui-01)
 }
 /** This browser's copy becomes the account's (the answer was No). */
 function replaceLocal(remote) {
@@ -135,7 +192,7 @@ function syncNow(keepalive = false) {
       const n = foreignContracts(readLocal(), remote);
       if (n > 0) {
         if (keepalive) return; // the page is closing: no question now and nothing uploaded; the next page load asks
-        if (!askMerge(n)) {
+        if (!(await askMerge(n))) {
           replaceLocal(remote);
           writeOwner(body);
           active = false;

@@ -20,6 +20,13 @@ export async function questDefs(ctx) {
   return ctx.defs;
 }
 
+/**
+ * The quests this caller may be dealt (APPB-09, the author 2026-11-29): a client that cannot show a rewarded ad (the browser
+ * build: header `X-Shadoku-Platform: web`, context.js platformOf) is never dealt a watch_ad quest, nor swapped to one. The deal
+ * is made once per period, on the first look: a period first seen from a phone keeps its ad quests on the web too.
+ */
+export const dealable = (ctx, defs) => (ctx.platform === "web" ? defs.filter((q) => q.kind !== "watch_ad") : defs);
+
 /** The statements that deal the day's and its week's quests, for the slots that have none yet (once per request and day). */
 export function dealStatements(ctx, defs, day) {
   const { d, id, cfg } = ctx;
@@ -29,7 +36,7 @@ export function dealStatements(ctx, defs, day) {
   const out = [];
   for (const period of PERIODS) {
     const key = periodKey(period, day);
-    dealQuests(defs, period, id, key, slotsOf(cfg, period)).forEach((questId, slot) => out.push(
+    dealQuests(dealable(ctx, defs), period, id, key, slotsOf(cfg, period)).forEach((questId, slot) => out.push(
       d.prepare(
         `INSERT INTO quest_state (account_id, period_key, quest_id, slot) SELECT ?, ?, ?, ?
          WHERE NOT EXISTS (SELECT 1 FROM quest_state WHERE account_id = ? AND period_key = ? AND slot = ?)
@@ -110,7 +117,7 @@ export async function refreshQuest(ctx, questId, ticket) {
     if (!mine || mine.replaced_at) return rejected("not_dealt");
     if (mine.claimed_at) return rejected("claimed");
     if (mine.progress >= def.target) return rejected("complete"); // finished: collect it instead
-    const others = defs.filter((q) => q.period === def.period && !dealt.some((r) => r.quest_id === q.id));
+    const others = dealable(ctx, defs).filter((q) => q.period === def.period && !dealt.some((r) => r.quest_id === q.id));
     if (!others.length) return rejected("no_other_quest");
     const next = others[crypto.getRandomValues(new Uint32Array(1))[0] % others.length];
     const op = newOp();

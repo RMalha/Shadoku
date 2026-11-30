@@ -8,13 +8,15 @@
  *                      anybody may point an ad unit of their own at this address, so the callback must also name one of OUR
  *                      rewarded ad units (ADMOB_AD_UNITS). That list is what switches this verifier on.
  *   verifyClientClaim  POST /api/app/ads/claim, when the callback is late or lost: a Play Integrity token made for this
- *                      ticket (integrity.js). Observe mode: the verdict is handed back to be kept and flagged, and the claim
- *                      stands whatever it says; ads.js keeps the 10-second wait and the few-a-day limit.
+ *                      ticket (integrity.js). The verdict is handed back to be kept and flagged; in observe mode the claim
+ *                      stands whatever it says, with INTEGRITY_ENFORCE=1 only a verdict integrity_rules.js admits pays (else
+ *                      { ok: false, error: "integrity_*" }); ads.js keeps the 10-second wait and the few-a-day limit.
  *
  * AdMob's reward_amount and reward_item are never read: what an ad is worth is the server's own (ads.js).
  */
 import { googleFetch, serviceAccount } from "./google.js";
 import { checkIntegrity, integrityHash } from "./integrity.js";
+import { integrityEnforced, refusalAnswer, refusalOf } from "./integrity_rules.js";
 import { AD_CLAIM_WAIT_MS } from "./economy.js";
 import { clock } from "./context.js";
 
@@ -97,6 +99,29 @@ async function ssvKey(env, keyId) {
   return find(held);
 }
 
+/** Parameters a callback names once at most: two of any of them is a re-written query, never Google's (SEC-01). */
+const SSV_SINGLE = ["ad_unit", "custom_data", "user_id", "transaction_id"];
+
+/**
+ * The parameters of the string whose signature verified → a Map, or null when one of SSV_SINGLE comes twice or a part cannot be
+ * read. `decoded`: the string is already Google's decoded form, so its parts are split on "&" and the first "=" and never decoded
+ * again; otherwise each part is percent-decoded as a URL query is ("+" is a space).
+ */
+export function ssvParams(form, decoded) {
+  const out = new Map();
+  for (const part of String(form).split("&")) {
+    if (!part) continue;
+    const at = part.indexOf("=");
+    let k = at < 0 ? part : part.slice(0, at), v = at < 0 ? "" : part.slice(at + 1);
+    if (!decoded) {
+      try { k = decodeURIComponent(k.replace(/\+/g, " ")); v = decodeURIComponent(v.replace(/\+/g, " ")); } catch { return null; }
+    }
+    if (out.has(k)) { if (SSV_SINGLE.includes(k)) return null; continue; }
+    out.set(k, v);
+  }
+  return out;
+}
+
 /** → the AdsVerifier that checks AdMob's signature, or null when no ad unit of ours is named (the caller then fails closed). */
 export function admobAds(env) {
   const units = adUnits(env);
@@ -125,14 +150,16 @@ export function admobAds(env) {
       // Both are the bytes we received, so neither lets anyone without Google's key through.
       const signed = query.slice(0, cut), forms = [signed];
       try { const decoded = decodeURIComponent(signed); if (decoded !== signed) forms.unshift(decoded); } catch { /* a stray "%": as received only */ }
+      let verified = "";
       try {
         const key = await crypto.subtle.importKey("spki", unb64(spki), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-        let good = false;
-        for (const form of forms) if (!good) good = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signature, enc.encode(form));
-        if (!good) return no("invalid");
+        for (const form of forms) if (!verified) verified = (await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signature, enc.encode(form))) ? form : "";
+        if (!verified) return no("invalid");
       } catch { return no("invalid"); }
-      // Google signed this. Whose ad was it?
-      const p = new URLSearchParams(query.slice(0, cut));
+      // Google signed this. Whose ad was it? Read from the very string that verified (SEC-01, 2026-11-29): reading the query as
+      // received after checking its decoded form let a re-escaped "&" move another publisher's ad_unit out of the way.
+      const p = ssvParams(verified, verified !== signed);
+      if (!p) return no("invalid");
       const adUnit = p.get("ad_unit") || "", transactionId = p.get("transaction_id") || "";
       // Another publisher's ad unit pointed at us, or the AdMob console's "Verify URL" test (ad unit ADMOB_TEST_UNIT): signed, but
       // never ours to pay. The caller answers 200 and pays nothing (a 403 would fail the console's test and make Google retry).
@@ -145,7 +172,13 @@ export function admobAds(env) {
       if (!serviceAccount(env)) return no("unconfigured"); // nobody to ask about the token: no fallback
       const verdict = await checkIntegrity(env, { token: integrity, requestHash: await integrityHash("ad_claim", ticketId) });
       if (verdict.state === "unconfigured") return no("unconfigured");
-      // observe mode (architecture 4.8 item 5): the verdict is kept and flagged by the caller, and refuses nothing yet
+      // Enforced (INTEGRITY_ENFORCE=1, architecture 4.26): only a verdict the rule admits pays, the token made for THIS ticket (no
+      // standing pass stands in here: the fallback is the one payout with no word from Google about the ad). Either way the verdict
+      // goes back to the caller to be kept and flagged; in observe mode it refuses nothing (architecture 4.8 item 5).
+      if (integrityEnforced(env)) {
+        const why = refusalOf(verdict);
+        if (why) return { ok: false, error: refusalAnswer(why).error, reason: why, integrity: verdict };
+      }
       return { ok: true, transactionId: `client:${ticketId}`, verified: "client", integrity: verdict };
     },
   };

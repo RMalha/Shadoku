@@ -164,3 +164,118 @@ export function botFromWalk({ walk, solution, size, rating, seed }) {
 export const botFromRecording = (rec) => ({ source: "recording", ms: rec.ms, track: rec.track });
 /** A plan finishes the board only inside the limit. */
 export const botFinishes = (plan) => Number.isInteger(plan.ms) && plan.ms <= DUEL.limitMs;
+
+/* ───────────── ghost runs (2026-11-29; architecture 4.27) ───────────── */
+/**
+ * A ghost run is a human-paced run of one pool board, made offline (scripts/duel-ghosts-push.mjs) and kept in `duel_ghosts`
+ * (migration 0014): the solver's placements in its order, a read of the board first, a think before each placement that grows
+ * with the steps it took, now and then a long one, and in some runs a piece put on a wrong tile and moved to its own a few
+ * seconds later. Three styles per board, all made at the reference rating; a match scales the chosen run to the player's
+ * rating (botFromGhost). The app calls every opponent that is not a person a Ghost. FIRST GUESSES: set them from real recordings.
+ */
+export const GHOST = Object.freeze({
+  /** The generator's version: a run made by another version is remade by the push. */
+  gen: 1,
+  skills: Object.freeze(["shaky", "steady", "sharp"]),
+  /** Runs are made at this rating; botFromGhost scales them with the walkthrough bot's own curve (paceMs). */
+  refRating: 1000,
+  /** Below steadyFrom a player meets the shaky run, above sharpFrom the sharp one, the steady run between. */
+  steadyFrom: 950, sharpFrom: 1150,
+  /** The chance of a wrong placement per scapegoat, and at most this many in a board. */
+  mistake: Object.freeze({ shaky: 0.12, steady: 0.07, sharp: 0.03 }), maxMistakes: 2,
+  /** The chance that a think takes two to three times as long. */
+  longThink: Object.freeze({ shaky: 0.12, steady: 0.08, sharp: 0.05 }),
+  /** The spread of a think (the sigma of a log-normal factor). */
+  spread: Object.freeze({ shaky: 0.45, steady: 0.35, sharp: 0.28 }),
+  /** The read of the board before the first placement: this share of the run. */
+  readShare: Object.freeze([0.06, 0.15]),
+  /** A wrong piece stays on its tile this long before it moves; S. H. Adow comes this long after the last scapegoat. */
+  fixMs: Object.freeze([2000, 8000]), hiderMs: Object.freeze([1000, 3000]),
+});
+export const ghostSkillFor = (rating) => (rating < GHOST.steadyFrom ? "shaky" : rating > GHOST.sharpFrom ? "sharp" : "steady");
+
+/** Someone can stand on the tile: nothing there, or a LOW or PERCH prop (the case's own propClasses); never the Corpse. */
+export function standable(body, r, c) {
+  const k = body && Array.isArray(body.contents) && body.contents[r] ? body.contents[r][c] : undefined;
+  if (k === undefined || k === "CORPSE") return false;
+  if (!k) return true;
+  const cls = (body.propClasses || {})[k];
+  return cls === "LOW" || cls === "PERCH";
+}
+
+/**
+ * Where a hurried player might first put `id`: a free tile anyone can stand on, not its answer and nobody's answer, best in the
+ * answer's own zone and out of the rows and columns already taken, then the zone alone, then the answer's row or column, then
+ * anywhere. → [r, c] or null (no such tile: no mistake).
+ */
+function wrongTile({ body, size, solution, id, tokens, rnd }) {
+  const answer = ({ ...solution.sg, ...solution.hid })[id], answers = new Set(Object.values({ ...solution.sg, ...solution.hid }).map((at) => at.join(",")));
+  const held = Object.values(tokens), zone = (r, c) => (body.rooms && body.rooms[r] ? body.rooms[r][c] : undefined);
+  const free = [];
+  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+    if (answers.has(`${r},${c}`) || held.some((at) => same(at, [r, c])) || !standable(body, r, c)) continue;
+    free.push([r, c]);
+  }
+  const inZone = (t) => zone(t[0], t[1]) === zone(answer[0], answer[1]);
+  const clearLine = (t) => !held.some((at) => at[0] === t[0] || at[1] === t[1]);
+  for (const ok of [(t) => inZone(t) && clearLine(t), inZone, (t) => t[0] === answer[0] || t[1] === answer[1], () => true]) {
+    const pick = free.filter(ok);
+    if (pick.length) return pick[Math.floor(rnd() * pick.length)];
+  }
+  return null;
+}
+
+/**
+ * One ghost run of a pool board → { track, ms, mistakes }, the same for the same `seed`. `walk`, `solution` and `body` are the
+ * board's pool columns (poolRow); `skill` one of GHOST.skills. The scapegoats come in the walk's order, S. H. Adow (and any
+ * hider) last; the run lasts about paceMs(size, GHOST.refRating) x 0.85 to 1.2 and ends with the board solved.
+ */
+export function ghostRun({ walk, solution, body, size, skill, seed }) {
+  if (!GHOST.skills.includes(skill)) throw new Error(`ghost: unknown skill "${skill}"`);
+  const rnd = mulberry(hash32(`ghost|${seed}`)), between = ([lo, hi]) => lo + (hi - lo) * rnd();
+  const gauss = () => Math.sqrt(-2 * Math.log(Math.max(rnd(), 1e-9))) * Math.cos(2 * Math.PI * rnd());
+  const all = { ...solution.sg, ...solution.hid }, hiders = Object.keys(solution.hid);
+  const steps = walk.filter(([id]) => !hiders.includes(id)), last = hiders.map((id) => [id]);
+  const total = Math.round(paceMs(size, GHOST.refRating, walk.length) * (0.85 + 0.35 * rnd()));
+  // what each think weighs, decided first so the run's length can be shared out
+  const think = steps.map(([, w]) => Math.max(1, w) ** 0.7 * Math.exp(GHOST.spread[skill] * gauss()) * (rnd() < GHOST.longThink[skill] ? 2 + rnd() : 1));
+  const wrong = steps.map(() => rnd() < GHOST.mistake[skill]);
+  const fix = steps.map(() => Math.round(between(GHOST.fixMs))), hide = last.map(() => Math.round(between(GHOST.hiderMs)));
+  const read = Math.round(total * between(GHOST.readShare));
+  const fixed = wrong.reduce((acc, w, i) => acc + (w ? fix[i] : 0), 0) + hide.reduce((x, y) => x + y, 0);
+  const budget = Math.max(steps.length * DUEL.minStepMs, total - read - fixed);
+  const sum = think.reduce((x, y) => x + y, 0) || 1;
+  const track = [];
+  let t = Math.max(DUEL.minStepMs, read), tokens = {}, mistakes = 0;
+  steps.forEach(([id], i) => {
+    const gap = Math.max(DUEL.minStepMs, Math.round((budget * think[i]) / sum));
+    const bad = wrong[i] && mistakes < GHOST.maxMistakes ? wrongTile({ body, size, solution, id, tokens, rnd }) : null;
+    if (bad) {
+      t += Math.max(DUEL.minStepMs, Math.round(gap * (0.5 + 0.3 * rnd())));
+      track.push([t, id, bad]);
+      tokens = place(tokens, id, bad);
+      mistakes++;
+      t += Math.max(DUEL.minStepMs, fix[i]);
+    } else {
+      t += gap;
+    }
+    track.push([t, id, all[id]]);
+    tokens = place(tokens, id, all[id]);
+  });
+  last.forEach(([id], i) => { t += Math.max(DUEL.minStepMs, hide[i]); track.push([t, id, all[id]]); tokens = place(tokens, id, all[id]); });
+  return { track, ms: t, mistakes };
+}
+
+/**
+ * A ghost run as a bot's plan for a player of `rating`: every time scaled by 2^((refRating - rating) / paceHalving) (the
+ * walkthrough bot's curve), no two events closer than DUEL.minStepMs, and never finished faster than `floorMs` (the board's
+ * plausibility floor, app_config min_solve_seconds). → { source: "ghost", ms, track }
+ */
+export function botFromGhost({ track }, rating, { floorMs = 0 } = {}) {
+  const factor = 2 ** ((GHOST.refRating - rating) / DUEL.paceHalving);
+  let prev = 0;
+  let out = track.map(([ms, id, cell]) => { prev = Math.max(prev + DUEL.minStepMs, Math.round(ms * factor)); return [prev, id, cell]; });
+  const end = out.length ? out[out.length - 1][0] : 0;
+  if (end && end < floorMs) out = out.map(([ms, id, cell], i) => [i === out.length - 1 ? floorMs : Math.round((ms * floorMs) / end), id, cell]);
+  return { source: "ghost", ms: out.length ? out[out.length - 1][0] : 0, track: out };
+}

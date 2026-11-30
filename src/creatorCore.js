@@ -5,7 +5,8 @@
  * (functions/api/community) to refuse a broken case. It reads the same case JSON the game plays (rooms, roomIds, doors,
  * contents, propClasses, corpse, suspects[].atoms / solution, shadow) and mirrors the engine's rules:
  *   sight    orthogonal rays stop at the border, a wall (a door passes) and a TALL or PERCH prop; a PERCH tile is seen
- *            (whoever sits there is in plain view), a TALL one is not. SHORT, LOW and the Corpse are see-through.
+ *            (whoever sits there is in plain view). A TALL one is seen too since 2026-11-27 (it counts in the engine's sight-count
+ *            clues), but nobody stands on it, so what this file watches is unchanged. SHORT, LOW and the Corpse are see-through.
  *   standing nobody stands on TALL, SHORT or the Corpse. No two suspects may see each other.
  *   climax   with every suspect placed exactly one open tile is unwatched: S. H. Adow hides there.
  *   clues    the atom kinds of engine/shadoku_solver.py (unary_cells / atom_true / trait_ok); S. H. Adow counts as a

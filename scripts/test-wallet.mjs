@@ -107,7 +107,7 @@ setConfig("daily_quests", 50); setConfig("weekly_quests", 50);
 /* ───────────── the brief's numbers and the calendar ───────────── */
 eq("solve rewards are the brief's", eco.REWARDS, { tutorial: 0, very_easy: 5, easy: 10, medium: 15, hard: 20, expert: 25 });
 eq("an ad pays 5, three a day", [eco.AD_COIN_REWARD, eco.CONFIG_DEFAULTS.ad_coins_per_day], [5, 3]);
-eq("a social visit pays 25, on three networks", [eco.SOCIAL_REWARD, eco.SOCIAL_NETWORKS.length], [25, 3]);
+eq("a social visit pays 20, on the site footer's five networks", [eco.SOCIAL_REWARD, eco.SOCIAL_NETWORKS], [20, ["instagram", "facebook", "youtube", "tiktok", "x"]]);
 eq("the brief's example quests are seeded with the brief's numbers", rows("SELECT id, period, kind, target, reward FROM quest_defs WHERE id IN ('d_expert1', 'd_nohint2', 'd_pack1', 'd_solve2', 'd_solve5', 'w_nohint5', 'w_props8', 'w_solve20') ORDER BY id").map((q) => `${q.id}:${q.period}:${q.kind}:${q.target}:${q.reward}`), [
   "d_expert1:daily:solve_expert:1:25", "d_nohint2:daily:solve_no_hints:2:25", "d_pack1:daily:open_pack:1:10", "d_solve2:daily:solve:2:10", "d_solve5:daily:solve:5:25",
   "w_nohint5:weekly:solve_no_hints:5:100", "w_props8:weekly:new_props:8:120", "w_solve20:weekly:solve:20:100"]);
@@ -578,6 +578,25 @@ eq("a deal is the same on every call and never deals a quest twice", (() => { co
   eq("one request sent twice at once: one debit", [twice.map((r) => r.status).join(), twice.filter((r) => r.body.duplicate).length, coins(B), one("SELECT qty FROM inventory WHERE account_id = ? AND item_id = 'lamp'", B).qty], ["200,200", 1, 90, 1]);
   const hats = await atOnce([1, 2].map(() => () => buy("hat", uid(), {}, B)));
   eq("two of a cosmetic bought at once: two cards, two debits", [hats.map((r) => r.status).sort().join(), coins(B), one("SELECT qty FROM inventory WHERE account_id = ? AND item_id = 'hat'", B).qty], ["200,200", 50, 2]);
+
+  // several packs in one buy (`qty`, packs only, 1..PACK_BUY_MAX): one debit of qty × the price, all or nothing
+  const Q = "google:shop-qty", packsOf = (as = Q) => one("SELECT COALESCE(SUM(qty), 0) AS n FROM inventory WHERE account_id = ? AND item_id = 'pack_bronze'", as).n;
+  await grant(Q, 500);
+  eq("a count that is not a whole number from 1 to the cap, or a count for anything but a pack, buys nothing", [
+    (await buy("pack_bronze", uid(), { qty: 0 }, Q)).status, (await buy("pack_bronze", uid(), { qty: eco.PACK_BUY_MAX + 1 }, Q)).status, (await buy("pack_bronze", uid(), { qty: 1.5 }, Q)).status,
+    (await buy("pack_bronze", uid(), { qty: "2" }, Q)).status, (await buy("pack_bronze", uid(), { qty: -3 }, Q)).status, (await buy("hints3", uid(), { qty: 2 }, Q)).body.error, (await buy("lamp", uid(), { qty: 2 }, Q)).body.error,
+    wallet(Q), packsOf()], [400, 400, 400, 400, 400, "one_at_a_time", "one_at_a_time", { coins: 500, hints: 0 }, 0]);
+  const qreq = uid(), q3 = await buy("pack_bronze", qreq, { qty: 3, price: 1, priceCoins: 1 }, Q);
+  eq("three Bronze packs in one buy: 3 × 90 in one ledger line, three packs held", [q3.status, q3.body.spent, q3.body.qty, coins(Q), packsOf(), one("SELECT COUNT(*) AS n FROM ledger WHERE account_id = ? AND reason = 'shop'", Q).n, one("SELECT delta FROM ledger WHERE account_id = ? AND reason = 'shop'", Q).delta], [200, 270, 3, 230, 3, 1, -270]);
+  eq("the same request again: no second debit; the same id for another count is refused", [(await buy("pack_bronze", qreq, { qty: 3 }, Q)).body.duplicate, (await buy("pack_bronze", qreq, { qty: 2 }, Q)).body.error, (await buy("pack_bronze", qreq, {}, Q)).body.error, coins(Q), packsOf()], [true, "request_reused", "request_reused", 230, 3]);
+  eq("a count the balance does not cover whole: nothing at all", [(await buy("pack_bronze", uid(), { qty: 3 }, Q)).body, coins(Q), packsOf()], [{ error: "insufficient", price: 270 }, 230, 3]);
+  eq("qty 1 is a plain buy", [(await buy("pack_bronze", uid(), { qty: 1 }, Q)).body.spent, coins(Q), packsOf()], [90, 140, 4]);
+  const qRace = await atOnce([1, 2].map(() => () => buy("pack_bronze", uid(), { qty: 2 }, Q)));
+  eq("two buys of a few packs racing for coins that cover neither: none wins", [qRace.map((r) => r.status).join(), coins(Q), packsOf()], ["402,402", 140, 4]);
+  await grant(Q, 100);
+  const qRace2 = await atOnce([1, 2].map(() => () => buy("pack_bronze", uid(), { qty: 2 }, Q)));
+  eq("…and coins that cover one: one wins, whole", [qRace2.map((r) => r.status).sort().join(), coins(Q), packsOf()], ["200,402", 60, 6]);
+  eq("a buy of several counts as one Shop buy for the quests", (await call("GET /wallet", { as: Q })).body.state.quests.filter((q) => q.kind === "shop_buy").map((q) => q.progress), [3]); // three buys: the three packs, the one pack, the race's winner
 }
 
 /* ───────────── packs: the server rolls from the published odds; duplicates merge into variants ───────────── */
@@ -803,7 +822,7 @@ eq("a deal is the same on every call and never deals a quest twice", (() => { co
   eq("a refunded kit takes back its coins, hints and unopened packs, and may be bought again", [wallet(N), inv(N), (await call("GET /wallet", { as: N })).body.state.entitlements, (await verify(N, "noob_kit", "dev.noob_kit.token0003")).status], [{ coins: 0, hints: 0 }, ["pack_gold:1"], [], 200]);
 }
 
-/* ───────────── social visits: 25, once per network ───────────── */
+/* ───────────── social visits: 20, once per network ───────────── */
 {
   const A = "google:social";
   const open = (network) => call("POST /social/open", { as: A, body: { network } });
@@ -811,11 +830,35 @@ eq("a deal is the same on every call and never deals a quest twice", (() => { co
   eq("no visit, no reward", [(await claim("instagram")).body.reason, coins(A)], ["not_opened", 0]);
   eq("unknown networks", [(await open("myspace")).status, (await claim("myspace")).body.reason], [400, "network"]);
   await open("instagram"); await open("instagram");
-  eq("the visit pays 25", [(await claim("instagram")).body.reward, coins(A)], [25, 25]);
-  eq("…once, however often the card is tapped", [(await claim("instagram")).body.result, (await open("instagram")).status, (await claim("instagram")).body.result, coins(A)], ["duplicate", 200, "duplicate", 25]);
-  await open("facebook"); await open("tiktok");
+  eq("the visit pays 20", [(await claim("instagram")).body.reward, coins(A)], [20, 20]);
+  eq("…once, however often the card is tapped", [(await claim("instagram")).body.result, (await open("instagram")).status, (await claim("instagram")).body.result, coins(A)], ["duplicate", 200, "duplicate", 20]);
+  await open("facebook"); await open("tiktok"); await open("youtube");
   const all = await atOnce([() => claim("facebook"), () => claim("facebook"), () => claim("tiktok")]);
-  eq("75 coins in all", [all.map((r) => r.body.result).sort().join(), coins(A), (await call("GET /wallet", { as: A })).body.state.social], ["duplicate,ok,ok", 75, { facebook: "claimed", instagram: "claimed", tiktok: "claimed" }]);
+  eq("60 coins in all, and the state says which networks are paid", [all.map((r) => r.body.result).sort().join(), coins(A), (await call("GET /wallet", { as: A })).body.state.social], ["duplicate,ok,ok", 60, { instagram: "claimed", facebook: "claimed", youtube: "opened", tiktok: "claimed", x: "new" }]);
+  const boot = (await call("GET /bootstrap", { as: A })).body;
+  eq("…and so does the bootstrap, with the list and the reward", [boot.social, boot.rewards.social, boot.state.social.x, boot.state.social.youtube], [["instagram", "facebook", "youtube", "tiktok", "x"], 20, "new", "opened"]);
+  await open("x");
+  eq("the new networks pay too", [(await claim("youtube")).body.reward, (await claim("x")).body.reward, coins(A)], [20, 20, 100]);
+}
+
+/* ───────────── Play Integrity enforced (INTEGRITY_ENFORCE=1, architecture 4.26): a held reward is paid once, when let through ───────────── */
+// (the verdicts themselves: scripts/test-verifiers.mjs. Here the server has no service account, so enforcement refuses every reward.)
+{
+  const A = "google:integrity", ENF = { INTEGRITY_ENFORCE: "1" };
+  const solve = solveEv("e40"), streak = { eventId: uid(), type: "streak_claim", date: today() }, hint = { eventId: uid(), type: "hint_use", caseId: "e40" };
+  const held = await call("POST /sync", { as: A, body: { events: [solve, hint, streak] }, env: ENF });
+  eq("enforced with no key: the solve and the Daily Reward are held, the hint use is applied, the wallet does not move",
+    [held.status, held.body.results.map((x) => `${x.result}${x.reason ? `:${x.reason}` : ""}`), held.body.integrity, coins(A), one("SELECT COUNT(*) AS n FROM solves WHERE account_id = ?", A).n],
+    [200, ["deferred:integrity", "ok", "deferred:integrity"], { error: "integrity_unavailable" }, 0, 0]);
+  eq("…an ad ticket and the direct claims are refused (503), no ticket made", [(await call("POST /ads/ticket", { as: A, body: { placement: "coins" }, env: ENF })).body, (await call("POST /streak/claim", { as: A, body: { date: today() }, env: ENF })).status,
+    (await call("POST /social/claim", { as: A, body: { network: "facebook" }, env: ENF })).status, one("SELECT COUNT(*) AS n FROM ad_tickets WHERE account_id = ?", A).n], [{ error: "integrity_unavailable" }, 503, 503, 0]);
+  eq("…the test server's DEV_ADS still works on a test host", (await call("POST /ads/ticket", { as: A, body: { placement: "coins" }, env: { ...ENF, DEV_ADS: "1" }, host: LOCAL })).status, 200);
+  const again = await sync(A, [solve, streak]);
+  eq("switched back to observe mode, the same events sent again are paid, once", [results(again), coins(A) === REWARD_OF("e40") + (again.body.results[1].reward && again.body.results[1].reward.coins || 0), results(await sync(A, [solve, streak]))],
+    ["ok,ok", true, "duplicate,duplicate"]);
+  const cookie = await seal(baseEnv, { id: "google:integrity-site" }, 3600);
+  const site = await call("POST /sync", { headers: { Cookie: `__Host-sh_session=${cookie}`, Origin: SITE }, body: { events: [solveEv("e41")] }, env: ENF });
+  eq("a website session has no lane: its rewards are held (integrity_unsupported), never paid", [site.body.results[0].result, site.body.integrity, coins("google:integrity-site")], ["deferred", { error: "integrity_unsupported" }, 0]);
 }
 
 /* ───────────── the database refuses a balance the ledger does not explain ───────────── */
@@ -984,6 +1027,125 @@ audit("after the scripted tests");
   if (process.argv.includes("--show")) console.log(rows("SELECT account_id, reason, currency, COUNT(*) AS n, SUM(delta) AS total FROM ledger WHERE account_id LIKE '%fuzz%' GROUP BY account_id, reason, currency").map((r) => `${r.account_id} ${r.reason} ${r.currency} x${r.n} = ${r.total}`).join("\n"));
   ok("the fuzz did earn, spend, buy and get refunded", ["solve", "ad", "quest", "streak", "social", "shop", "iap", "refund", "hint_use", "pack"].every((reason) => one("SELECT 1 AS x FROM ledger WHERE reason = ? AND account_id LIKE '%fuzz%'", reason)));
   ok("a guest never got a purchase through", !one("SELECT 1 AS x FROM purchases WHERE account_id LIKE 'guest:%'"));
+}
+
+/* ───────────── SEC-03: the solve proof (functions/_lib/app/proof.js, migration 0016) ───────────── */
+{
+  const { answerOf, proofOf, proofMode } = await import("../functions/_lib/app/proof.js");
+  const { caseIndex, caseAnswers } = await import("./app-case-index.mjs");
+  const mk = { suspects: [{ id: "A", solution: [0, 1] }, { id: "B", solution: [2, 3] }], shadow: [4, 4], shadowSuspect: { id: "S" } };
+  const ans = answerOf(mk);
+  eq("a case's answer: every scapegoat, S. H. Adow and each extra assassin; a case that does not say where everyone is has none",
+    [ans, answerOf({ ...mk, assassins: [{ id: "O", solution: [1, 1] }] }).O, answerOf({ ...mk, shadow: null }), answerOf({ suspects: [] })], [{ A: [0, 1], B: [2, 3], S: [4, 4] }, [1, 1], null, null]);
+  eq("the verdicts", [proofOf(ans, { S: [4, 4], B: [2, 3], A: [0, 1] }), proofOf(ans, undefined), proofOf(ans, { A: [0, 1], B: [2, 3] }), proofOf(ans, { A: [0, 1], B: [2, 3], S: [4, 3] }),
+    proofOf(ans, { A: [0, 1], B: [2, 3], S: [4, 4], C: [1, 1] }), proofOf(ans, "x"), proofOf(ans, { A: [0, 1], B: [2, 3], S: "4,4" }), proofOf(null, {})],
+    ["ok", "missing", "wrong", "wrong", "wrong", "wrong", "wrong", "unchecked"]);
+  eq("the switch: observe unless SOLVE_PROOF says enforce", [proofMode({}), proofMode({ SOLVE_PROOF: "observe" }), proofMode({ SOLVE_PROOF: "ENFORCE" }), proofMode({ SOLVE_PROOF: "1" })], ["observe", "observe", "enforce", "observe"]);
+  if (fs.existsSync(path.join(ROOT, "engine", "puzzles"))) { // master: every bundled case and every daily at hand has its answer
+    const idx = caseIndex(), answers = new Map(caseAnswers().map((a) => [a.caseId, a]));
+    eq("the case index script: an answer for every indexed case, and the dailies too", [idx.filter((c) => !answers.has(c.caseId)).map((c) => c.caseId), [...answers.keys()].some((k) => k.startsWith("daily-"))], [[], true]);
+  }
+  for (const id of ["pf1", "pf2", "pf3", "pf4"]) {
+    CASES[id] = ["classic", "Easy", 7]; // so the ledger audit knows its price
+    d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size) VALUES (?, 'classic', 'Easy', 7)").run(id);
+    d1.raw.prepare("INSERT INTO case_answers (case_id, answer) VALUES (?, ?)").run(id, JSON.stringify(ans));
+  }
+  const P = "google:proof", good = { A: [0, 1], B: [2, 3], S: [4, 4] }, enforce = { env: { SOLVE_PROOF: "enforce" } };
+  const one1 = (r) => r.body.results[0];
+  const miss = one1(await sync(P, [solveEv("pf1")])), wrong = one1(await sync(P, [solveEv("pf2", { placements: { ...good, S: [0, 0] } })])), right = one1(await sync(P, [solveEv("pf3", { placements: good })]));
+  eq("observe (the default): every solve is paid as before, with its verdict in the answer and on the row; a wrong one is flagged",
+    [[miss.result, miss.proof, miss.reward], [wrong.result, wrong.proof], [right.result, right.proof], rows("SELECT case_id, proof FROM solves WHERE account_id = ? ORDER BY case_id", P).map((r) => `${r.case_id}:${r.proof}`),
+      rows("SELECT kind FROM flags WHERE account_id = ?", P).map((f) => f.kind)],
+    [["ok", "missing", REWARD_OF("e1")], ["ok", "wrong"], ["ok", "ok"], ["pf1:missing", "pf2:wrong", "pf3:ok"], ["solve_proof"]]);
+  const before = coins(P), Q = "google:proof2";
+  const r1 = await call("POST /sync", { as: Q, body: { events: [solveEv("pf4"), solveEv("pf1", { placements: { ...good, A: [9, 9] } })] }, ...enforce });
+  eq("enforce: a missing or wrong proof is refused, nothing written or paid", [r1.body.results.map((r) => `${r.result}:${r.reason}`), rows("SELECT case_id FROM solves WHERE account_id = ?", Q).length, coins(Q), rows("SELECT kind FROM flags WHERE account_id = ?", Q).map((f) => f.kind)],
+    [["rejected:proof_missing", "rejected:proof_wrong"], 0, 0, ["solve_proof"]]);
+  const r2 = await call("POST /sync", { as: Q, body: { events: [solveEv("pf4", { placements: good })] }, ...enforce });
+  eq("…the same solve sent again with its placements is paid", [one1(r2).result, one1(r2).proof, coins(Q)], ["ok", "ok", REWARD_OF("e1")]);
+  const r3 = await call("POST /sync", { as: P, body: { events: [solveEv("pf1")] }, ...enforce });
+  eq("…a case already solved is a duplicate, not a refusal", [one1(r3).result, coins(P)], ["duplicate", before]);
+  const r4 = await call("POST /sync", { as: Q, body: { events: [solveEv("e60")] }, ...enforce });
+  eq("…a case the server has no answer for is still paid, as unchecked", [one1(r4).result, one1(r4).proof], ["ok", "unchecked"]);
+
+  // "auto" (the shipped setting, 2026-11-30): enforce for a build that sends placements (the browser build, an app version from
+  // SOLVE_PROOF_FROM on), observe for the Play 1.2.x builds and for anything the server cannot place
+  const { versionAtLeast, proofRule, storedAnswer, PROOF_FROM } = await import("../functions/_lib/app/proof.js");
+  eq("versions compare as numbers, part by part; an unreadable one is unknown",
+    [PROOF_FROM, ...["1.2.2 (40)", "1.2.3", "1.2.3 (41)", "1.2.10", "1.3", "2", "1.2", "v1.2.4", "audit", "", undefined].map((v) => versionAtLeast(v, "1.2.3")), versionAtLeast("1.2.3", "nonsense")],
+    ["1.2.3", false, true, true, true, true, true, false, true, null, null, null, true]);
+  eq("the settings: auto is its own mode; the rule per caller",
+    [proofMode({ SOLVE_PROOF: " Auto " }), ...[
+      { env: { SOLVE_PROOF: "auto" }, platform: "android", appVersion: "1.2.2" }, { env: { SOLVE_PROOF: "auto" }, platform: "android", appVersion: "1.2.3" },
+      { env: { SOLVE_PROOF: "auto" }, platform: "web", appVersion: "" }, { env: { SOLVE_PROOF: "auto" }, platform: "android", appVersion: "" },
+      { env: { SOLVE_PROOF: "auto", SOLVE_PROOF_FROM: "1.4" }, platform: "android", appVersion: "1.3.9" }, { env: { SOLVE_PROOF: "enforce" }, platform: "android", appVersion: "1.0" },
+      { env: { SOLVE_PROOF: "observe" }, platform: "web", appVersion: "9.9" }, { env: {}, platform: "web" },
+    ].map(proofRule)],
+    ["auto", "observe", "enforce", "enforce", "observe", "observe", "enforce", "observe", "observe"]);
+  for (const id of ["pa1", "pa2", "pa3"]) {
+    CASES[id] = ["classic", "Easy", 7];
+    d1.raw.prepare("INSERT INTO case_index (case_id, mode, difficulty, size) VALUES (?, 'classic', 'Easy', 7)").run(id);
+    d1.raw.prepare("INSERT INTO case_answers (case_id, answer) VALUES (?, ?)").run(id, JSON.stringify(ans));
+  }
+  /** An account on a phone that said it runs `version` (its device row, as /auth/guest would make it). */
+  const onPhone = async (id, version) => {
+    await call("GET /wallet", { as: id }); // opens the account and its wallet
+    const dev = `dev-${id.split(":")[1]}`;
+    d1.raw.prepare("INSERT INTO devices (id, account_id, install_id, app_version, created, last_seen) VALUES (?, ?, '', ?, ?, ?)").run(dev, id, version, NOW, NOW);
+    tokens.set(id, await sealAppToken(baseEnv, { id, dev }));
+  };
+  const auto = { env: { SOLVE_PROOF: "auto" } }, webH = { "X-Shadoku-Platform": "web" };
+  const OLD = "google:auto-old", NEW = "google:auto-new", UNK = "google:auto-unknown", WEB = "google:auto-web";
+  await onPhone(OLD, "1.2.2 (40)"); await onPhone(NEW, "1.2.3 (41)"); await onPhone(UNK, "");
+  const evs = () => [solveEv("pa1"), solveEv("pa2", { placements: { ...good, B: [0, 0] } }), solveEv("pa3", { placements: good })];
+  const verdicts = async (as, extra = {}) => (await call("POST /sync", { as, body: { events: evs() }, ...auto, ...extra })).body.results.map((r) => (r.result === "ok" ? `ok:${r.proof}` : `${r.result}:${r.reason}`));
+  eq("auto: a Play 1.2.2 phone and a phone of unknown version are observed (paid, verdict kept); 1.2.3 and the browser build are held to the proof",
+    [await verdicts(OLD), await verdicts(UNK), await verdicts(NEW), await verdicts(WEB, { headers: webH })],
+    [["ok:missing", "ok:wrong", "ok:ok"], ["ok:missing", "ok:wrong", "ok:ok"], ["rejected:proof_missing", "rejected:proof_wrong", "ok:ok"], ["rejected:proof_missing", "rejected:proof_wrong", "ok:ok"]]);
+  eq("…what was refused wrote and paid nothing; a wrong proof is flagged in every mode",
+    [NEW, WEB].map((a) => [rows("SELECT case_id FROM solves WHERE account_id = ?", a).map((r) => r.case_id), coins(a), rows("SELECT kind FROM flags WHERE account_id = ?", a).map((f) => f.kind)]),
+    [[["pa3"], REWARD_OF("e1"), ["solve_proof"]], [["pa3"], REWARD_OF("e1"), ["solve_proof"]]]);
+  d1.raw.prepare("UPDATE devices SET app_version = '1.2.2' WHERE account_id = ?").run(NEW);
+  eq("…the rule follows the version the device last reported", (await verdicts(NEW)).slice(0, 2), ["ok:missing", "ok:wrong"]);
+
+  // a daily missing from case_answers: the answer the deployment carries (daily_cases.js, written by tools/release_daily.py)
+  const mkDaily = { ...mk, assassins: [{ id: "O", solution: [1, 1] }] };
+  d1.raw.prepare("INSERT INTO case_answers (case_id, answer) VALUES ('daily-2099-01-02', ?)").run(JSON.stringify(ans));
+  eq("a daily's answer: case_answers first, else the deployment's dailies, else none (the stub on master is empty)",
+    [await storedAnswer(d1, "daily-2099-01-01", { "daily-2099-01-01": mkDaily }), await storedAnswer(d1, "daily-2099-01-02", { "daily-2099-01-02": mkDaily }), await storedAnswer(d1, "daily-2099-01-03", {}), await storedAnswer(d1, "daily-2099-01-01"),
+      (await import("../functions/_lib/app/daily_cases.js")).default],
+    [answerOf(mkDaily), ans, null, null, {}]);
+  // the release step that writes it: the file it makes is a module whose dailies give the same answers as the case files
+  const daily = fs.existsSync(path.join(ROOT, "engine", "puzzles_daily")) ? fs.readdirSync(path.join(ROOT, "engine", "puzzles_daily")).filter((f) => /^shadoku_daily-.*\.json$/.test(f)).sort().slice(-3) : [];
+  const { spawnSync } = await import("node:child_process");
+  const PY = process.platform === "win32" ? "python" : "python3", py = spawnSync(PY, ["--version"], { encoding: "utf8" });
+  if (daily.length && py.status === 0) {
+    const tree = fs.mkdtempSync(path.join((await import("node:os")).tmpdir(), "shadoku-daily-cases-"));
+    fs.mkdirSync(path.join(tree, "src", "puzzles"), { recursive: true });
+    fs.mkdirSync(path.join(tree, "functions", "_lib", "app"), { recursive: true });
+    for (const f of daily) fs.copyFileSync(path.join(ROOT, "engine", "puzzles_daily", f), path.join(tree, "src", "puzzles", f));
+    fs.copyFileSync(path.join(ROOT, "functions", "_lib", "app", "daily_cases.js"), path.join(tree, "functions", "_lib", "app", "daily_cases.js"));
+    const run = spawnSync(PY, ["-I", "-c", "import sys; sys.path.insert(0, sys.argv[1]); import release_daily as r; r.log = lambda m: None; print(r.write_daily_cases(sys.argv[2]))", path.join(ROOT, "tools"), tree], { encoding: "utf8" });
+    const made = (await import(pathToFileURL(path.join(tree, "functions", "_lib", "app", "daily_cases.js")).href)).default;
+    const want = Object.fromEntries(caseAnswers({ bundled: false }).filter((a) => daily.some((f) => f.includes(a.caseId))).map((a) => [a.caseId, a.answer]));
+    eq("release_daily.py write_daily_cases: a module with every daily the deploy ships, giving the case files' answers",
+      [run.status, run.stdout.trim(), Object.fromEntries(Object.entries(made).map(([id, c]) => [id, answerOf(c)]))], [0, String(daily.length), want]);
+    fs.rmSync(tree, { recursive: true, force: true });
+  }
+}
+
+/* ───────────── APPB-09: the browser build (X-Shadoku-Platform: web) is never dealt a watch-ad quest ───────────── */
+{
+  d1.raw.exec("UPDATE quest_defs SET active = 1");
+  setConfig("daily_quests", 50); setConfig("weekly_quests", 50); // every quest there is, so a watch-ad one would be dealt if allowed
+  const web = { "X-Shadoku-Platform": "web" }, W = "google:webquests", P = "google:phonequests";
+  const kinds = (state) => state.quests.map((q) => q.kind);
+  const sw = (await call("GET /wallet", { as: W, headers: web })).body.state, sp = (await call("GET /wallet", { as: P })).body.state;
+  const bw = (await call("GET /bootstrap", { as: W, headers: web })).body.quests;
+  eq("a phone is dealt the watch-ad quests; the browser build none, in its state and in bootstrap's coming days and list",
+    [kinds(sp).includes("watch_ad"), kinds(sw).includes("watch_ad"), kinds(sw).length > 0, bw.coming.every((c) => [...c.daily, ...c.weekly].every((q) => one("SELECT kind FROM quest_defs WHERE id = ?", q).kind !== "watch_ad")), bw.list.some((q) => q.kind === "watch_ad")],
+    [true, false, true, true, false]);
+  dropConfig("daily_quests"); dropConfig("weekly_quests");
 }
 
 /* ───────────── deleting the account ───────────── */

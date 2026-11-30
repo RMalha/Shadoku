@@ -64,7 +64,6 @@ export default [
   ["neck-syndicate","tie","syndicate","legendary","card"],
   ["acc-pencil","acc","pencil","common","daily"],
   ["acc-stud","acc","stud","common","daily"],
-  ["acc-plaster","acc","plaster","common","daily"],
   ["acc-headphones","acc","headphones","common","daily"],
   ["acc-gum","acc","gum","common","daily"],
   ["acc-monocle","acc","monocle","rare","card"],

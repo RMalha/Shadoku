@@ -37,12 +37,12 @@ const env = { SHADOKU_DB: d, SHADOKU_KV: KV, SESSION_SECRET: "test-secret-".repe
 d.raw.exec(`INSERT INTO app_config (k, v) VALUES ('daily_quests', '50'), ('weekly_quests', '50') ON CONFLICT (k) DO UPDATE SET v = excluded.v`);
 
 let IP = 0;
-async function app(method, where, token, body) {
+async function app(method, where, token, body, more = {}) {
   const url = new URL(SITE + where);
   const rel = url.pathname.replace(/^\/api\//, "");
   const file = [path.join(ROOT, "functions", "api", `${rel}.js`), path.join(ROOT, "functions", "api", rel, "index.js")].find((f) => fs.existsSync(f));
   const handler = (await import(pathToFileURL(file).href))[`onRequest${method[0]}${method.slice(1).toLowerCase()}`];
-  const h = new Headers({ Origin: APP_ORIGIN, "CF-Connecting-IP": `10.9.0.${++IP % 250}` });
+  const h = new Headers({ ...more, Origin: APP_ORIGIN, "CF-Connecting-IP": `10.9.0.${++IP % 250}` });
   if (token) h.set("Authorization", `Bearer ${token}`);
   const request = new Request(url, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) });
   const res = await middleware({ request, env, next: (req) => handler({ request: req || request, env, params: {} }) });
@@ -54,7 +54,20 @@ const ctxOf = async (token) => {
   if (c.error) throw new Error(`context: ${c.error.status}`);
   return c;
 };
-const guest = async () => { const b = (await app("POST", "/api/app/auth/guest", undefined, {})).body; return { token: b.token, account: b.account.id }; };
+// The Story, as the server lists it (case_index, mode 'story'): three contracts are enough to test "finished every Story contract"
+const STORY = ["a1c1p01", "a1c1p02", "a1c1p03"];
+d.raw.exec(STORY.map((c) => `INSERT INTO case_index (case_id, mode, difficulty, size, people) VALUES ('${c}', 'story', 'Very Easy', 5, 4);`).join("")
+  + "INSERT INTO case_index (case_id, mode, difficulty, size, people) VALUES ('tut01', 'tutorial', 'Very Easy', 5, 4), ('old-story', 'story', 'Easy', 7, 6);"
+  + "UPDATE case_index SET active = 0 WHERE case_id = 'old-story';");
+/** Every Story contract solved, written straight into `solves` (the test of the gate itself solves them through /sync). */
+const finishStory = (who) => { for (const c of STORY) d.raw.prepare("INSERT OR IGNORE INTO solves (account_id, case_id, mode, difficulty, seconds, hints, at, day, op) VALUES (?, ?, 'story', 'very_easy', 300, 0, ?, '2026-11-01', ?)").run(who.account, c, T, `op-${who.account}-${c}`); };
+/** A new guest. Infinite is only for members and for players who finished the Story: by default the guest has finished it (`story: false`: not). */
+const guest = async ({ story = true } = {}) => {
+  const b = (await app("POST", "/api/app/auth/guest", undefined, {})).body;
+  const who = { token: b.token, account: b.account.id };
+  if (story) finishStory(who);
+  return who;
+};
 let TX = 0;
 /** A rewarded ad for `difficulty`, watched and verified (AdMob's callback): → the paid ticket. */
 async function paidTicket(who, difficulty) {
@@ -138,11 +151,55 @@ const heavy = await guest();
   const last = replays[replays.length - 1];
   const rs = await solve(heavy, last);
   eq("a replay's solve pays nothing and says so", [rs.result, rs.reward, rs.replay, coins(heavy)], ["ok", 0, true, 0]);
+  // APPA-07: the replay stood in for that board's first draw (never solved): once the replay is solved, /current does not offer it again
+  const after = await app("GET", "/api/app/infinite/current", heavy.token);
+  eq("after the replay's solve, /current offers the newest other unsolved draw, not the older draw of the same board",
+    [after.status, after.body.puzzleId === last, after.body.puzzleId], [200, false, replays[replays.length - 2]]);
   // a board added to the tier later is fresh again for this account
   push([...VE, mkCase("ve-new", "very_easy", 5)]);
   T += 25000;
   const nt = await paidTicket(heavy, "very_easy"), nd = await draw(heavy, { ticket: nt.body.ticket });
   eq("a board pushed later is dealt before any replay", [nd.body.puzzleId, nd.body.replay], ["ve-new", false]);
+}
+
+/* ───────────── SEC-03: an Infinite solve's proof is checked against the board's own body ───────────── */
+{
+  const { answerOf } = await import("../functions/_lib/app/proof.js");
+  const p = await guest(), got = [];
+  for (const placements of [undefined, "right", "wrong"]) {
+    T += 25000;
+    const t = await paidTicket(p, "very_easy"), dr = await draw(p, { ticket: t.body.ticket });
+    const right = answerOf(dr.body.board);
+    const r = await solve(p, dr.body.puzzleId, { draw: dr.body.draw, ...(placements ? { placements: placements === "right" ? right : { ...right, S: [0, 0] } } : {}) });
+    got.push(`${r.result}:${r.proof}`);
+  }
+  eq("observe: an Infinite solve says its verdict (none, the board's answer, another one) and is paid as before; the wrong one is flagged",
+    [got, d.raw.prepare("SELECT proof FROM solves WHERE account_id = ? AND mode = 'infinite' ORDER BY at, case_id").all(p.account).map((r) => r.proof).sort(), d.raw.prepare("SELECT kind FROM flags WHERE account_id = ? AND kind = 'solve_proof'").all(p.account).length],
+    [["ok:missing", "ok:ok", "ok:wrong"], ["missing", "ok", "wrong"], 1]);
+
+  // SOLVE_PROOF=auto (shipped 2026-11-30): a phone from SOLVE_PROOF_FROM (default 1.2.3) on is held to the proof, an older one observed
+  env.SOLVE_PROOF = "auto";
+  const onVersion = async (appVersion) => {
+    const b = (await app("POST", "/api/app/auth/guest", undefined, { appVersion })).body, who = { token: b.token, account: b.account.id };
+    finishStory(who);
+    return who;
+  };
+  const verdicts = async (who) => {
+    const out = [];
+    for (const placements of [undefined, "wrong", "right"]) {
+      T += 25000;
+      const t = await paidTicket(who, "very_easy"), dr = await draw(who, { ticket: t.body.ticket });
+      const right = answerOf(dr.body.board);
+      const r = await solve(who, dr.body.puzzleId, { draw: dr.body.draw, ...(placements ? { placements: placements === "right" ? right : { ...right, S: [0, 0] } } : {}) });
+      out.push(r.result === "ok" ? `ok:${r.proof}` : `${r.result}:${r.reason}`);
+    }
+    return out;
+  };
+  const oldPhone = await onVersion("1.2.2 (40)"), newPhone = await onVersion("1.2.3 (41)");
+  eq("auto: Play 1.2.2 is observed; 1.2.3 is refused a missing or wrong proof (the board stays unsolved, nothing paid) and paid the right one",
+    [await verdicts(oldPhone), await verdicts(newPhone), d.raw.prepare("SELECT COUNT(*) AS n FROM solves WHERE account_id = ? AND mode = 'infinite'").get(newPhone.account).n],
+    [["ok:missing", "ok:wrong", "ok:ok"], ["rejected:proof_missing", "rejected:proof_wrong", "ok:ok"], 1]);
+  delete env.SOLVE_PROOF;
 }
 
 /* ───────────── tickets: a ticket deals one board, once ───────────── */
@@ -189,6 +246,43 @@ const heavy = await guest();
   eq("two tickets at once on a two-board tier with one board left: the fresh one, then a replay (never the fresh one twice)", got.map((x) => x.body.replay).sort(), [false, true]);
 }
 
+/* ───────────── who may open Infinite: a member, or every Story contract finished (the server's tables, not the phone's word) ───────────── */
+{
+  T += 60000;
+  const plain = await guest({ story: false });
+  const locked = await app("POST", "/api/app/ads/ticket", plain.token, { placement: "infinite", difficulty: "easy" });
+  eq("a player who is no member and has not finished the Story gets no Infinite ad ticket", [locked.status, locked.body.error, locked.body.story], [403, "infinite_locked", { solved: 0, total: 3 }]);
+  eq("…and no draw, with or without a difficulty (no ticket can be made)", [(await app("POST", "/api/app/infinite/draw", plain.token, { difficulty: "easy" })).body.error, (await app("POST", "/api/app/infinite/draw", plain.token, { ticket: "x".repeat(24) })).body.error], ["infinite_locked", "infinite_locked"]);
+  const state0 = (await app("POST", "/api/app/sync", plain.token, { events: [], tz: 0 })).body.state.infinite;
+  eq("the state says Infinite is locked, and how far the Story is", [state0.open, state0.story], [false, { solved: 0, total: 3 }]);
+  // the phone cannot say it finished the Story: only solves the server took count, one by one through /sync
+  const sync = async (c) => (await app("POST", "/api/app/sync", plain.token, { events: [{ eventId: `ev-story-${++EV}`, type: "solve", caseId: c, seconds: 300, hints: 0, at: T }], tz: 0 })).body;
+  await sync(STORY[0]); T += 60000; const two = await sync(STORY[1]);
+  eq("two of the three Story contracts solved: still locked", [two.state.infinite.open, two.state.infinite.story, (await app("POST", "/api/app/infinite/draw", plain.token, { difficulty: "easy" })).body.error], [false, { solved: 2, total: 3 }, "infinite_locked"]);
+  eq("a tutorial solved, or an old Story case switched off, counts for nothing", [(await sync("tut01")).state.infinite.story], [{ solved: 2, total: 3 }]);
+  T += 60000;
+  const all = await sync(STORY[2]);
+  eq("the last Story contract solved: the state opens Infinite", [all.state.infinite.open, all.state.infinite.story], [true, { solved: 3, total: 3 }]);
+  const t = await app("POST", "/api/app/ads/ticket", plain.token, { placement: "infinite", difficulty: "easy" });
+  eq("…and the ad ticket is made, but without a membership or No ads the draw still needs the ad", [t.status, (await app("POST", "/api/app/infinite/draw", plain.token, { difficulty: "easy" })).body.error], [200, "ad_required"]);
+  const adFreeOnly = await guest({ story: false });
+  d.raw.prepare("INSERT INTO entitlements (account_id, key, since, source) VALUES (?, 'remove_ads', ?, 'test')").run(adFreeOnly.account, T);
+  eq("No ads alone does not open Infinite", [(await app("POST", "/api/app/infinite/draw", adFreeOnly.token, { difficulty: "easy" })).body.error], ["infinite_locked"]);
+  for (const key of ["member", "member_gold"]) {
+    const m = await guest({ story: false });
+    d.raw.prepare("INSERT INTO entitlements (account_id, key, since, source) VALUES (?, ?, ?, 'test')").run(m.account, key, T);
+    const r = await app("POST", "/api/app/infinite/draw", m.token, { difficulty: "easy" });
+    const st = (await app("POST", "/api/app/sync", m.token, { events: [], tz: 0 })).body.state.infinite;
+    eq(`a ${key} who never played the Story draws with the difficulty alone, and the state says open`, [r.status, r.body.difficulty, st.open], [200, "easy", true]);
+  }
+  const drew = await guest({ story: false });
+  d.raw.prepare("INSERT INTO entitlements (account_id, key, since, source) VALUES (?, 'member', ?, 'test')").run(drew.account, T);
+  const kept = (await app("POST", "/api/app/infinite/draw", drew.token, { difficulty: "easy" })).body;
+  d.raw.prepare("DELETE FROM entitlements WHERE account_id = ?").run(drew.account); // a refunded membership
+  const cur = await app("GET", "/api/app/infinite/current", drew.token);
+  eq("a draw made while it was open still plays and still solves", [cur.status, cur.body.draw, (await solve(drew, kept.puzzleId)).result, (await app("POST", "/api/app/infinite/draw", drew.token, { difficulty: "easy" })).body.error], [200, kept.draw, "ok", "infinite_locked"]);
+}
+
 /* ───────────── No ads and the memberships: no ad, no ticket ───────────── */
 {
   const plain = await guest(), vip = await guest();
@@ -197,6 +291,33 @@ const heavy = await guest();
   const v = await app("POST", "/api/app/infinite/draw", vip.token, { difficulty: "easy" });
   eq("a No ads player draws with the difficulty alone", [v.status, v.body.difficulty, v.body.replay], [200, "easy", false]);
   eq("…but not a difficulty that does not exist", [(await app("POST", "/api/app/infinite/draw", vip.token, { difficulty: "tutorial" })).body.error], ["difficulty"]);
+}
+
+/* ───────────── the browser build (X-Shadoku-Platform: web, the author 2026-11-29): Infinite is free there, every other rule holds ───────────── */
+{
+  const WEB = { "X-Shadoku-Platform": "web" };
+  const web = await guest(), locked = await guest({ story: false });
+  T += 60000;
+  const a = await app("POST", "/api/app/infinite/draw", web.token, { difficulty: "easy" }, WEB);
+  eq("a browser player with no entitlement draws with the difficulty alone, no ticket and no ad", [a.status, a.body.difficulty, a.body.replay, a.body.reward, d.raw.prepare("SELECT how FROM infinite_draws WHERE id = ?").get(a.body.draw).how], [200, "easy", false, REWARDS.easy, "no_ads"]);
+  eq("…the same player without the header (the Play build) still needs the ad", [(await app("POST", "/api/app/infinite/draw", web.token, { difficulty: "easy" })).body.error], ["ad_required"]);
+  eq("…the header does not open Infinite: a browser player who is no member and has not finished the Story is still locked out", [(await app("POST", "/api/app/infinite/draw", locked.token, { difficulty: "easy" }, WEB)).body.error], ["infinite_locked"]);
+  eq("…nor a difficulty that does not exist", [(await app("POST", "/api/app/infinite/draw", web.token, { difficulty: "tutorial" }, WEB)).body.error], ["difficulty"]);
+  // never a board already served until the difficulty is empty: the two Medium boards, then a replay
+  const m = [];
+  for (let i = 0; i < 3; i++) { T += 25000; m.push((await app("POST", "/api/app/infinite/draw", web.token, { difficulty: "medium" }, WEB)).body); }
+  eq("browser draws keep the no-repeat rule: both Medium boards, then the older one as a replay", [m.map((x) => x.replay), new Set(m.slice(0, 2).map((x) => x.puzzleId)).size, m[2].puzzleId, m[2].reward], [[false, false, true], 2, m[0].puzzleId, 0]);
+  T += 600000;
+  const s = await app("POST", "/api/app/sync", web.token, { events: [{ eventId: `ev-infinite-${++EV}`, type: "solve", caseId: a.body.puzzleId, draw: a.body.draw, seconds: 300, hints: 0, at: T, placements: (await import("../functions/_lib/app/proof.js")).answerOf(a.body.board) }], tz: 0 }, WEB);
+  eq("a browser draw's solve pays the difficulty's rate like any other", [s.body.results[0].result, s.body.results[0].reward], ["ok", REWARDS.easy]);
+  // the forged header: a phone whose devices row holds a decoded Play Integrity verdict is the Android app, and keeps its ad
+  const phone = await guest();
+  d.raw.prepare("UPDATE devices SET integrity = ?, integrity_at = ? WHERE account_id = ?").run(JSON.stringify({ state: "pass", for: "guest" }), T, phone.account);
+  eq("an Android phone (a Play Integrity verdict on its device row) that says web is still asked for the ad", [(await app("POST", "/api/app/infinite/draw", phone.token, { difficulty: "easy" }, WEB)).body.error], ["ad_required"]);
+  const phoneVip = await guest();
+  d.raw.prepare("UPDATE devices SET integrity = ?, integrity_at = ? WHERE account_id = ?").run(JSON.stringify({ state: "pass", for: "guest" }), T, phoneVip.account);
+  d.raw.prepare("INSERT INTO entitlements (account_id, key, since, source) VALUES (?, 'member', ?, 'test')").run(phoneVip.account, T);
+  eq("…while a member on that phone still draws without one, header or not", [(await app("POST", "/api/app/infinite/draw", phoneVip.token, { difficulty: "easy" }, WEB)).status, (await app("POST", "/api/app/infinite/draw", phoneVip.token, { difficulty: "easy" })).status], [200, 200]);
 }
 
 /* ───────────── the solve reward: the difficulty's rate for the first 3 of a day, then 0, still counted for quests ───────────── */
@@ -209,7 +330,7 @@ const heavy = await guest();
   const out = [];
   for (let i = 0; i < 3; i++) { T += 600000; out.push(await solve(p, boards[i].puzzleId)); }
   eq("the first three solves of the day pay the Easy rate", out.map((o) => [o.result, o.reward]), [["ok", REWARDS.easy], ["ok", REWARDS.easy], ["ok", REWARDS.easy]]);
-  eq("…and the state says none is left today", out[2].state.infinite, { paidPerDay: 3, paidLeft: 0 });
+  eq("…and the state says none is left today", out[2].state.infinite, { paidPerDay: 3, paidLeft: 0, open: true, story: { solved: 3, total: 3 } });
   const before = questSum(p, "easy");
   T += 600000;
   const fourth = await solve(p, boards[3].puzzleId);

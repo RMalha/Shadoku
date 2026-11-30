@@ -162,7 +162,9 @@ eq("every kind has its strings and an English fallback", Object.values(PUSH_KIND
   full("google:from"); full("google:to"); full("google:nophone"); d1.raw.prepare("INSERT INTO accounts (id, kind, created) VALUES ('guest:gp', 'guest', ?)").run(NOW);
   phone("dev-from", "google:from"); phone("dev-to1", "google:to", "tok-to-1"); phone("dev-to2", "google:to", "tok-to-2"); phone("dev-to-old", "google:to", "tok-old");
   d1.raw.prepare("UPDATE devices SET revoked_at = ? WHERE id = 'dev-to-old'").run(NOW); phone("dev-nophone", "google:nophone");
-  const invite = (as, to, env = ALL) => hit("POST", "/api/app/duel/invites", { as, dev: as === "google:from" ? "dev-from" : "", body: { to }, env });
+  // a friendly invitation is for a friend only since migration 0017 (friends.js; scripts/test-social.mjs)
+  d1.raw.prepare("INSERT INTO friendships (id, requester, addressee, pair, state, created) VALUES ('00000000-0000-4000-8000-000000000001', 'google:from', 'google:to', ?, 'accepted', ?)").run("google:from\ngoogle:to", NOW);
+  const invite =(as, to, env = ALL) => hit("POST", "/api/app/duel/invites", { as, dev: as === "google:from" ? "dev-from" : "", body: { to }, env });
 
   let r = await invite("google:from", "google:to", BARE);
   eq("with no FCM key the invitation is made and nothing is pushed", [r.status, r.body.ok, G.fcm.length, rows("SELECT * FROM push_log").length], [200, true, 0, 0]);

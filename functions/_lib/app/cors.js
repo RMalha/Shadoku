@@ -2,7 +2,7 @@
  * Cross-origin access for the Android app (architecture 4.1). The app's web code is served inside the APK from
  * https://app.shadoku.net (app/capacitor.config.json: no server answers there), so every call it makes to the API is
  * cross-origin. functions/api/_middleware.js lets that one origin read the API's answers and send `authorization`,
- * `content-type` and `x-shadoku-integrity` (the Play Integrity token, integrity_observe.js). Never `Access-Control-Allow-Credentials`: the app proves who it is with a bearer token, and a cookie sent
+ * `content-type`, `x-shadoku-integrity` (the Play Integrity token, integrity_observe.js) and `x-shadoku-platform` ("web" from the browser build: context.js platformOf). Never `Access-Control-Allow-Credentials`: the app proves who it is with a bearer token, and a cookie sent
  * from that origin is dropped before any endpoint sees it. Every other origin gets what it got before: no CORS headers at all.
  */
 import { devHost } from "./verifiers.js";
@@ -27,7 +27,7 @@ export const preflight = (origin) => new Response(null, {
   headers: {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "authorization, content-type, x-shadoku-integrity",
+    "Access-Control-Allow-Headers": "authorization, content-type, x-shadoku-integrity, x-shadoku-platform",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   },

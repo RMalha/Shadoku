@@ -86,3 +86,22 @@ export async function communityRanking(ctx) {
   const mine = full ? res[2].results[0] || null : null;
   return { status: 200, body: { players: res[0].results.map(row), me: mine ? row(mine) : null, total: res[1].results[0].n } };
 }
+
+/**
+ * One account's places, for a friend's card (friends.js): { story: { rank, score, solved, of } | null, community: { rank, stars,
+ * puzzles, plays, of } | null }, null where it has no place. The same rows as the two rankings above (`of`: how many are ranked).
+ */
+export async function standingOf(d, id) {
+  const res = await d.batch([
+    d.prepare(`SELECT * FROM (${STORY_ROWS}) WHERE account_id = ?`).bind(id),
+    d.prepare(`SELECT COUNT(*) AS n FROM (${STORY_ROWS})`),
+  ]);
+  const s = res[0].results[0] || null;
+  let community = null;
+  try { // the site's puzzles table (db.js makes it): a database without it has no community ranking
+    const c = await d.batch([d.prepare(`SELECT * FROM (${COMMUNITY_ROWS}) WHERE account_id = ?`).bind(id), d.prepare("SELECT COUNT(DISTINCT author_id) AS n FROM puzzles")]);
+    const r = c[0].results[0];
+    if (r) community = { rank: r.rank, stars: r.stars, puzzles: r.puzzles, plays: r.plays, of: c[1].results[0].n };
+  } catch { community = null; }
+  return { story: s ? { rank: s.rank, score: s.score, solved: s.solved, of: res[1].results[0].n } : null, community };
+}

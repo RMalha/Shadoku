@@ -82,7 +82,8 @@ class Ctx {
   }
   /** Wording 2 (the author, 2026-11-21: "any" only when the board holds more than one of a prop, else "the"): this case is written that way and holds one object of prop `k`. */
   theOne(k) { return this.wording >= 2 && !!k && this.onlyOne(k); }
-  los(key) { return this.wording >= 3 && !!key && this.has(`${key}.LOS`) ? `${key}.LOS` : key; } // wording 3 (engine shadoku_i18n.los_key): "line of sight" where older cases say "sightline" / "stretch"
+  los(key) { return this.wording >= 3 && !!key && this.has(`${key}.LOS`) ? `${key}.LOS` : key; }
+  w6(key) { return this.wording >= 6 && !!key && this.has(`${key}.W6`) ? `${key}.W6` : key; } // wording 6 (engine shadoku_i18n.w6_key, 2026-11-24): "r1c3 or r2c3", "the top row of her area"...; it supersedes .LOS and .SG // wording 3 (engine shadoku_i18n.los_key): "line of sight" where older cases say "sightline" / "stretch"
   /** The board holds exactly one object of prop `k` (a prop group: of all its kinds together): its clue reads "the fireplace". */
   onlyOne(k) { return (PROP_GROUPS[k] || [k]).reduce((s, x) => s + (this.objects[x] || 0), 0) === 1; }
   /** The template/word of `key`; throws when the locale lacks it (the caller falls back to the English in the JSON). */
@@ -198,6 +199,7 @@ function fmtParam(key, val, f, arg, ctx, who) {
     return ctx.roomIn(val);
   } else if (t === "RoomIdList") {
     if (f === "the_or") return ctx.orList(val.map((r) => ctx.fmt("ui.fmt.the", { name: ctx.roomName(r) })));
+    if (f === "the_and") return ctx.andList(val.map((r) => ctx.fmt("ui.fmt.the", { name: ctx.roomName(r) }))); // wording 6
     if (f === "comma") return ctx.commaList(val.map((r) => ctx.roomName(r)));
     if (f === "in_or") return ctx.orList(val.map((r) => ctx.roomIn(r)));
   } else if (t === "Coord" && f == null) {
@@ -222,6 +224,8 @@ function fmtParam(key, val, f, arg, ctx, who) {
     if (!val.some((p) => ctx.onlyOne(p))) return any(ctx.orList(val.map((p) => ctx.propForm(p, "noun"))));
     return ctx.orList(val.map((p) => (ctx.onlyOne(p) ? ctx.propForm(p, ctx.has(`PROP.${p}.the`) ? "the" : "a") : any(ctx.propForm(p, "noun")))));
   } else if (t === "TraitId" && f) {
+    // wording 5 (engine PRED_TEXT_SG, 2026-11-24): "a scapegoat with black hair" where older cases say "someone"
+    if (ctx.wording >= 5 && ctx.has(`TRAIT.${val}.${f}.SG`)) return ctx.T(`TRAIT.${val}.${f}.SG`);
     return ctx.T(`TRAIT.${val}.${f}`);
   } else if (t === "SurfaceId" && f == null) {
     return ctx.T(`SURFACE.${val}`);
@@ -278,7 +282,7 @@ function atomKey(tok, ctx, register = "ATOM") {
   else if (COUNT_KINDS.includes(k)) v = p.atLeast ? "MIN" : p.count === 1 ? "ONE" : p.count === 2 ? "TWO" : null;
   else if (register === "HID" && k === "ON" && p.prop === "BED") v = "BED";
   else if (k === "BARE" && ctx.wording >= 4) v = "PLAIN"; // wording 4 (2026-11-23, the author: "keep bare ground, but don't explain what it is on the clue"): no list of floor props
-  return v != null && ctx.has(`${base}.${v}`) ? `${base}.${v}` : base;
+  return ctx.w6(v != null && ctx.has(`${base}.${v}`) ? `${base}.${v}` : base); // wording 6: "the top row of her area"
 }
 
 function renderAtom(tok, ctx, register = "ATOM") {
@@ -292,7 +296,12 @@ function globalKey(tok) {
 
 function render(tok, ctx, elims) {
   if (tok.templateKey) {
-    let key = ctx.los(tok.templateKey); // wording 3 first (KEY.LOS), as the engine does; then wording 2: a hint step that says "any piano" reads "the piano" on a board with one (STEP_*.ONE)
+    let key = ctx.w6(tok.templateKey);
+    if (key === tok.templateKey) {
+      key = ctx.los(key);
+      if (ctx.wording >= 6 && ctx.has(`${key}.SG`)) key += ".SG"; // wording 6 (engine shadoku_i18n.sg_key): "no scapegoat" where older cases say "nobody"
+    }
+    // wording 3 first (KEY.LOS), as the engine does; then wording 2: a hint step that says "any piano" reads "the piano" on a board with one (STEP_*.ONE)
     if (key.startsWith("STEP_") && ctx.theOne((tok.params || {}).prop) && ctx.has(`${key}.ONE`)) key += ".ONE";
     return fill(ctx.T(ctx.gKey(key, tok.who)), tok.params || {}, ctx, elims);
   }
@@ -308,10 +317,23 @@ function part(entry, atoms) {
   throw new Error("unknown clue part");
 }
 
+/** Wording 6 (engine shadoku_i18n.but_room): a two-fact clue "<...> X" + "was not in the same area as X" reads "<...> X, but not in her area" (CLUE_BODY.BUT_ROOM); null otherwise. */
+function butRoom(parts, ctx) {
+  if (ctx.wording < 6 || parts.length !== 2 || !parts.every((x) => x.kind && x.subject)) return null;
+  for (const [lead, diff] of [parts, [parts[1], parts[0]]]) {
+    if (diff.kind === "DIFF_ROOM" && lead.kind !== "DIFF_ROOM" && (lead.params || {}).other === diff.params.other) {
+      return { templateKey: "CLUE_BODY.BUT_ROOM", who: lead.subject, params: { lead, other: diff.params.other } };
+    }
+  }
+  return null;
+}
+
 function renderClue(letter, ctx, full = true) {
   const [atoms, p] = ctx.clue(letter);
   const place = (p.place || []).map((x) => part(x, atoms)), people = (p.people || []).map((x) => part(x, atoms));
-  const body = place.length && people.length
+  const but = !(place.length && people.length) ? butRoom(place.length ? place : people, ctx) : null;
+  const body = but ? but // wording 6: "was on the same diagonal as Felicity, but not in her area"
+    : place.length && people.length
     ? { templateKey: "CLUE_BODY.BOTH", params: { subject: letter, place, people } }
     : { templateKey: "CLUE_BODY.ONE", params: { parts: place.length ? place : people } };
   if (!full) return render(body, ctx);
@@ -377,11 +399,11 @@ const fillIn = (s, vars) => String(s).replace(/\{(\w+)\}/g, (_, k) => (vars[k] =
 export function localizeHead(p, tr) {
   if (!p) return p;
   const difficulty = tr(difficultyKey(p.diffId || p.difficulty)) || p.difficulty;
-  if (p.daily) {
+  if (p.daily || p.story) { // a Story contract (the app's pack: "story": true) shares the daily's subtitle key; its title key is app.story.<slot>.title
     const title = p.titleKey && tr(p.titleKey), subtitle = p.subtitleKey && tr(p.subtitleKey);
     return {
       ...p, diffId: p.diffId || p.difficulty, difficulty,
-      title: title ? fillIn(title, { date: dailyDate(p.daily) }) : p.title,
+      title: title ? fillIn(title, { date: p.daily ? dailyDate(p.daily) : "" }) : p.title,
       subtitle: subtitle ? fillIn(subtitle, { difficulty, theme: tr(`THEME.${p.theme}`) || p.theme }) : p.subtitle,
     };
   }

@@ -43,7 +43,7 @@ const CLASS_IDS = {
     "ICE_PILLAR", "LOCKER", "MARKET_STALL", "NEWSSTAND", "OAK", "OBELISK", "PALM", "PHONE_BOOTH", "PILLAR", "PINE", "PLANT", "POSTER_COLUMN",
     "RUINED_WALL", "SAFE", "SCREEN", "SHELF", "SHRUB", "SNOW_PINE", "SPIRAL_STAIRS", "STATUE", "STREETLIGHT", "SURF_RACK", "TENT", "TRACTOR", "TREE",
     "TV", "WARDROBE", "WATER_TOWER", "WINE_RACK", "WOODPILE",
-    // front-end-only sprites (not in the catalog; never in an engine case)
+    // Story props, in the engine catalog since 2026-11-23 (STORY_PROP_INFO)
     "SCARECROW", "LIFEGUARD_CHAIR", "TOTEM", "SANDSTONE_ARCH",
     // sub-biomes (engine catalog: SUB_PROP_INFO)
     "FUNNEL", "LIFEBOAT", "VENTILATOR", "BOILER", // Ocean Liner sub-biome
@@ -70,7 +70,7 @@ const CLASS_IDS = {
     "BARBER_CHAIR", "BEARSKIN", "BED", "BENCH", "BOAT", "BROKEN_GLASS", "CARPET_RUNNER", "CHAIR", "COOLER", "CUSHION", "DRIFTWOOD", "FAIRY_RING",
     "FALLEN_LOG", "FLOOR_PILLOW", "FOOTPRINTS", "GRATE", "HOT_POOL", "ICE", "MANHOLE", "MOSS", "MUD", "OASIS_POOL", "PUDDLE", "RUG", "SLED",
     "SNOWDRIFT", "SOFA", "STOOL", "STRAW_MAT", "STUMP", "TOWEL", "TRAPDOOR", "UMBRELLA", "WOVEN_MAT",
-    // front-end-only sprites
+    // Story props, in the engine catalog since 2026-11-23 (STORY_PROP_INFO)
     "FLOOR_GRATE", "BUCKET", "CHICKEN_FEED", "STARFISH", "PICKAXE", "BONES", "SCORPION_NEST",
     "POTTERY_SHARDS", "TRASH_BAG", "GRAFFITI", "CHANDELIER_FALL",
     // sub-biomes (engine catalog: SUB_PROP_INFO)
@@ -182,7 +182,7 @@ export const PROP_BIOME = {
   DUMPSTER: "STREET", PHONE_BOOTH: "STREET", HYDRANT: "STREET", FOUNTAIN: "STREET", MANHOLE: "STREET", GRATE: "STREET",
   // catalog expansion (40)
   TRAPDOOR: ["MANSION", "MOUNTAINS", "DESERT", "STREET"], FOOTPRINTS: "UNIVERSAL", BROKEN_GLASS: ["MANSION", "STREET"], LANTERN: ["FOREST", "MOUNTAINS"],
-  EASEL: "MANSION", DISPLAY_CASE: ["MANSION", "STREET"], CHANDELIER_FALL: "MANSION", GRAMOPHONE: "MANSION", CUSHION: "MANSION", CARPET_RUNNER: "MANSION", FLOOR_GRATE: "MANSION",
+  EASEL: "MANSION", DISPLAY_CASE: ["MANSION", "STREET"], CHANDELIER_FALL: "MANSION", GRAMOPHONE: "MANSION", CUSHION: "MANSION", CARPET_RUNNER: "MANSION", FLOOR_GRATE: "STREET",
   SCARECROW: "FARM", TROUGH: "FARM", WHEELBARROW: "FARM", BUCKET: "FARM", CHICKEN_FEED: "FARM",
   LIFEGUARD_CHAIR: "BEACH", TIKI_TORCH: "BEACH", SANDCASTLE: "BEACH", STARFISH: "BEACH", COOLER: "BEACH", DRIFTWOOD: "BEACH",
   TOTEM: "FOREST", CAMPFIRE: ["FOREST", "DESERT"], FERN: "FOREST", FALLEN_LOG: "FOREST", WOODPILE: "FOREST",
@@ -9552,8 +9552,10 @@ export const ADOW_LOOK = {
 };
 /** On the beach he is only a shadow: no fedora, no coat, no tie, just red shades. */
 export const ADOW_BEACH = { ...ADOW_LOOK, hat: "none", tie: "none", clothing: "shirtless", pal: { ...ADOW_LOOK.pal, frame: "#e0453f", ink: "#6a76a0" } };
-export function AdowFigure({ sw = 3.2, zoom = 1, cy = 140, beach = false }) {
+/** `hider` (the app's Story, where the hider is the player): { figure(zoom, cy, sw) → svg nodes in a 96×96 box, back } draws the player's avatar in S. H. Adow's place. */
+export function AdowFigure({ sw = 3.2, zoom = 1, cy = 140, beach = false, hider = null }) {
   const cid = `af${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  if (hider && hider.figure) return <g><rect width="96" height="96" fill={hider.back || "#171a26"} />{hider.figure(zoom, cy, sw)}</g>;
   return (
     <g>
       <rect width="96" height="96" fill="#171a26" />
@@ -9563,14 +9565,14 @@ export function AdowFigure({ sw = 3.2, zoom = 1, cy = 140, beach = false }) {
     </g>
   );
 }
-export function AdowPolaroid({ size = 120, tilt = 3, beach = false }) {
+export function AdowPolaroid({ size = 120, tilt = 3, beach = false, hider = null }) {
   const tx = useText(), nm = tx("assassin.S");
   return (
     <svg viewBox="-8 -6 136 164" width={size} height={size * (164 / 136)} role="img" aria-label={tx("look.polaroidName", { name: nm })} style={{ display: "block", overflow: "visible" }}>
       <g transform={`rotate(${tilt} 60 76)`}>
         <rect x="7" y="9" width="112" height="142" rx="3" fill="#000" fillOpacity=".35" />
         <rect x="4" y="4" width="112" height="142" rx="3" fill="#2a2a33" stroke="#3b3b47" strokeWidth="1" />
-        <g transform="translate(12 12)"><AdowFigure beach={beach} /><rect width="96" height="96" fill="none" stroke="#000" strokeOpacity=".4" /></g>
+        <g transform="translate(12 12)"><AdowFigure beach={beach} hider={hider} /><rect width="96" height="96" fill="none" stroke="#000" strokeOpacity=".4" /></g>
         <text x="15" y="131" fontFamily="'Special Elite', 'Courier New', monospace" fontSize="13" fill={BRASS} textLength="66" lengthAdjust="spacingAndGlyphs">{nm}</text>
         <g transform="translate(60 6)"><circle r="6.4" fill={CRIMSON} stroke={INK} strokeWidth="1.2" /></g>
         <g transform="translate(94 124)"><circle r="9" fill={INK} stroke={BRASS} strokeWidth="1.4" strokeDasharray="3 2" />
@@ -9617,7 +9619,7 @@ function HoodedSvg() {
     </g>
   );
 }
-export function AssassinFigure({ who = "S", sw = 3.2, zoom = 1, cy = 140 }) {
+export function AssassinFigure({ who = "S", sw = 3.2, zoom = 1, cy = 140 }) { // `who` picks the look: the Story passes the member who plays an extra assassin's part (S. H. Adow, N. O. Ir)
   const a = ASSASSINS[who] || ASSASSINS.S;
   const cid = `as${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   if (a.hooded) return <HoodedFigure />;
@@ -9632,19 +9634,19 @@ export function AssassinFigure({ who = "S", sw = 3.2, zoom = 1, cy = 140 }) {
 }
 /** The dark Polaroid of any assassin: "S" (S. H. Adow, the player), "O" O. B. Scuro, "P" P. H. Obia, "Q" Q. U. Yet, "R" R. E. Aper,
  *  "M" Master U. M. Bra, "N" N. O. Ir (his hooded second in command). */
-export function AssassinPolaroid({ who = "S", size = 120, tilt = 3, showName = true }) {
-  const a = ASSASSINS[who] || ASSASSINS.S;
+export function AssassinPolaroid({ who = "S", size = 120, tilt = 3, showName = true, as = null }) { // `as`: the look of another assassin (the Story's duets); the name and the badge stay `who`'s
+  const a = ASSASSINS[as || who] || ASSASSINS.S;
   const tx = useText(), nm = lookWord(tx, `assassin.${ASSASSINS[who] ? who : "S"}`, a.name); // the name in the active language (ui.assassin.<letter>)
   return (
     <svg viewBox="-8 -6 136 164" width={size} height={size * (164 / 136)} role="img" aria-label={tx("look.polaroidName", { name: nm })} style={{ display: "block", overflow: "visible" }}>
       <g transform={`rotate(${tilt} 60 76)`}>
         <rect x="7" y="9" width="112" height="142" rx="3" fill="#000" fillOpacity=".35" />
         <rect x="4" y="4" width="112" height="142" rx="3" fill="#2a2a33" stroke="#3b3b47" strokeWidth="1" />
-        <g transform="translate(12 12)"><AssassinFigure who={who} /><rect width="96" height="96" fill="none" stroke="#000" strokeOpacity=".4" /></g>
+        <g transform="translate(12 12)"><AssassinFigure who={as || who} /><rect width="96" height="96" fill="none" stroke="#000" strokeOpacity=".4" /></g>
         {showName && <text x="15" y="131" fontFamily="'Special Elite', 'Courier New', monospace" fontSize="13" fill={BRASS} textLength="66" lengthAdjust="spacingAndGlyphs">{nm}</text>}
         <g transform="translate(60 6)"><circle r="6.4" fill={CRIMSON} stroke={INK} strokeWidth="1.2" /></g>
         <g transform="translate(94 124)"><circle r="9" fill={INK} stroke={a.tie} strokeWidth="1.6" strokeDasharray="3 2" />
-          <text y="4.6" textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight="700" fontSize="12" fill={a.tie}>{a.badge || who}</text></g>
+          <text y="4.6" textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight="700" fontSize="12" fill={a.tie}>{as ? who : a.badge || who}</text></g>
       </g>
     </svg>
   );
@@ -10018,7 +10020,7 @@ const VICTIM_BY_ID = { tutorial: "Vesper", case1: "Victor", case2: "Valeria", ca
 const VICTIM_POOL = ["Vesper", "Victor", "Valeria", "Vance", "Vera", "Vincent", "Violet", "Virgil", "Vanessa", "Vaughn", "Valentin", "Verity", "Vidal", "Viola", "Vito", "Venus"];
 export const victimNameOf = (q) => (q && (VICTIM_BY_ID[q.id] || VICTIM_POOL[hash(q.id) % VICTIM_POOL.length])) || "Victor";
 /** The tutorial's victim is a crash-test dummy (its polaroid and its corpse). */
-export const victimIsDummy = (q) => !!q && (q.id === "tutorial" || !!q.frozen);
+export const victimIsDummy = (q) => !!q && (q.id === "tutorial" || !!q.frozen || !!q.dummies); // `dummies`: the engine's lesson boards (the app's Story tutorials)
 
 /** "m" | "f": the victim's gender, from the name (the polaroid and the corpse sprite use the same rule). */
 export const victimGenderOf = (name = "Victor") => VICTIM_GENDER[name] || (/(a|e|y)$/i.test(name) ? "f" : "m");
@@ -10070,25 +10072,25 @@ export function TokenAvatar({ cx, cy, r = 19, look, id, uid }) {
     </g>
   );
 }
-export function AdowToken({ cx, cy, r = 19, uid, beach = false }) {
+export function AdowToken({ cx, cy, r = 19, uid, beach = false, hider = null }) {
   const cid = `skc-${uid}-S`, s = (2 * r) / 96;
   return (
     <g pointerEvents="none">
       <clipPath id={cid}><circle cx={cx} cy={cy} r={r} /></clipPath>
       <circle cx={cx} cy={cy} r={r + 2.2} fill={INK} />
-      <g clipPath={`url(#${cid})`}><g transform={`translate(${cx - r} ${cy - r}) scale(${s})`}><AdowFigure zoom={TOKEN_ZOOM} cy={TOKEN_CY} sw={5.6} beach={beach} /></g></g>
+      <g clipPath={`url(#${cid})`}><g transform={`translate(${cx - r} ${cy - r}) scale(${s})`}><AdowFigure zoom={TOKEN_ZOOM} cy={TOKEN_CY} sw={5.6} beach={beach} hider={hider} /></g></g>
       <circle cx={cx} cy={cy} r={r} fill="none" stroke={BRASS} strokeWidth="1.8" strokeDasharray="4 3" />
     </g>
   );
 }
 /** A placed extra assassin (O. B. Scuro, P. H. Obia, Q. U. Yet, R. E. Aper): the shadowed portrait, a dashed ring in their tie colour, their letter. */
-export function AssassinToken({ cx, cy, r = 19, uid, who }) {
-  const a = ASSASSINS[who] || ASSASSINS.S, cid = `skc-${uid}-${who}`, s = (2 * r) / 96;
+export function AssassinToken({ cx, cy, r = 19, uid, who, as = null }) {
+  const a = ASSASSINS[as || who] || ASSASSINS.S, cid = `skc-${uid}-${who}`, s = (2 * r) / 96;
   return (
     <g pointerEvents="none">
       <clipPath id={cid}><circle cx={cx} cy={cy} r={r} /></clipPath>
       <circle cx={cx} cy={cy} r={r + 2.2} fill={INK} />
-      <g clipPath={`url(#${cid})`}><g transform={`translate(${cx - r} ${cy - r}) scale(${s})`}><AssassinFigure who={who} zoom={TOKEN_ZOOM} cy={TOKEN_CY} sw={5.6} /></g></g>
+      <g clipPath={`url(#${cid})`}><g transform={`translate(${cx - r} ${cy - r}) scale(${s})`}><AssassinFigure who={as || who} zoom={TOKEN_ZOOM} cy={TOKEN_CY} sw={5.6} /></g></g>
       <circle cx={cx} cy={cy} r={r} fill="none" stroke={a.tie} strokeWidth="1.8" strokeDasharray="4 3" />
       <circle cx={cx + r * 0.72} cy={cy + r * 0.72} r="8" fill="#171a26" stroke={a.tie} strokeWidth="1.6" />
       <text x={cx + r * 0.72} y={cy + r * 0.72 + 4.2} textAnchor="middle" fontFamily="'Barlow', system-ui, sans-serif" fontWeight="800" fontSize="12" fill={a.tie}>{who}</text>

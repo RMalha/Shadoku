@@ -1,0 +1,1 @@
+admob ssv console test callback (capture for ssv-callback.real.txt): ?ad_network=5450213213286189855&ad_unit=1234567890&reward_amount=5&reward_item=Hints&timestamp=1795798117061&transaction_id=123456789&signature =MEUCIQDCDV5P4t3ql9_Y4kBjq8F8rgEeJ_b_6il0e6_OjeXIOAIgYVBlgWBpiZmo22uORO0Cmcj878RQ3SugrRXJAYBwydg&key_id=3335741209

@@ -6,7 +6,8 @@
  *
  * Sold for coins:
  *   hint bundles          {"hints": n}, at their row's price
- *   packs                 at their row's price; a bought pack waits in the inventory (opening it: POST /api/app/packs/open).
+ *   packs                 at their row's price, up to PACK_BUY_MAX of one kind in one buy (`qty`); a bought pack waits in the
+ *                         inventory (opening it: POST /api/app/packs/open).
  *                         The list shows each pack's odds, the very table the roll reads (packs.js publishedOdds)
  *   cosmetics             avatar items, hideout props and furniture, as cards: a second one is a duplicate, and duplicates
  *                         merge into variants (packs.js). Priced by rarity (economy.js COSMETIC_PRICES) unless the row sets
@@ -23,7 +24,7 @@ import { questBumps, questDefs } from "./quests.js";
 import { packTables, publishedOdds } from "./packs.js";
 import { snapshot } from "./context.js";
 import { ON, achievementStatements, unlocksOf } from "./achievements.js";
-import { CLIENT_ID_RE, COSMETIC_GROUP, COSMETIC_PRICES, dayKey, holdsPacks, lootGated, randomInt, shopShelves } from "./economy.js";
+import { CLIENT_ID_RE, COSMETIC_GROUP, COSMETIC_PRICES, PACK_BUY_MAX, dayKey, holdsPacks, lootGated, randomInt, shopShelves } from "./economy.js";
 
 const HIDEOUT = ["prop", "furniture"];
 const ITEM_ID_RE = /^[A-Za-z0-9_.-]{1,64}$/;
@@ -96,20 +97,27 @@ export async function refreshShelf(ctx, { itemId, ticket }) {
   return { status: 409, body: { error: ticket ? "ticket" : "free_used" } }; // free_used: watch an ad to swap again
 }
 
-/** POST /api/app/shop/buy { itemId, requestId } → { status, body }. */
-export async function buy(ctx, { itemId, requestId }) {
+/**
+ * POST /api/app/shop/buy { itemId, requestId, qty? } → { status, body }.
+ * `qty` (packs only; 1 when left out, at most PACK_BUY_MAX): that many packs of the kind for qty × its price, in ONE debit that the
+ * balance must cover whole, so a buy of several is all or nothing. It counts as one Shop buy for the quests. Anything else is one at a time.
+ */
+export async function buy(ctx, { itemId, requestId, qty: asked }) {
   const { d, id, now, tz } = ctx;
   if (typeof itemId !== "string" || !ITEM_ID_RE.test(itemId) || typeof requestId !== "string" || !CLIENT_ID_RE.test(requestId)) return { status: 400, body: { error: "format" } };
+  const qty = asked === undefined || asked === null ? 1 : asked;
+  if (!Number.isInteger(qty) || qty < 1 || qty > PACK_BUY_MAX) return { status: 400, body: { error: "format" } };
   const item = await d.prepare("SELECT id, kind, rarity, price_coins, data, active, starts, ends FROM items WHERE id = ?").bind(itemId).first();
   if (!item || !onSale(item, now)) return { status: 404, body: { error: "unknown_item" } };
   if (lootGated(ctx.country) && holdsPacks(item)) return { status: 403, body: { error: "not_in_country" } };
-  const price = priceOf(item);
+  if (qty > 1 && item.kind !== "pack") return { status: 400, body: { error: "one_at_a_time" } };
+  const price = priceOf(item) * qty;
   if (!price) return { status: 400, body: { error: "not_for_coins" } };
   const prior = await lineFor(d, id, "coin", "shop", requestId);
   if (prior) { // a retry of a request that went through: same answer, no second debit
     let meta = {};
     try { meta = JSON.parse(prior.meta) || {}; } catch { /* treated as another item */ }
-    return meta.item === item.id ? { status: 200, body: { ok: true, duplicate: true, state: await snapshot(ctx) } } : { status: 409, body: { error: "request_reused" } };
+    return meta.item === item.id && (meta.qty || 1) === qty ? { status: 200, body: { ok: true, duplicate: true, state: await snapshot(ctx) } } : { status: 409, body: { error: "request_reused" } };
   }
   if (isCosmetic(item) && !(await todaysCosmetics(ctx)).has(item.id)) return { status: 404, body: { error: "not_today" } };
   let hints = 0;
@@ -120,7 +128,7 @@ export async function buy(ctx, { itemId, requestId }) {
   const day = dayKey(now, tz), debit = newOp(), paid = when.line(debit);
   const owned = "EXISTS (SELECT 1 FROM inventory i WHERE i.account_id = ? AND i.item_id = ?)";
   const defs = await questDefs(ctx);
-  const stmts = post(d, { id: debit, account: id, delta: -price, reason: "shop", ref: requestId, day, at: now, meta: { item: item.id, kind: item.kind }, guards: [when.funds("coin", price)] });
+  const stmts = post(d, { id: debit, account: id, delta: -price, reason: "shop", ref: requestId, day, at: now, meta: { item: item.id, kind: item.kind, ...(qty > 1 ? { qty } : {}) }, guards: [when.funds("coin", price)] });
   stmts.push(...questBumps(ctx, defs, day, (kind) => kind === "shop_buy", paid));
   if (hints) {
     stmts.push(...post(d, { id: newOp(), account: id, currency: "hint", delta: hints, reason: "shop", ref: requestId, day, at: now, meta: { item: item.id }, guards: [paid] }));
@@ -128,12 +136,12 @@ export async function buy(ctx, { itemId, requestId }) {
     if (HIDEOUT.includes(item.kind)) { // "new hideout props" quests count an item the first time it is owned: before the row below exists
       stmts.push(...questBumps(ctx, defs, day, (kind) => kind === "new_props", { sql: `${paid.sql} AND NOT ${owned}`, binds: [...paid.binds, id, item.id] }));
     }
-    stmts.push(d.prepare(`INSERT INTO inventory (account_id, item_id, qty, first_at) SELECT ?, ?, 1, ? WHERE ${paid.sql} ON CONFLICT (account_id, item_id, tier) DO UPDATE SET qty = qty + 1`).bind(id, item.id, now, ...paid.binds));
+    stmts.push(d.prepare(`INSERT INTO inventory (account_id, item_id, qty, first_at) SELECT ?, ?, ?, ? WHERE ${paid.sql} ON CONFLICT (account_id, item_id, tier) DO UPDATE SET qty = qty + excluded.qty`).bind(id, item.id, qty, now, ...paid.binds));
   }
   const ach = isCosmetic(item) ? await achievementStatements(ctx, ON.cosmetic, { op: debit, day, guard: paid }) : [];
   stmts.push(...ach);
   const res = await d.batch(stmts);
-  if (wrote(res[0])) return { status: 200, body: { ok: true, item: item.id, spent: price, ...(hints ? { hints } : {}), state: await snapshot(ctx), ...(ach.length ? { unlocked: await unlocksOf(ctx, debit) } : {}) } };
+  if (wrote(res[0])) return { status: 200, body: { ok: true, item: item.id, spent: price, ...(qty > 1 ? { qty } : {}), ...(hints ? { hints } : {}), state: await snapshot(ctx), ...(ach.length ? { unlocked: await unlocksOf(ctx, debit) } : {}) } };
   if (await lineFor(d, id, "coin", "shop", requestId)) return { status: 200, body: { ok: true, duplicate: true, state: await snapshot(ctx) } }; // the same request, twice at once
   return { status: 402, body: { error: "insufficient", price } };
 }

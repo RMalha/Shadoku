@@ -41,7 +41,7 @@ import { postFrom, when, wrote, newOp, openWallet } from "./ledger.js";
 import { sealAppToken, readBearer, openAccount, banKey, APP_TOKEN_SEC } from "./context.js";
 import { verifyIdentity, IDENTITY_FAIL } from "./identity.js";
 import { ONE_TIME, sealResume, openResume } from "./handoff.js";
-import { CLIENT_ID_RE, SOCIAL_NETWORKS, clampTz, dayKey, intIn } from "./economy.js";
+import { CLIENT_ID_RE, SOCIAL_NETWORKS, clampTz, dayKey } from "./economy.js";
 
 /** A token that ran out no longer ago than this can still be renewed, or name the guest who is signing in. */
 export const TOKEN_GRACE_SEC = 365 * 86400;
@@ -65,7 +65,9 @@ const deviceRow = (d, { id, account, installId, appVersion, now }) =>
 
 /* ───────────── guests ───────────── */
 /**
- * POST /api/app/auth/guest { installId?, appVersion?, tz?, birthYear? } → a new guest account, its device and its token.
+ * POST /api/app/auth/guest { installId?, appVersion?, tz? } → a new guest account, its device and its token.
+ * The year of birth never reaches the server (privacy policy: it stays on the phone, app/src/store/age.js): a body that names one is
+ * not read, and accounts.birth_year (migration 0001) is never written.
  * Limited per client address (cfg.guests_per_address_hour: mobile networks put many phones behind one address) and per install.
  * A guest account is worth nothing by itself: see the top of the file for what it can bring to a sign-in.
  */
@@ -77,8 +79,7 @@ export async function createGuest(door, request, body) {
   if (blocked) return { response: blocked };
   const id = `guest:${crypto.randomUUID()}`, device = crypto.randomUUID();
   await d.batch([
-    d.prepare("INSERT INTO accounts (id, kind, created, tz_offset, birth_year) VALUES (?, 'guest', ?, ?, ?)")
-      .bind(id, now, clampTz(body.tz), intIn(body.birthYear, 1900, new Date(now).getUTCFullYear())),
+    d.prepare("INSERT INTO accounts (id, kind, created, tz_offset) VALUES (?, 'guest', ?, ?)").bind(id, now, clampTz(body.tz)),
     openWallet(d, id),
     deviceRow(d, { id: device, account: id, installId, appVersion: cleanVersion(body.appVersion), now }),
     seenStatement(d, id, now), // the 12 months without a visit start here (functions/_lib/retention.js)
@@ -136,8 +137,8 @@ function moveStatements(d, { guest, target, op, day, now, later = [], absorb = f
     ...MOVED.map((table) => tied(`UPDATE ${table} SET account_id = ? WHERE account_id = ?`, target, guest)),
     ...later.flatMap((table) => [tied(`DELETE FROM ${table} WHERE account_id = ?`, target), tied(`UPDATE ${table} SET account_id = ? WHERE account_id = ?`, target, guest)]),
     tied(
-      `UPDATE accounts SET tz_offset = (SELECT tz_offset FROM accounts WHERE id = ?), last_sync = MAX(last_sync, (SELECT last_sync FROM accounts WHERE id = ?)),
-         birth_year = COALESCE(birth_year, (SELECT birth_year FROM accounts WHERE id = ?)) WHERE id = ?`, guest, guest, guest, target),
+      `UPDATE accounts SET tz_offset = (SELECT tz_offset FROM accounts WHERE id = ?), last_sync = MAX(last_sync, (SELECT last_sync FROM accounts WHERE id = ?)) WHERE id = ?`,
+      guest, guest, target),
     // the wallet: the guest's balance goes to zero…
     ...line(out.coin, guest, "coin", "-(SELECT coins FROM wallets WHERE account_id = ?)", [guest], "merge", target, { to: target }),
     ...line(out.hint, guest, "hint", "-(SELECT hints FROM wallets WHERE account_id = ?)", [guest], "merge", target, { to: target }),

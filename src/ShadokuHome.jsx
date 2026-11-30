@@ -32,6 +32,8 @@ import { AvatarFigure } from "./AvatarFigure.jsx";
 import { LOCALES, LOCALE_CODES, localeKey, codeKey, TextContext } from "./i18n.js";
 import { localizeHead, trOf, dailyDate } from "./caseText.js";
 import { useProgressTick } from "./sync.js";
+import { useDialogFocus } from "./dialogFocus.js";
+import { codenameIssue } from "../functions/_lib/codename/index.js"; // the server's own Codename filter (PUT /api/username), so the form says "not allowed" before it asks
 
 /* ═════════════════════════════ CONSTANTS ═════════════════════════════ */
 export const CONTACT_EMAIL = "shadoku.game@proton.me";
@@ -392,12 +394,14 @@ function AuthProvider({ children, onSignIn, onCheckUsername, onUsernameChange, o
 
   const checkUsername = useCallback(async (name) => {
     if (!USERNAME_RE.test(name)) return { ok: false, reason: "format" };
+    const issue = codenameIssue(name); // "blocked" | "reserved" | null
+    if (issue) return { ok: false, reason: issue };
     if (user?.username && user.username.toLowerCase() === name.toLowerCase()) return { ok: true };
     if (typeof onCheckUsername === "function") {
       const r = await onCheckUsername(name);
       if (r !== undefined) { // undefined: no backend (or a demo session) to ask, so the local check below decides
         const ok = r === true || r?.ok === true || r?.available === true;
-        return ok ? { ok: true } : { ok: false, reason: "taken" };
+        return ok ? { ok: true } : { ok: false, reason: ["format", "blocked", "reserved"].includes(r?.reason) ? r.reason : "taken" };
       }
     }
     return isTakenLocal(name) ? { ok: false, reason: "taken" } : { ok: true };
@@ -642,7 +646,7 @@ const Caret = () => (
 /* ═════════════════════════ MODAL ═════════════════════════ */
 export function Modal({ title, onClose, children, wide }) {
   const { t } = useLang();
-  const ref = useRef(null);
+  const ref = useDialogFocus();
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {
@@ -651,7 +655,6 @@ export function Modal({ title, onClose, children, wide }) {
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    if (!ref.current?.contains(document.activeElement)) ref.current?.focus();
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
   }, []);
   const id = useMemo(() => `shm-${Math.random().toString(36).slice(2, 8)}`, []);
@@ -811,8 +814,8 @@ function CodenameModal({ onClose }) {
   };
   const badge = {
     ok: ["ok", t("codename.ok")], taken: ["bad", t("codename.taken")],
-    format: ["bad", t("codename.format")], checking: ["idle", t("codename.checking")],
-  }[status];
+    format: ["bad", t("codename.format")], blocked: ["bad", t("codename.blocked")], reserved: ["bad", t("codename.reserved")], checking: ["idle", t("codename.checking")],
+  }[status] || ["bad", t("codename.taken")];
 
   return (
     <Modal title={t("codename.title")} onClose={onClose}>
@@ -824,7 +827,7 @@ function CodenameModal({ onClose }) {
             id="sh-codename-input" className="sh-input" value={name} maxLength={20} autoFocus
             autoComplete="off" autoCapitalize="off" spellCheck={false}
             onChange={(e) => setName(e.target.value.replace(/\s/g, ""))}
-            aria-invalid={status === "taken" || status === "format"}
+            aria-invalid={status !== "ok" && status !== "checking"}
           />
           <button type="button" className="sh-btn ghost" onClick={() => setName(randomAlias())}>🎲 {t("codename.reroll")}</button>
         </div>
@@ -958,7 +961,7 @@ export function SiteMenu({ current = "", onNav }) {
 }
 
 /** The social pages of the footer, in order. The labels are brand names (not translated); the mail icon is labelled with the address. */
-const SOCIALS = [
+export const SOCIALS = [
   { key: "mail", label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, d: "M3 5h18v14H3z M3.5 5.5l8.5 7 8.5-7 M3.5 18.5l6-6.5 M20.5 18.5l-6-6.5", line: true },
   { key: "instagram", label: "Instagram", href: "https://www.instagram.com/shadoku.game/", d: "M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3z M12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8z M17.2 5.8a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z", line: true },
   { key: "facebook", label: "Facebook", href: "https://www.facebook.com/shadoku.game", d: "M13.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5C16.5 3.4 15.6 3.3 14.6 3.3c-2.6 0-4.3 1.6-4.3 4.4v2.1H7.6V13h2.7v8z" },
@@ -1555,7 +1558,7 @@ svg{direction:ltr}
 .sh-userpill{position:relative}.sh-userchip svg{color:var(--sh-muted);flex:none}
 .sh-usermenu{top:calc(100% + 8px);right:0;min-width:200px}.sh-usermenu .sh-menu-h{margin-top:0;border-top:0}
 .sh-select-wrap{position:relative;display:flex;align-items:center;color:var(--sh-cream)}
-.sh-select{appearance:none;-webkit-appearance:none;background:#1c1c25;color:var(--sh-cream);border:1px solid #34344a;border-radius:10px;padding:8px 30px;padding-inline:34px 30px;font:600 14px 'Barlow',sans-serif;cursor:pointer;max-width:150px;min-height:38px}
+.sh-select{appearance:none;-webkit-appearance:none;background:#1c1c25;color:var(--sh-cream);border:1px solid #34344a;border-radius:10px;padding:8px 30px;padding-inline:34px 30px;font:600 16px 'Barlow',sans-serif;cursor:pointer;max-width:150px;min-height:38px}
 .sh-select:hover{border-color:var(--sh-brass)}.sh-select option{background:#1c1c25;color:var(--sh-cream)}
 .sh-select-ico,.sh-select-caret{position:absolute;pointer-events:none;display:flex;color:var(--sh-muted)}
 .sh-select-ico{inset-inline-start:11px}.sh-select-caret{inset-inline-end:10px}
@@ -1568,6 +1571,7 @@ svg{direction:ltr}
 .sh-userchip:hover{border-color:var(--sh-brass)}.sh-userchip-name{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sh-avatar{box-sizing:border-box;height:32px;width:auto;aspect-ratio:112/142;display:inline-flex;flex-direction:column;align-items:center;flex:none;background:#f5f0e6;border:1px solid #d8cfb8;border-radius:2px;box-shadow:1px 2px 3px rgba(0,0,0,.45);transform:rotate(-3deg)}
 .sh-avatar.adow{background:#2a2a33;border-color:#3b3b47}
+.sh-avatar .avk-pin{display:none}.sh-pinfo .sh-avatar .avk-pin{display:inline}
 .sh-avatar-round{box-sizing:border-box;width:28px;height:28px;border-radius:50%;display:inline-block;flex:none;overflow:hidden;object-fit:cover;background:#171a26}.sh-avatar-round svg{display:block;width:100%;height:100%}
 .sh-avatar-pic{display:block;width:86%;aspect-ratio:1;margin-top:7%;overflow:hidden;background:#171a26;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.sh-avatar-pic svg,.sh-avatar-pic img{display:block;width:100%;height:100%;object-fit:cover}
 .sh-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--sh-line);background:var(--sh-panel);color:var(--sh-brass);font:700 17px 'Special Elite',monospace;cursor:pointer}
@@ -1596,7 +1600,7 @@ svg{direction:ltr}
 .sh-pol svg{display:block;width:100%;height:auto}
 .sh-monitor{margin:0;background:#0b0b10;border:6px solid #2a2a36;border-radius:14px;padding:8px 8px 10px;transform:rotate(var(--rot,0deg));box-shadow:0 0 0 2px #0a0a0f,0 30px 60px rgba(0,0,0,.6),inset 0 0 40px rgba(217,155,38,.08);position:relative}
 .sh-monitor-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sh-brass);padding:2px 6px 8px}
-.sh-rec{display:inline-flex;align-items:center;gap:6px;color:var(--sh-crimson)}.sh-rec i{width:8px;height:8px;border-radius:50%;background:var(--sh-crimson);animation:shBlink 1.4s steps(2) infinite}
+.sh-rec{display:inline-flex;align-items:center;gap:6px;color:#e0504d}.sh-rec i{width:8px;height:8px;border-radius:50%;background:var(--sh-crimson);animation:shBlink 1.4s steps(2) infinite}
 .sh-monitor-screen{position:relative;border-radius:6px;overflow:hidden;background:#0f0f14}
 .sh-monitor-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.16) 2px 3px);mix-blend-mode:multiply}
 .sh-shot{display:block;width:100%;height:auto}
@@ -1653,10 +1657,14 @@ svg{direction:ltr}
 .sh-env:hover:not(.opening) .sh-env-lift,.sh-env:focus-visible .sh-env-lift{transform:translateY(-10px);filter:drop-shadow(0 28px 24px rgba(0,0,0,.55))}
 .sh-env-stage{position:relative;width:100%;aspect-ratio:480/420}
 .sh-env.opening:not(.ready) .sh-env-stage{perspective:1200px} /* 3D only while the flap swings: under a perspective Chrome draws the seal, the Polaroid and their shadows at a lower resolution (blurry); shut or fully open, the flap looks the same flat */
-/* the landing page's envelope while its contract is not fulfilled: a slow brass glow behind the usual shadow */
+/* the landing page's envelope while its contract is not fulfilled: a slow brass glow behind the usual shadow. Split in two on purpose: the near glow and the shadow are drop-shadow filters on the lift, the wide outer glow is a box-shadow on a pseudo-element behind it. All three as one filter chain (blur radii 18+26+70) made a layer too big for WebKit at 3x pixel ratio (iPhone) and it drew nothing, the envelope included (SITE-04); 18+26 draws everywhere. */
+.sh-env.glow{isolation:isolate}
+.sh-env.glow::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:36%;bottom:0;border-radius:6px;pointer-events:none;box-shadow:0 0 80px 10px rgba(240,170,50,.75);animation:shEnvGlowOuter 2.4s ease-in-out infinite;transition:transform .25s ease}
+.sh-env.glow:hover:not(.opening)::before,.sh-env.glow:focus-visible::before{transform:translateY(-10px)}
 .sh-env.glow .sh-env-lift{animation:shEnvGlow 2.4s ease-in-out infinite}
-@keyframes shEnvGlow{0%,100%{filter:drop-shadow(0 18px 18px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(240,185,74,.55)) drop-shadow(0 0 38px rgba(217,155,38,.4))}50%{filter:drop-shadow(0 18px 18px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,205,96,.95)) drop-shadow(0 0 70px rgba(240,170,50,.75))}}
-@media (prefers-reduced-motion:reduce){.sh-env.glow .sh-env-lift{animation:none;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,205,96,.8)) drop-shadow(0 0 56px rgba(240,170,50,.6))}}
+@keyframes shEnvGlow{0%,100%{filter:drop-shadow(0 18px 18px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(240,185,74,.55))}50%{filter:drop-shadow(0 18px 18px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,205,96,.95))}}
+@keyframes shEnvGlowOuter{0%,100%{box-shadow:0 0 44px 4px rgba(217,155,38,.4)}50%{box-shadow:0 0 80px 10px rgba(240,170,50,.75)}}
+@media (prefers-reduced-motion:reduce){.sh-env.glow .sh-env-lift{animation:none;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,205,96,.8))}.sh-env.glow::before{animation:none;box-shadow:0 0 64px 8px rgba(240,170,50,.6)}}
 .sh-layer{position:absolute;inset:0;pointer-events:none}.sh-layer svg,.sh-flap-face svg{width:100%;height:100%;display:block;overflow:visible}
 .sh-layer-back{z-index:0}.sh-layer-front{z-index:3}
 .sh-card{position:absolute;z-index:2;left:12.5%;top:39.3%;width:75%;height:50%;pointer-events:none;background:var(--sh-cream);border:.6cqw solid #bda677;border-radius:.8cqw;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45)}
@@ -1686,6 +1694,8 @@ svg{direction:ltr}
 .sh-flap{position:absolute;inset:0;z-index:4;pointer-events:none;transform-origin:50% 35.714%;transform-style:preserve-3d}
 .sh-flap-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .sh-flap-in{transform-origin:50% 35.714%;transform:rotateX(180deg)}
+/* backface-visibility alone is not enough in every WebKit build (Playwright's drew the flap's inside, dark, over the shut envelope): hide the face that must not show, shut or open; only the swing relies on the backface */
+.sh-env:not(.opening):not(.pre):not(.ready) .sh-flap-in,.sh-env.ready .sh-flap-face:not(.sh-flap-in),.sh-env.pre .sh-flap-face:not(.sh-flap-in){visibility:hidden}
 .sh-seal{position:absolute;z-index:5;left:50%;top:71.43%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transition:filter .25s;--sh-glow-a:rgba(217,155,38,.95);--sh-glow-b:rgba(200,62,59,.8)}
 .sh-env.tone-obsidian .sh-seal{--sh-glow-a:rgba(240,242,248,.95);--sh-glow-b:rgba(150,160,190,.75)}
 .sh-env:hover:not(.opening) .sh-seal,.sh-env:focus-visible .sh-seal{filter:drop-shadow(0 0 12px var(--sh-glow-a)) drop-shadow(0 0 26px var(--sh-glow-b));animation:shGlow 1.4s ease-in-out infinite} /* the glow pulses, the wax stays opaque */
@@ -1737,7 +1747,7 @@ svg{direction:ltr}
 @media (max-width:420px){.sh-social{column-gap:8px}} /* six icons stay on one row on a 360px phone */
 
 /* modal */
-.sh-backdrop{position:fixed;inset:0;z-index:100;background:rgba(6,6,9,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;color:var(--sh-cream)}
+.sh-backdrop{position:fixed;inset:0;z-index:100;background:rgba(6,6,9,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));color:var(--sh-cream)}
 .sh-modal{width:min(460px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#1c1c25;border:1px solid #34344a;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7);outline:none}
 .sh-modal.wide{width:min(720px,100%)}
 .sh-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--sh-line)}
@@ -1760,6 +1770,8 @@ svg{direction:ltr}
   .sh-tape{width:72px;margin-left:-36px}
 }
 @media (max-width:640px){.sh-hide-m{display:none!important}}
+/* SITE-02: on a phone the header's controls shrink (ellipsis) instead of pushing the menu button off the right edge, in every language */
+@media (max-width:480px){.sh-header-r,.sh-controls{min-width:0}.sh-header .sh-select-wrap{min-width:0;flex:0 4 auto}.sh-header .sh-select{min-width:0;width:100%;max-width:150px;text-overflow:ellipsis}.sh-header .sh-btn{min-width:0;max-width:40vw;overflow:hidden;text-overflow:ellipsis;padding-inline:12px}.sh-header .sh-burger{flex:none}}
 @media (max-width:420px){.sh-header .sh-btn.ghost.sm{display:none}.sh-header{gap:6px;padding-inline:10px}.sh-header-r{gap:6px}.sh-header .sh-logo img{max-width:30vw}.sh-header .sh-select{max-width:108px;padding-inline:10px 20px}.sh-header .sh-select-ico{display:none}.sh-header .sh-select-caret{inset-inline-end:7px}.sh-logo img{max-width:34vw}.sh-controls{gap:6px}}
 @media (max-width:380px){.sh-header{gap:4px;padding-inline:8px}.sh-header-r,.sh-controls{gap:4px}.sh-header .sh-logo img{max-width:25vw}.sh-header .sh-select{max-width:92px;padding-inline:8px 18px}.sh-burger{width:38px}}
 @media (prefers-reduced-motion:reduce){

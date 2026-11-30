@@ -24,12 +24,14 @@
  * Until migration 0008 is applied every function here answers 503 "schema".
  */
 import { pushTo } from "./push.js";
-import { getRecord } from "../auth.js";
+import { codenameOwner, getRecord } from "../auth.js";
+import { areFriends, socialReady } from "./friends.js";
 import { db } from "../db.js";
 import { newOp, wrote } from "./ledger.js";
 import { flag } from "./context.js";
-import { parseConfig } from "./economy.js";
-import { DUEL, mayMeet, kFor, eloDelta, place, fold, correctCount, isSolved, cellOf, botFromWalk, botFromRecording, botFinishes } from "./duel_rules.js";
+import { dayKey, parseConfig } from "./economy.js";
+import { ON, prepareUnlocks, unlockStatements } from "./achievements.js";
+import { DUEL, mayMeet, kFor, eloDelta, place, fold, correctCount, isSolved, cellOf, botFromWalk, botFromRecording, botFromGhost, ghostSkillFor, botFinishes } from "./duel_rules.js";
 
 const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SEATS = ["a", "b"];
@@ -48,6 +50,14 @@ async function ready(d) {
   const row = await d.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'duel_invites'").first(); // the migration's last table
   seen = !!row && row.n === 1;
   return seen;
+}
+/** True once migration 0014 (the ghost runs) is applied; until then a bot match falls back to the walkthrough. */
+let ghostsSeen = false;
+async function ghostsReady(d) {
+  if (ghostsSeen) return true;
+  const row = await d.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'duel_ghosts'").first();
+  ghostsSeen = !!row && row.n === 1;
+  return ghostsSeen;
 }
 /** What every duel call starts with → an error answer, or null. */
 async function refused(ctx) {
@@ -161,6 +171,8 @@ function endStatements(ctx, S, cur, end) {
          best_rating = MAX(best_rating, rating + ?), updated = ? WHERE account_id = ? AND ${MG.sql}`,
     ).bind(DUEL.minRating, delta[seat], won, score[seat] === 0 ? 1 : 0, score[seat] === 0.5 ? 1 : 0, won, won, delta[seat], end.at, m[seat], ...MG.binds));
   }
+  // the 1v1 achievements of both players (DEAD-02), read after their ratings moved, on the match's end (run() awaited prepareUnlocks)
+  for (const seat of humans(m)) out.push(...unlockStatements({ ...ctx, id: m[seat] }, ON.duel, { op: newOp(), day: dayKey(end.at), guard: MG }));
   return out;
 }
 
@@ -208,6 +220,7 @@ function advance(ctx, S, seat = null) {
  */
 async function run(ctx, { matchId = null, action = null, absence = true } = {}) {
   let S = null, pending = action;
+  await prepareUnlocks(ctx); // a ranked match that ends here unlocks the 1v1 achievements in its own batch (endStatements)
   for (let turn = 0; turn < 10; turn++) {
     S = await load(ctx, matchId);
     const seat = S.match ? seatOf(S.match, ctx.id) : null;
@@ -252,7 +265,7 @@ async function view(ctx, S, { have = 0, queueEnded = null } = {}) {
   out.state = m.state === "live" ? "match" : "done";
   out.match = {
     id: m.id, kind: m.kind, you: seat,
-    opponent: { bot: m.b === null, name: m[`${other}_name`], avatar: avatar(m[`${other}_avatar`]), rating: m[`${other}_rating`] },
+    opponent: { bot: m.b === null, ghost: m.b === null, name: m[`${other}_name`], avatar: avatar(m[`${other}_avatar`]), rating: m[`${other}_rating`] },
     board: m.board, wins: { you: m[`${seat}_wins`], them: m[`${other}_wins`] }, seq: m[`${seat}_seq`],
     boards: S.boards.map((b) => ({
       n: b.n, size: (S.pool.get(b.board_id) || {}).size || DUEL.sizes[b.n - 1], startsAt: b.starts_at, deadline: b.deadline, endedAt: b.ended_at, winner: mine(b.winner), how: b.how,
@@ -306,15 +319,21 @@ async function createMatch(ctx, { a, b = null, invite = null }) {
   const mid = crypto.randomUUID(), op = newOp();
   let bot = null;
   if (!b) {
-    const recs = await d.batch(boards.map((p) => d.prepare(
-      `SELECT track, ms FROM duel_recordings WHERE board_id = ? AND ranked = 1 AND solved = 1 AND account_id <> ? AND rating BETWEEN ? AND ? AND ms >= ?
-       ORDER BY ABS(rating - ?), RANDOM() LIMIT 1`,
-    ).bind(p.id, a.id, lo, hi, ((cfg.min_solve_seconds || {})[p.size] || 0) * 1000, ra.rating)));
+    // per board: a real player's recording near the rating, else the ghost run of the player's style, else the walkthrough
+    const floorOf = (p) => ((cfg.min_solve_seconds || {})[p.size] || 0) * 1000, ghosts = await ghostsReady(d), skill = ghostSkillFor(ra.rating);
+    const recs = await d.batch([
+      ...boards.map((p) => d.prepare(
+        `SELECT track, ms FROM duel_recordings WHERE board_id = ? AND ranked = 1 AND solved = 1 AND account_id <> ? AND rating BETWEEN ? AND ? AND ms >= ?
+         ORDER BY ABS(rating - ?), RANDOM() LIMIT 1`,
+      ).bind(p.id, a.id, lo, hi, floorOf(p), ra.rating)),
+      ...(ghosts ? boards.map((p) => d.prepare("SELECT track FROM duel_ghosts WHERE board_id = ? AND skill = ?").bind(p.id, skill)) : []),
+    ]);
     bot = boards.map((p, i) => {
       const rec = recs[i].results[0], track = rec ? parse(rec.track, null) : null;
-      return Array.isArray(track) && track.length
-        ? botFromRecording({ ms: rec.ms, track })
-        : botFromWalk({ walk: parse(p.walk, []), solution: parse(p.solution, { sg: {}, hid: {} }), size: p.size, rating: ra.rating, seed: `${mid}:${i + 1}` });
+      if (Array.isArray(track) && track.length) return botFromRecording({ ms: rec.ms, track });
+      const ghost = ghosts ? recs[boards.length + i].results[0] : null, run = ghost ? parse(ghost.track, null) : null;
+      if (Array.isArray(run) && run.length) return botFromGhost({ track: run }, ra.rating, { floorMs: floorOf(p) });
+      return botFromWalk({ walk: parse(p.walk, []), solution: parse(p.solution, { sg: {}, hid: {} }), size: p.size, rating: ra.rating, seed: `${mid}:${i + 1}` });
     });
   }
   const [na, nb] = await Promise.all([getRecord(env, a.id), b ? getRecord(env, b.id) : null]);
@@ -531,22 +550,29 @@ const inviteOut = (i, id, now, waiting) => ({
 });
 
 /**
- * POST /api/app/duel/invites { to } → { ok, invite, duplicate? }. The caller invites the account `to` to a friendly match
- * (unranked: nothing counts). The invitation is what the invited player's Inbox shows; it stays open for a day. One open
- * invitation per pair and direction: a second one answers the first with duplicate: true.
- * WHO MAY BE INVITED: any signed-in account that is not banned, for now. The friends list is not built (Social phase): when
- * it is, this is the place that must also ask for an accepted friendship and no block. Until then an account id is nothing
- * the app can look up, so nobody can invite a stranger from the app.
- * 400 format | 400 self | 404 no_account.
+ * POST /api/app/duel/invites { codename } (or { to: <account id> }, the older form) → { ok, invite, duplicate? }. The caller
+ * invites a friend to a friendly match (unranked: nothing counts). The invitation is what the invited player's Inbox shows
+ * (inbox.js, kind duel_invite); it stays open for a day. One open invitation per pair and direction: a second one answers the
+ * first with duplicate: true.
+ * WHO MAY BE INVITED: a friend (an accepted friendship, friends.js) once migration 0017 is applied; before it, any signed-in
+ * account that is not banned, as before.
+ * 400 format | 400 self | 403 not_friend | 404 no_account.
  */
 export async function createInvite(ctx, body) {
   const no = await refused(ctx);
   if (no) return no;
-  const { d, env, id, now } = ctx, to = body.to;
+  const { d, env, id, now } = ctx;
+  let to = body.to;
+  if (body.codename !== undefined) {
+    if (typeof body.codename !== "string" || !/^[A-Za-z0-9_]{3,20}$/.test(body.codename)) return answer(400, { error: "format" });
+    to = await codenameOwner(env, body.codename);
+    if (!to) return answer(404, { error: "no_account" });
+  }
   if (typeof to !== "string" || !/^[a-z]{2,20}:[\x21-\x7e]{1,200}$/.test(to)) return answer(400, { error: "format" });
   if (to === id) return answer(400, { error: "self" });
   const them = await d.prepare("SELECT kind, banned, merged_into FROM accounts WHERE id = ?").bind(to).first();
   if (!them || them.kind !== "full" || them.banned || them.merged_into) return answer(404, { error: "no_account" });
+  if ((await socialReady(d)) && !(await areFriends(d, id, to))) return answer(403, { error: "not_friend" }); // friends only, once migration 0017 is there
   const [me, you] = await Promise.all([getRecord(env, id), getRecord(env, to)]);
   const iid = crypto.randomUUID();
   const res = await d.batch([
@@ -644,4 +670,16 @@ export async function sweepDuels(env, { now = Date.now(), limit = 20, dry = fals
     if (S.match && S.match.state === "done") closed++;
   }
   return { due: due.length, closed };
+}
+
+/** One account's place on the 1v1 ladder, for a friend's card (friends.js) → { rank, rating, played, wins, losses, draws, of } | null. */
+export async function duelStanding(d, id) {
+  if (!(await ready(d))) return null;
+  const order = "ORDER BY r.rating DESC, r.wins DESC, r.updated ASC, r.account_id ASC";
+  const res = await d.batch([
+    d.prepare(`SELECT * FROM (SELECT r.account_id, r.rating, r.played, r.wins, r.losses, r.draws, ROW_NUMBER() OVER (${order}) AS rank FROM duel_ratings r WHERE r.played > 0) WHERE account_id = ?`).bind(id),
+    d.prepare("SELECT COUNT(*) AS n FROM duel_ratings WHERE played > 0"),
+  ]);
+  const r = res[0].results[0];
+  return r ? { rank: r.rank, rating: r.rating, played: r.played, wins: r.wins, losses: r.losses, draws: r.draws, of: res[1].results[0].n } : null;
 }

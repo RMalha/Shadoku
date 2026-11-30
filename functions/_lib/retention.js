@@ -2,6 +2,8 @@
  * How long things are kept (the privacy policy states the same periods: src/locales/en.json ui.legal.*, architecture 4.12).
  *
  *   an account and everything saved for it   as long as the account is used; deleted when it was not seen for 12 months
+ *     (its friends and friend requests, the hideout stars it gave and got, its Inbox notices and marks: migration 0017, all erased
+ *     with it by app/context.js ERASED / ERASED_ELSEWHERE; an Inbox keeps its newest 100 notices, inbox.js NOTICES_KEPT)
  *   client error reports (`errors`)          30 days
  *   signed-out phones (revoked `devices`)    30 days
  *   rewarded-ad tickets (`ad_tickets`)       30 days

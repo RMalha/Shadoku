@@ -17,8 +17,13 @@
  * [tiers] }), labels the site's locale lacks (`label(k, vars)` → string or undefined, k as in "title" / "tab.x" / "row.x"), a tap on
  * a locked option (`onLocked(key, v)`) and a node under the buttons (`note`). Kept from before: `fix`, `encode`, `decode`, `Figure`,
  * `owned`, `rows`, `options(key, list, L)`, `item(key, v, L)`, `change(L, key, v)`, `crop` (see the code).
+ *
+ * `ext.caption` (the app, 2026-11-29): a name written on the Polaroid's white strip (the player's Codename).
+ * `ext.single` (the app, 2026-11-26): the maker on ONE screen. One Polaroid (the look being made; no S. H. Adow / photo choice: the
+ * player makes a face), then one part at a time: the parts as one line of chips, the part's options as ONE line that scrolls
+ * sideways (a carousel), the colours that go with it under that, and Save under those. The website's layout is unchanged.
  */
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLang, useAuth, AvatarArt, AVATAR_CROP } from "./ShadokuHome.jsx";
 import {
   deriveLook, TOKEN_ZOOM, TOKEN_CY, TOKEN_SW, HAIR_META, hairList, hatList, genderOk, clothingOk,
@@ -26,7 +31,7 @@ import {
   EYES, BROWS, MOUTHS, BEARDS, TIES, TIE_GENDER, GLASSES, CLOTHING,
 } from "./ShadokuArt.jsx";
 import { AvatarFigure } from "./AvatarFigure.jsx";
-import { encodeLook, decodeLook, fixAvatarLook, avatarHatFits, avatarGlassesOptions, startingAvatarLook, isCos } from "./avatarLook.js";
+import { encodeLook, decodeLook, fixAvatarLook, avatarHatFits, avatarGlassesOptions, startingAvatarLook, isCos, hoodUp, OVER_EYES } from "./avatarLook.js";
 import { COSMETICS, TIER_NAMES, TIER_SLOTS, cosmeticAt, hasVariants, wornCosmetics } from "./avatarCosmetics.js";
 
 const idx = (list) => list.map((_, i) => i);
@@ -49,7 +54,7 @@ const TABS = {
     ["facialHair", "thumb", (L) => (L.gender === "m" ? BEARDS : [])],
   ],
   hat: [
-    ["hat", "thumb", (L) => ["none", ...hatList(L.gender).filter((h) => avatarHatFits(h, L.hairStyle))]], // only hats the hair fits under
+    ["hat", "thumb", (L) => (hoodUp(L) ? [] : ["none", ...hatList(L.gender).filter((h) => avatarHatFits(h, L.hairStyle))])], // only hats the hair fits under; none under a hood
     ["hatC", "swatch", (L) => (L.hat === "none" ? [] : idx(HAT_COLORS)), (v) => HAT_COLORS[v]],
   ],
   glasses: [
@@ -77,12 +82,25 @@ const CROP = { hairStyle: [1.05, 132], hat: [1.05, 128], clothing: [1, 168], tie
 const TINT_OF = { hatC: "hat", cloth: "clothing", frameC: "glassesStyle" };
 const RARITY_ORDER = ["common", "rare", "epic", "legendary", "unique"];
 
+/** The name on a Polaroid's white strip (ext.caption: the app writes the player's Codename there; the author, 2026-11-29). SVG text, so it
+ *  grows with the Polaroid whatever its size; a long name is set smaller to stay on the strip. */
+function PolaroidName({ name }) {
+  const text = String(name), size = Math.min(11, 96 / (Math.max(1, [...text].length) * 0.62));
+  return <svg className="sh-avm-cap" viewBox="0 0 112 30" focusable="false"><text x="56" y="15" textAnchor="middle" dominantBaseline="central" fontSize={size.toFixed(2)}>{text}</text></svg>;
+}
+
+/** The one-screen maker (ext.single): a part is one row of pictures; each colour row sits under the part it colours (the accent colours the
+ *  neckwear, or the T-shirt under an overall). */
+const COLOUR_OF = { skin: "gender", hairColor: "hairStyle", hatC: "hat", frameC: "glassesStyle", cloth: "clothing", back: "bgArt" };
+const colourHome = (key, L) => (key === "accent" ? (L.clothing === "overall" ? "clothing" : "tie") : COLOUR_OF[key]);
+
 /** The look with one field changed, kept consistent (hair length follows the style, glasses follow their style). */
 function withField(L, key, v, ext = null) {
   let o = { ...L, [key]: v };
   if (key === "hairStyle") o.hairLength = v === "bald" ? "bald" : (HAIR_META[v] || [])[1] || "short";
   if (key === "hairStyle" && v !== "bald" && (!o.hairColor || o.hairColor === "none")) o.hairColor = "brown";
   if (key === "glassesStyle") o.glasses = v !== "none";
+  if (key === "glassesStyle" && v !== "none" && OVER_EYES.has(o.acc)) o.acc = "none"; // glasses take a monocle's, patch's or mask's place (and fix does the reverse)
   if (key === "back") o.bgArt = "none"; // a colour replaces the scene
   if (ext && ext.change) o = ext.change(o, key, v);
   return ((ext && ext.fix) || fixAvatarLook)(o); // a hair the hat does not fit takes the hat off
@@ -95,11 +113,13 @@ function randomLook(owned = [], fix = null) {
   return fix ? fix(o) : o;
 }
 
-function Portrait({ look, crop, Figure = AvatarFigure }) {
+/** `pin`: draw the badge pinned on the chest (src/badgePin.js); the small option pictures leave it out. `spill`: the Polaroid (the look
+ *  being made): necklaces and the like hang out of the photo onto its frame (AvatarFigure.jsx SPILL; the svg lets them overflow). */
+function Portrait({ look, crop, Figure = AvatarFigure, pin = true, spill = false }) {
   const [zoom, cy] = crop || [TOKEN_ZOOM, TOKEN_CY];
   return (
-    <svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true" focusable="false">
-      <rect width="96" height="96" fill={look.back} /><Figure look={look} zoom={zoom} cy={cy} sw={TOKEN_SW} />
+    <svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true" focusable="false" className={spill ? "sh-avm-spill" : undefined}>
+      <rect width="96" height="96" fill={look.back} /><Figure look={look} zoom={zoom} cy={cy} sw={TOKEN_SW} pin={pin} {...(spill ? { spill: true } : {})} />
     </svg>
   );
 }
@@ -136,10 +156,17 @@ export function AvatarMaker({ ext = null } = {}) {
   const lab = (k, vars) => (ext && ext.label && ext.label(k, vars)) || t(`avatar.${k}`, vars);
   const tabs = ext && ext.rows ? { ...TABS, ...Object.fromEntries(Object.entries(ext.rows).map(([k, rows]) => [k, [...(TABS[k] || []), ...rows]])) } : TABS;
   const saved = (user && user.avatar) || "";
-  const savedMode = saved === "photo" ? "photo" : saved.startsWith("L:") ? "custom" : "adow";
+  const single = !!(ext && ext.single);
+  const savedMode = single ? "custom" : saved === "photo" ? "photo" : saved.startsWith("L:") || (ext && ext.noAdow) ? "custom" : "adow"; // ext.noAdow (the app's character creation): the player makes a face, S. H. Adow is not offered
   const [mode, setMode] = useState(savedMode);
   const [look, setLook] = useState(() => decode(saved) || firstLook(user && user.username, owned, extFix));
   const [tab, setTab] = useState("face");
+  const [part, setPart] = useState("gender"); // ext.single: the part whose options are in the line
+  const line = useRef(null);
+  useEffect(() => { // the option worn now is brought into the line's view when its part opens
+    const el = line.current && line.current.querySelector(".on");
+    if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) { /* an old browser: it stays where it is */ } }
+  }, [part]);
   const [status, setStatus] = useState(null); // "saving" | "saved" | "error"
   const [note, setNote] = useState(""); // why a locked option is locked
   const L = useMemo(() => fix(look), [look, fix]);
@@ -154,7 +181,7 @@ export function AvatarMaker({ ext = null } = {}) {
   const lockText = (c) => (c.source === "ach"
     ? t("avatar.lock.ach", { name: nameOf(c), ach: t(`avatar.ach.${c.ach}`) })
     : t(c.source === "daily" ? "avatar.lock.daily" : "avatar.lock.card", { name: nameOf(c), rarity: rarity(c) }));
-  const cosmeticsFor = (slot) => COSMETICS.filter((c) => c.field === slot && (slot !== "hat" || avatarHatFits(c.value, L.hairStyle)))
+  const cosmeticsFor = (slot) => COSMETICS.filter((c) => c.field === slot && (slot !== "hat" || (avatarHatFits(c.value, L.hairStyle) && !hoodUp(L))))
     .sort((a, b) => (has(b) - has(a)) || RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity)).map((c) => c.value);
   const addCos = (key, list) => {
     if (TINT_OF[key]) return isCos(TINT_OF[key], L[TINT_OF[key]]) ? [] : list;
@@ -192,8 +219,8 @@ export function AvatarMaker({ ext = null } = {}) {
     setStatus((await setAvatar(choice)) ? "saved" : "error");
   };
   const modes = [
-    ["adow", t("avatar.adow"), <AvatarArt key="a" code="" />],
-    ["custom", t("avatar.custom"), <Portrait key="c" look={L} crop={AVATAR_CROP} Figure={Figure} />],
+    ...(ext && ext.noAdow ? [] : [["adow", t("avatar.adow"), <AvatarArt key="a" code="" />]]),
+    ["custom", t("avatar.custom"), <Portrait key="c" look={L} crop={AVATAR_CROP} Figure={Figure} pin={false} />],
     ...(user.avatarUrl ? [["photo", t("avatar.photo"), <img key="p" src={user.avatarUrl} alt="" referrerPolicy="no-referrer" />]] : []),
   ];
   /** The Variant row under a worn cosmetic held in more than one tier. */
@@ -212,6 +239,70 @@ export function AvatarMaker({ ext = null } = {}) {
       </div>
     );
   };
+  /** The options a row offers for the look now (none: the row is not shown). */
+  const optsOf = ([key, , optionsOf]) => { const own = addCos(key, optionsOf(L, owned)); return ext && ext.options ? ext.options(key, own, L) : own; };
+  /** The buttons of a row's options. */
+  const optButtons = ([key, kind, , colorOf], opts) => opts.map((v, i) => {
+    const on = L[key] === v;
+    const deco = decoOf(key, v);
+    const label = deco && deco.label ? deco.label : key === "gender" ? t(`avatar.gender.${v}`) : v === "none" ? t("avatar.none") : t(kind === "swatch" ? "avatar.colour" : "avatar.option", { n: i + 1 });
+    const tap = () => {
+      if (!(deco && deco.locked)) { pick(take(key, v)); return; }
+      setNote(label);
+      if (ext && ext.onLocked) ext.onLocked(key, v);
+    };
+    return kind === "swatch"
+      ? <button key={String(v)} type="button" className={`sh-avm-sw${on ? " on" : ""}`} style={{ background: colorOf(v) }} aria-pressed={on} aria-label={label} title={label} onClick={tap} />
+      : (
+        <button key={String(v)} type="button" className={`sh-avm-th${on ? " on" : ""}${deco && deco.cls ? ` ${deco.cls}` : ""}`} aria-pressed={on} aria-disabled={deco && deco.locked ? true : undefined} aria-label={label} title={label} onClick={tap}>
+          <Portrait look={key === "hairStyle" ? withField({ ...L, hat: "none" }, key, v, ext) : take(key, v)} crop={CROP[key] || (ext && ext.crop && ext.crop[key])} Figure={Figure} pin={false} />
+          {v === "none" && <span className="sh-avm-none" aria-hidden="true">∅</span>}
+          {deco && deco.badge}
+        </button>
+      );
+  });
+  const actions = (
+    <div className="sh-avm-actions">
+      <button type="button" className="sh-btn sm" disabled={!dirty || status === "saving"} onClick={save}>{t(status === "saving" ? "avatar.saving" : "avatar.save")}</button>
+      {dirty && status !== "saving" && <button type="button" className="sh-btn ghost sm" onClick={reset}>{t("avatar.reset")}</button>}
+      {status === "saved" && !dirty && <span className="sh-avm-ok" role="status">✓ {t("avatar.saved")}</span>}
+      {status === "error" && <span className="sh-err sm" role="alert">{t("avatar.error")}</span>}
+    </div>
+  );
+  if (single) {
+    const rows = Object.values(tabs).flat();
+    const parts = rows.filter((r) => r[1] === "thumb").map((r) => ({ row: r, opts: optsOf(r) })).filter((x) => x.opts.length > 0);
+    const cur = parts.find((x) => x.row[0] === part) || parts[0];
+    const key = cur.row[0];
+    const colours = rows.filter((r) => r[1] === "swatch" && colourHome(r[0], L) === key).map((r) => ({ row: r, opts: optsOf(r) })).filter((x) => x.opts.length > 0);
+    const variants = TIER_SLOTS.includes(key) ? variantRow(key) : null;
+    return (
+      <section className="sh-pcard sh-avm single" aria-labelledby="sh-avm-h">
+        <style data-shadoku="avatar">{AVATAR_CSS}</style>
+        <h2 id="sh-avm-h" className="sh-type">{lab("title")}</h2>
+        <p className="sh-muted sm sh-avm-lead">{lab("lead")}</p>
+        <div className="sh-avm-stage">
+          <span className="sh-avm-disc" aria-hidden="true"><Portrait look={L} crop={AVATAR_CROP} Figure={Figure} spill />{ext && ext.caption ? <PolaroidName name={ext.caption} /> : null}</span>
+          <button type="button" className="sh-avm-dice" onClick={() => pick(randomLook(owned, extFix))}>🎲 {t("avatar.random")}</button>
+        </div>
+        <div className="sh-avm-parts" role="tablist" aria-label={t("avatar.custom")}>
+          {parts.map(({ row: [k, , , , labelOf] }) => (
+            <button key={k} type="button" role="tab" aria-selected={k === key} className={k === key ? "on" : ""} onClick={() => { setNote(""); setPart(k); }}>{k === "bgArt" ? lab("tab.backdrop") : lab(`row.${labelOf ? labelOf(L) : k}`)}</button>
+          ))}
+        </div>
+        <div className="sh-avm-line sh-avm-opts thumb" role="tabpanel" aria-label={lab(`row.${key}`)} ref={line}>{optButtons(cur.row, cur.opts)}</div>
+        <div className="sh-avm-under">
+          {colours.map(({ row, opts }) => (
+            <div key={row[0]} className="sh-avm-line sh-avm-opts swatch" role="group" aria-label={lab(`row.${row[4] ? row[4](L) : row[0]}`)}>{optButtons(row, opts)}</div>
+          ))}
+          {variants}
+          {note && <p className="sh-avm-note" role="status">{note}</p>}
+        </div>
+        {actions}
+        {ext.note}
+      </section>
+    );
+  }
   return (
     <section className="sh-pcard sh-avm" aria-labelledby="sh-avm-h">
       <style data-shadoku="avatar">{AVATAR_CSS}</style>
@@ -228,7 +319,7 @@ export function AvatarMaker({ ext = null } = {}) {
       {mode === "custom" && (
         <div className="sh-avm-maker">
           {/* the look being made, large and in sight while the options scroll */}
-          <div className="sh-avm-big" aria-hidden="true"><span className="sh-avm-disc"><Portrait look={L} crop={AVATAR_CROP} Figure={Figure} /></span></div>
+          <div className="sh-avm-big" aria-hidden="true"><span className="sh-avm-disc"><Portrait look={L} crop={AVATAR_CROP} Figure={Figure} spill /></span></div>
           <div className="sh-avm-edit">
           <div className="sh-avm-tabs" role="tablist" aria-label={t("avatar.custom")}>
             {Object.keys(tabs).map((k) => (
@@ -237,35 +328,15 @@ export function AvatarMaker({ ext = null } = {}) {
             <button type="button" className="sh-avm-dice" onClick={() => pick(randomLook(owned, extFix))}>🎲 {t("avatar.random")}</button>
           </div>
           <div className="sh-avm-rows" role="tabpanel">
-            {(tabs[tab] || []).flatMap(([key, kind, optionsOf, colorOf, labelOf]) => {
-              const own = addCos(key, optionsOf(L, owned));
-              const opts = ext && ext.options ? ext.options(key, own, L) : own;
+            {(tabs[tab] || []).flatMap((row) => {
+              const [key, kind, , , labelOf] = row;
+              const opts = optsOf(row);
               const variants = TIER_SLOTS.includes(key) ? variantRow(key) : null;
               if (!opts.length) return [];
               return [(
                 <div key={key} className="sh-avm-row">
                   <span className="sh-avm-label">{lab(`row.${labelOf ? labelOf(L) : key}`)}</span>
-                  <div className={`sh-avm-opts ${kind}`}>
-                    {opts.map((v, i) => {
-                      const on = L[key] === v;
-                      const deco = decoOf(key, v);
-                      const label = deco && deco.label ? deco.label : key === "gender" ? t(`avatar.gender.${v}`) : v === "none" ? t("avatar.none") : t(kind === "swatch" ? "avatar.colour" : "avatar.option", { n: i + 1 });
-                      const tap = () => {
-                        if (!(deco && deco.locked)) { pick(take(key, v)); return; }
-                        setNote(label);
-                        if (ext && ext.onLocked) ext.onLocked(key, v);
-                      };
-                      return kind === "swatch"
-                        ? <button key={String(v)} type="button" className={`sh-avm-sw${on ? " on" : ""}`} style={{ background: colorOf(v) }} aria-pressed={on} aria-label={label} title={label} onClick={tap} />
-                        : (
-                          <button key={String(v)} type="button" className={`sh-avm-th${on ? " on" : ""}${deco && deco.cls ? ` ${deco.cls}` : ""}`} aria-pressed={on} aria-disabled={deco && deco.locked ? true : undefined} aria-label={label} title={label} onClick={tap}>
-                            <Portrait look={key === "hairStyle" ? withField({ ...L, hat: "none" }, key, v, ext) : take(key, v)} crop={CROP[key] || (ext && ext.crop && ext.crop[key])} Figure={Figure} />
-                            {v === "none" && <span className="sh-avm-none" aria-hidden="true">∅</span>}
-                            {deco && deco.badge}
-                          </button>
-                        );
-                    })}
-                  </div>
+                  <div className={`sh-avm-opts ${kind}`}>{optButtons(row, opts)}</div>
                 </div>
               ), ...(variants ? [variants] : [])];
             })}
@@ -273,12 +344,7 @@ export function AvatarMaker({ ext = null } = {}) {
           </div>
         </div>
       )}
-      <div className="sh-avm-actions">
-        <button type="button" className="sh-btn sm" disabled={!dirty || status === "saving"} onClick={save}>{t(status === "saving" ? "avatar.saving" : "avatar.save")}</button>
-        {dirty && status !== "saving" && <button type="button" className="sh-btn ghost sm" onClick={reset}>{t("avatar.reset")}</button>}
-        {status === "saved" && !dirty && <span className="sh-avm-ok" role="status">✓ {t("avatar.saved")}</span>}
-        {status === "error" && <span className="sh-err sm" role="alert">{t("avatar.error")}</span>}
-      </div>
+      {actions}
       <div className="sh-avm-notes" aria-live="polite">
         {note && <p className="sh-avm-note">{note}{!ext && <> {t("avatar.lock.app")}</>}</p>}
       </div>
@@ -295,6 +361,8 @@ const AVATAR_CSS = `
 .sh-avm-disc{box-sizing:border-box;height:150px;aspect-ratio:112/142;display:flex;flex-direction:column;align-items:center;background:#f5f0e6;border:1px solid #d8cfb8;border-radius:2px;box-shadow:1px 2px 4px rgba(0,0,0,.45);transform:rotate(-2deg)}
 .sh-avm-disc.adow{background:#2a2a33;border-color:#3b3b47}
 .sh-avm-disc svg,.sh-avm-disc img{display:block;width:86%;height:auto;aspect-ratio:1;margin-top:7%;object-fit:cover;background:#171a26}
+.sh-avm-disc svg.sh-avm-spill{overflow:visible}
+.sh-avm-disc svg.sh-avm-cap{flex:1 1 0;min-height:0;width:100%;aspect-ratio:auto;margin:0;background:none;overflow:visible;font-family:'Special Elite','Courier New',monospace;fill:#2b2116}
 .sh-avm-maker{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:24px;align-items:start;border-top:1px solid var(--sh-line);padding-top:16px;margin-top:4px}
 .sh-avm-big{position:sticky;top:16px;display:flex;justify-content:center;padding:8px 0}
 .sh-avm-big .sh-avm-disc{height:auto;width:100%;max-width:240px}
@@ -325,6 +393,21 @@ const AVATAR_CSS = `
 .sh-avm-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);font:500 13px/1.4 'Barlow',sans-serif;color:var(--sh-cream)}
 .sh-avm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
 .sh-avm-ok{color:var(--sh-green);font:600 14px 'Barlow',sans-serif}
+.sh-avm.single{display:flex;flex-direction:column;gap:10px;min-height:100%}
+.sh-avm.single .sh-avm-lead{margin:0}
+.sh-avm.single .sh-avm-stage{position:relative;flex:1 1 0;min-height:150px;display:flex;align-items:center;justify-content:center}
+.sh-avm.single .sh-avm-stage .sh-avm-disc{height:min(100%,300px);width:auto;max-width:100%}
+.sh-avm.single .sh-avm-dice{position:absolute;inset-inline-end:0;bottom:0;padding:8px 12px;border-radius:99px;border:1px solid var(--sh-line);background:rgba(20,20,28,.72);color:var(--sh-cream);font:600 13px 'Barlow',sans-serif;cursor:pointer}
+.sh-avm-parts,.sh-avm-line{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:-4px;padding:4px}
+.sh-avm-parts::-webkit-scrollbar,.sh-avm-line::-webkit-scrollbar{display:none}
+.sh-avm-parts>*,.sh-avm-line>*{flex:none;scroll-snap-align:center}
+.sh-avm-parts button{padding:6px 12px;border-radius:99px;border:1px solid var(--sh-line);background:transparent;color:var(--sh-cream);font:600 13px 'Barlow',sans-serif;white-space:nowrap;cursor:pointer}
+.sh-avm-parts button.on{background:var(--sh-brass);border-color:var(--sh-brass);color:#1a1408}
+.sh-avm.single .sh-avm-under{display:flex;flex-direction:column;gap:6px;min-height:50px}
+.sh-avm.single .sh-avm-row{margin:0;display:flex;align-items:center;gap:10px}
+.sh-avm.single .sh-avm-row .sh-avm-label{margin:0}
+.sh-avm.single .sh-avm-note{margin:0}
+.sh-avm.single .sh-avm-actions{margin:0}
 @media (max-width:720px){.sh-avm-maker{grid-template-columns:1fr;gap:12px}.sh-avm-big{position:static;padding:0}.sh-avm-big .sh-avm-disc{max-width:200px}}
 @media (max-width:480px){.sh-avm-mode{min-width:0;flex:1 1 0;padding:8px 6px}.sh-avm-disc{height:120px}.sh-avm-th{width:58px;height:58px}.sh-avm-big .sh-avm-disc{max-width:170px}}
 `;

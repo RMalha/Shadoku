@@ -60,7 +60,7 @@ export async function onSignOut() {
 
 export async function onCheckUsername(name) {
   const r = await call(`/api/username?name=${encodeURIComponent(name)}`);
-  return r && r.status === 200 ? { available: r.body.available === true } : undefined; // 401 (a demo session) or no backend: local check
+  return r && r.status === 200 ? { available: r.body.available === true, reason: r.body.reason } : undefined; // reason (when taken or refused): "format" | "blocked" | "reserved" // 401 (a demo session) or no backend: local check
 }
 
 export async function onUsernameChange(name) {
