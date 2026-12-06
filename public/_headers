@@ -23,6 +23,12 @@
 # The site's own fonts (public/fonts): a week in the browser. A changed font must get a new file name.
 /fonts/*
   Cache-Control: public, max-age=604800
+# The daily feed the Android app reads (vite.config.js dailyFeed): any origin may read it (public data, no credentials), five minutes
+# of cache so a new contract reaches the app soon after the nightly deploy.
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+  Content-Type: application/json
 # Vite's hashed bundles never change.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
