@@ -1,0 +1,2145 @@
+{
+ "id": "daily-2026-12-08",
+ "title": "Daily Contract, Tuesday 8 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Easy · Forest",
+ "theme": "FOREST",
+ "difficulty": "Easy",
+ "tier": "easy",
+ "shape": "rect",
+ "seed": 261208,
+ "attempt": 184,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "FOE0707RAR1-261208",
+ "puzzleId": "FOE0707RAR1-261208",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 13,
+ "zoneWord": "area",
+ "size": 7,
+ "rooms": [
+  [
+   0,
+   0,
+   1,
+   1,
+   1,
+   3,
+   3
+  ],
+  [
+   0,
+   0,
+   1,
+   1,
+   1,
+   3,
+   3
+  ],
+  [
+   0,
+   0,
+   1,
+   1,
+   1,
+   4,
+   4
+  ],
+  [
+   0,
+   0,
+   1,
+   1,
+   1,
+   4,
+   4
+  ],
+  [
+   0,
+   0,
+   1,
+   1,
+   1,
+   4,
+   4
+  ],
+  [
+   0,
+   0,
+   2,
+   2,
+   2,
+   4,
+   4
+  ],
+  [
+   0,
+   0,
+   2,
+   2,
+   2,
+   4,
+   4
+  ]
+ ],
+ "roomNames": [
+  "Hollow",
+  "Clearing",
+  "Log Bridge",
+  "Creek",
+  "Birch Wood"
+ ],
+ "roomIds": [
+  "HOLLOW",
+  "CLEARING",
+  "LOG_BRIDGE",
+  "CREEK",
+  "BIRCH_WOOD"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  [
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  [
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    6
+   ]
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ],
+  [
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    3
+   ]
+  ],
+  [
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    4
+   ]
+  ],
+  [
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    5
+   ]
+  ],
+  [
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ]
+  ],
+  [
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "water": [
+  {
+   "kind": "STREAM",
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  }
+ ],
+ "windows": [],
+ "contents": [
+  [
+   "",
+   "",
+   "",
+   "TENT",
+   "",
+   "FALLEN_LOG",
+   "FERN"
+  ],
+  [
+   "BIRCH",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "FOOTPRINTS",
+   "LANTERN",
+   "",
+   "",
+   ""
+  ],
+  [
+   "BIRCH",
+   "FALLEN_LOG",
+   "FOOTPRINTS",
+   "SHRUB",
+   "FAIRY_RING",
+   "",
+   "BIRCH"
+  ],
+  [
+   "FERN",
+   "FALLEN_LOG",
+   "FOOTPRINTS",
+   "FALLEN_LOG",
+   "FALLEN_LOG",
+   "",
+   "FERN"
+  ],
+  [
+   "SHRUB",
+   "",
+   "",
+   "FOOTPRINTS",
+   "",
+   "",
+   "BIRCH"
+  ],
+  [
+   "FERN",
+   "FAIRY_RING",
+   "CORPSE",
+   "LANTERN",
+   "",
+   "",
+   "FERN"
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  6,
+  2
+ ],
+ "biomeProps": [
+  "BIRCH",
+  "FAIRY_RING",
+  "FALLEN_LOG",
+  "FERN",
+  "LANTERN",
+  "SHRUB",
+  "TENT"
+ ],
+ "propClasses": {
+  "BIRCH": "TALL",
+  "FAIRY_RING": "LOW",
+  "FALLEN_LOG": "LOW",
+  "FERN": "SHORT",
+  "FOOTPRINTS": "LOW",
+  "LANTERN": "SHORT",
+  "SHRUB": "TALL",
+  "TENT": "TALL"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.324,
+  "lowTiles": 11,
+  "openTiles": 34,
+  "lowKinds": [
+   "FAIRY_RING",
+   "FALLEN_LOG",
+   "FOOTPRINTS"
+  ],
+  "roomProps": {
+   "CLEARING": [
+    "FAIRY_RING",
+    "FALLEN_LOG",
+    "FOOTPRINTS",
+    "LANTERN",
+    "SHRUB",
+    "TENT"
+   ],
+   "CREEK": [
+    "FALLEN_LOG",
+    "FERN"
+   ],
+   "HOLLOW": [
+    "BIRCH",
+    "FAIRY_RING",
+    "FALLEN_LOG",
+    "FERN",
+    "SHRUB"
+   ],
+   "BIRCH_WOOD": [
+    "BIRCH",
+    "FERN"
+   ],
+   "LOG_BRIDGE": [
+    "FOOTPRINTS",
+    "LANTERN"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Astrid",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 3,
+    "cloth": 4
+   },
+   "look": "black ponytail hair, round glasses",
+   "clue": "Astrid was sitting on a fallen log and was on the north side of the stream.",
+   "text": "Astrid was sitting on a fallen log and was on the north side of the stream.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "A",
+     "params": {
+      "prop": "FALLEN_LOG"
+     }
+    },
+    {
+     "kind": "BANK_SIDE",
+     "subject": "A",
+     "params": {
+      "water": "STREAM",
+      "dir": "N"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Bertram",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 0
+   },
+   "look": "brown wavy hair",
+   "clue": "Bertram was beside a birch tree.",
+   "text": "Bertram was beside a birch tree.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "B",
+     "params": {
+      "prop": "BIRCH"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Colette",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "scarf",
+    "skin": 1,
+    "cloth": 3
+   },
+   "look": "black short hair, scarf",
+   "clue": "Colette was standing on a trail of footprints.",
+   "text": "Colette was standing on a trail of footprints.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "C",
+     "params": {
+      "prop": "FOOTPRINTS"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Dexter",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "grey",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 1,
+    "cloth": 3
+   },
+   "look": "grey wavy hair, bowtie",
+   "clue": "Dexter was in the Creek.",
+   "text": "Dexter was in the Creek.",
+   "atoms": [
+    {
+     "kind": "ROOM",
+     "subject": "D",
+     "params": {
+      "room": "CREEK"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Esme",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 0,
+    "cloth": 0
+   },
+   "look": "blonde ponytail hair, bowtie",
+   "clue": "Esme was beside a lantern.",
+   "text": "Esme was beside a lantern.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "E",
+     "params": {
+      "prop": "LANTERN"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Freya",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 3,
+    "cloth": 2
+   },
+   "look": "black curly hair, round glasses, bowtie",
+   "clue": "Freya was alone and was beside a shrub.",
+   "text": "Freya was alone and was beside a shrub.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "F",
+     "params": {
+      "prop": "SHRUB"
+     }
+    },
+    {
+     "kind": "ALONE",
+     "subject": "F",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Godfrey",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "grey",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "beret",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 3
+   },
+   "look": "grey crop hair, beret",
+   "clue": "Godfrey was beside a birch tree and was in the stream.",
+   "text": "Godfrey was beside a birch tree and was in the stream.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "G",
+     "params": {
+      "prop": "BIRCH"
+     }
+    },
+    {
+     "kind": "IN_WATER",
+     "subject": "G",
+     "params": {
+      "water": "STREAM"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    0
+   ]
+  }
+ ],
+ "shadow": [
+  4,
+  1
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Only one tile fits",
+   "kind": "place",
+   "text": "Astrid “was sitting on a fallen log and was on the north side of the stream”: only r1c6 fits. Place Astrid there.",
+   "focus": [
+    [
+     0,
+     5
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      3,
+      5
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "D": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    0,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_ONE_FIT",
+    "ruleKey": "RULE_SINGLE_FIT",
+    "params": {
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      0,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Dexter “was in the Creek”: of the 3 tiles that fit, only r2c7 is still open. Place Dexter there.",
+   "focus": [
+    [
+     1,
+     6
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      6
+     ]
+    ],
+    "E": [
+     [
+      1,
+      3
+     ]
+    ],
+    "G": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    1,
+    6
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      1,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Godfrey “was beside a birch tree and was in the stream”: of the 3 tiles that fit, only r3c1 is still open. Place Godfrey there.",
+   "focus": [
+    [
+     2,
+     0
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      2,
+      0
+     ]
+    ],
+    "C": [
+     [
+      2,
+      2
+     ]
+    ],
+    "E": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "suspect": "G",
+   "cell": [
+    2,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Freya was alone in the area, but Bertram and Godfrey must be in the Hollow, so Freya cannot be in it.",
+   "focus": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_BLOCKED_ONE",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "owner": "F",
+     "bits": [
+      {
+       "templateKey": "FRAG_MUST_BE_IN",
+       "params": {
+        "suspects": [
+         "B",
+         "G"
+        ],
+        "room": "HOLLOW"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Freya was alone and can only be in the Clearing, so nobody else can be in the Clearing.",
+   "focus": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_CLAIMS_PINNED",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "owner": "F",
+     "room": "CLEARING"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Colette “was standing on a trail of footprints”: of the 4 tiles that fit, only r6c4 is still open. Place Colette there.",
+   "focus": [
+    [
+     5,
+     3
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      5,
+      3
+     ]
+    ],
+    "F": [
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "suspect": "C",
+   "cell": [
+    5,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      5,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Esme “was beside a lantern”: of the 5 tiles that fit, only r7c5 is still open. Place Esme there.",
+   "focus": [
+    [
+     6,
+     4
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    6,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      6,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Freya “was alone and was beside a shrub”: of the 4 tiles that fit, only r4c3 is still open. Place Freya there.",
+   "focus": [
+    [
+     3,
+     2
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "suspect": "F",
+   "cell": [
+    3,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      3,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Bertram “was beside a birch tree”: of the 7 tiles that fit, only r1c1 is still open. Place Bertram there.",
+   "focus": [
+    [
+     0,
+     0
+    ]
+   ],
+   "elims": {},
+   "suspect": "B",
+   "cell": [
+    0,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 7,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r5c2. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     4,
+     1
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    4,
+    1
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      4,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "A",
+   "cell": [
+    0,
+    5
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     5
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Only one tile fits",
+    "kind": "place",
+    "text": "Astrid “was sitting on a fallen log and was on the north side of the stream”: only r1c6 fits. Place Astrid there.",
+    "focus": [
+     [
+      0,
+      5
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       3,
+       5
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "D": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     0,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_ONE_FIT",
+     "ruleKey": "RULE_SINGLE_FIT",
+     "params": {
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       0,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    1,
+    6
+   ],
+   "needs": [
+    "A"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Dexter “was in the Creek”: of the 3 tiles that fit, only r2c7 is still open. Place Dexter there.",
+    "focus": [
+     [
+      1,
+      6
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "E": [
+      [
+       1,
+       3
+      ]
+     ],
+     "G": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     1,
+     6
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       1,
+       6
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    2,
+    0
+   ],
+   "needs": [
+    "A",
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Godfrey “was beside a birch tree and was in the stream”: of the 3 tiles that fit, only r3c1 is still open. Place Godfrey there.",
+    "focus": [
+     [
+      2,
+      0
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       2,
+       0
+      ]
+     ],
+     "C": [
+      [
+       2,
+       2
+      ]
+     ],
+     "E": [
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    "suspect": "G",
+    "cell": [
+     2,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       2,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    5,
+    3
+   ],
+   "needs": [
+    "A",
+    "D",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "key": [
+    1
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Freya was alone in the area, but Bertram and Godfrey must be in the Hollow, so Freya cannot be in it.",
+     "focus": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        5,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_ALONE_BLOCKED_ONE",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "owner": "F",
+       "bits": [
+        {
+         "templateKey": "FRAG_MUST_BE_IN",
+         "params": {
+          "suspects": [
+           "B",
+           "G"
+          ],
+          "room": "HOLLOW"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Freya was alone and can only be in the Clearing, so nobody else can be in the Clearing.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_ALONE_CLAIMS_PINNED",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "owner": "F",
+       "room": "CLEARING"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 3,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Colette “was standing on a trail of footprints”: of the 4 tiles that fit, only r6c4 is still open. Place Colette there.",
+    "focus": [
+     [
+      5,
+      3
+     ]
+    ],
+    "elims": {
+     "E": [
+      [
+       5,
+       3
+      ]
+     ],
+     "F": [
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     5,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       5,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    6,
+    4
+   ],
+   "needs": [
+    "A",
+    "C",
+    "D",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Esme “was beside a lantern”: of the 5 tiles that fit, only r7c5 is still open. Place Esme there.",
+    "focus": [
+     [
+      6,
+      4
+     ]
+    ],
+    "elims": {
+     "F": [
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     6,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       6,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    3,
+    2
+   ],
+   "needs": [
+    "A",
+    "C",
+    "D",
+    "E"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Freya “was alone and was beside a shrub”: of the 4 tiles that fit, only r4c3 is still open. Place Freya there.",
+    "focus": [
+     [
+      3,
+      2
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "suspect": "F",
+    "cell": [
+     3,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       3,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    0,
+    0
+   ],
+   "needs": [
+    "A",
+    "D",
+    "F",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Bertram “was beside a birch tree”: of the 7 tiles that fit, only r1c1 is still open. Place Bertram there.",
+    "focus": [
+     [
+      0,
+      0
+     ]
+    ],
+    "elims": {},
+    "suspect": "B",
+    "cell": [
+     0,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 7,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    4,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r5c2. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      4,
+      1
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     4,
+     1
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       4,
+       1
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 1,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.0,
+   "elims_before_first_place": 0,
+   "last_fifth_t1_share": 1.0,
+   "hardest_last_pos": 0.5,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.75,
+   "late_elim_gap": 1,
+   "place_push": 2.43,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.833,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   1,
+   3,
+   3,
+   4,
+   4,
+   5,
+   7
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 2,
+  "shadow_candidates_before_last_two": 5,
+  "dark_known_at": 7,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "BIRCH",
+   "FAIRY_RING",
+   "FALLEN_LOG",
+   "FERN",
+   "LANTERN",
+   "SHRUB",
+   "TENT"
+  ],
+  "biome_props_in_clues": [
+   "BIRCH",
+   "FALLEN_LOG",
+   "LANTERN",
+   "SHRUB"
+  ],
+  "biome_props_load_bearing": [
+   "BIRCH",
+   "FALLEN_LOG",
+   "LANTERN",
+   "SHRUB"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 32,
+  "rules_used": [
+   "alone"
+  ],
+  "steps": 9,
+  "difficulty_score": 13,
+  "hardest_step_tier": 2,
+  "tall_scale": 1.15,
+  "model": "m-20261128-1007"
+ },
+ "daily": "2026-12-08"
+}
