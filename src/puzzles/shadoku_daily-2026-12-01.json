@@ -1,0 +1,2693 @@
+{
+ "id": "daily-2026-12-01",
+ "title": "Daily Contract, Tuesday 1 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Easy · Farm",
+ "theme": "FARM",
+ "difficulty": "Easy",
+ "tier": "easy",
+ "shape": "courtyard",
+ "seed": 261201,
+ "attempt": 7083,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "FAE0707CAR1-261201",
+ "puzzleId": "FAE0707CAR1-261201",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 12,
+ "zoneWord": "area",
+ "size": 7,
+ "rooms": [
+  [
+   0,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  [
+   0,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  [
+   0,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  [
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   3,
+   3
+  ],
+  [
+   0,
+   1,
+   4,
+   4,
+   4,
+   3,
+   3
+  ],
+  [
+   0,
+   1,
+   4,
+   4,
+   4,
+   3,
+   3
+  ],
+  [
+   0,
+   1,
+   4,
+   4,
+   4,
+   3,
+   3
+  ]
+ ],
+ "roomNames": [
+  "Greenhouse",
+  "Silo Yard",
+  "Tool Shed",
+  "Wheatfield",
+  "Garden"
+ ],
+ "roomIds": [
+  "GREENHOUSE",
+  "SILO_YARD",
+  "TOOL_SHED",
+  "WHEATFIELD",
+  "GARDEN"
+ ],
+ "doors": [
+  [
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  [
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    5
+   ]
+  ],
+  [
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ]
+  ],
+  [
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "water": [
+  {
+   "kind": "POND",
+   "cells": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ]
+  }
+ ],
+ "windows": [
+  [
+   1,
+   0,
+   "W"
+  ],
+  [
+   4,
+   0,
+   "W"
+  ]
+ ],
+ "contents": [
+  [
+   "PLANT",
+   "WHEELBARROW",
+   "",
+   "WHEELBARROW",
+   "CORPSE",
+   "HAYBALE",
+   "WELL"
+  ],
+  [
+   "STOOL",
+   "WATER_TOWER",
+   "",
+   "TABLE",
+   "",
+   "",
+   "HAY_WAGON"
+  ],
+  [
+   "STOOL",
+   "",
+   "",
+   "TABLE",
+   "",
+   "MUD",
+   "PUDDLE"
+  ],
+  [
+   "",
+   "BUCKET",
+   "VOID",
+   "VOID",
+   "VOID",
+   "MUD",
+   ""
+  ],
+  [
+   "",
+   "BUCKET",
+   "",
+   "",
+   "MUD",
+   "MUD",
+   ""
+  ],
+  [
+   "PLANT",
+   "",
+   "",
+   "",
+   "MUD",
+   "",
+   "SCARECROW"
+  ],
+  [
+   "",
+   "FOOTPRINTS",
+   "",
+   "TREE",
+   "MUD",
+   "FOOTPRINTS",
+   "FOOTPRINTS"
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  0,
+  4
+ ],
+ "biomeProps": [
+  "BUCKET",
+  "HAYBALE",
+  "HAY_WAGON",
+  "MUD",
+  "PLANT",
+  "SCARECROW",
+  "TREE",
+  "WATER_TOWER",
+  "WELL",
+  "WHEELBARROW"
+ ],
+ "propClasses": {
+  "BUCKET": "LOW",
+  "FOOTPRINTS": "LOW",
+  "HAYBALE": "TALL",
+  "HAY_WAGON": "TALL",
+  "MUD": "LOW",
+  "PLANT": "TALL",
+  "PUDDLE": "LOW",
+  "SCARECROW": "TALL",
+  "STOOL": "LOW",
+  "TABLE": "SHORT",
+  "TREE": "TALL",
+  "WATER_TOWER": "TALL",
+  "WELL": "SHORT",
+  "WHEELBARROW": "SHORT"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.424,
+  "lowTiles": 14,
+  "openTiles": 33,
+  "lowKinds": [
+   "BUCKET",
+   "FOOTPRINTS",
+   "MUD",
+   "PUDDLE",
+   "STOOL"
+  ],
+  "roomProps": {
+   "GREENHOUSE": [
+    "PLANT",
+    "STOOL"
+   ],
+   "SILO_YARD": [
+    "BUCKET",
+    "FOOTPRINTS",
+    "WATER_TOWER",
+    "WHEELBARROW"
+   ],
+   "TOOL_SHED": [
+    "TABLE",
+    "WHEELBARROW"
+   ],
+   "WHEATFIELD": [
+    "FOOTPRINTS",
+    "HAYBALE",
+    "HAY_WAGON",
+    "MUD",
+    "PUDDLE",
+    "SCARECROW",
+    "WELL"
+   ],
+   "GARDEN": [
+    "MUD",
+    "TREE"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Annabel",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "red",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 4
+   },
+   "look": "red bob hair, round glasses",
+   "clue": "Annabel was beside a wheelbarrow.",
+   "text": "Annabel was beside a wheelbarrow.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "A",
+     "params": {
+      "prop": "WHEELBARROW"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Byron",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "bowtie",
+    "skin": 4,
+    "cloth": 6
+   },
+   "look": "black crop hair, round glasses, goatee, bowtie",
+   "clue": "Byron was beside a potted palm.",
+   "text": "Byron was beside a potted palm.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "B",
+     "params": {
+      "prop": "PLANT"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    0
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Charlotte",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "long",
+    "hairLength": "long",
+    "hairColor": "brown",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "cloche",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 4,
+    "cloth": 1
+   },
+   "look": "brown long hair, horn-rimmed glasses, cloche, necktie",
+   "clue": "Charlotte stood against the wall of an area that held a scapegoat with black hair, but was not in it.",
+   "text": "Charlotte stood against the wall of an area that held a scapegoat with black hair, but was not in it.",
+   "atoms": [
+    {
+     "kind": "WALL_ZONE_P",
+     "subject": "C",
+     "params": {
+      "trait": "HAIR_BLACK",
+      "selfMatch": false
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Dominic",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 0,
+    "cloth": 6
+   },
+   "look": "black short hair",
+   "clue": "Dominic was the only person on a trail of footprints and was not beside the scarecrow.",
+   "text": "Dominic was the only person on a trail of footprints and was not beside the scarecrow.",
+   "atoms": [
+    {
+     "kind": "ONLY_ON",
+     "subject": "D",
+     "params": {
+      "prop": "FOOTPRINTS"
+     }
+    },
+    {
+     "kind": "NOT_BESIDE",
+     "subject": "D",
+     "params": {
+      "prop": "SCARECROW"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Elspeth",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 0,
+    "cloth": 4
+   },
+   "look": "black bob hair",
+   "clue": "Elspeth was beside the scarecrow.",
+   "text": "Elspeth was beside the scarecrow.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "E",
+     "params": {
+      "prop": "SCARECROW"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Frederick",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "grey",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 2,
+    "cloth": 1
+   },
+   "look": "grey wavy hair, bowtie",
+   "clue": "Frederick was not beside the hay wagon and was in row 2.",
+   "text": "Frederick was not beside the hay wagon and was in row 2.",
+   "atoms": [
+    {
+     "kind": "ROW",
+     "subject": "F",
+     "params": {
+      "index": 1
+     }
+    },
+    {
+     "kind": "NOT_BESIDE",
+     "subject": "F",
+     "params": {
+      "prop": "HAY_WAGON"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gerald",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 2
+   },
+   "look": "blonde curly hair, fedora",
+   "clue": "Gerald was beside a table and could see into another area.",
+   "text": "Gerald was beside a table and could see into another area.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "G",
+     "params": {
+      "prop": "TABLE"
+     }
+    },
+    {
+     "kind": "SEE_OTHER_ROOM",
+     "subject": "G",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    4
+   ]
+  }
+ ],
+ "shadow": [
+  6,
+  2
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Only one tile fits",
+   "kind": "place",
+   "text": "Annabel “was beside a wheelbarrow”: only r1c3 fits. Place Annabel there.",
+   "focus": [
+    [
+     0,
+     2
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "F": [
+     [
+      1,
+      2
+     ]
+    ],
+    "G": [
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    0,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_ONE_FIT",
+    "ruleKey": "RULE_SINGLE_FIT",
+    "params": {
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Gerald “was beside a table and could see into another area”: of the 2 tiles that fit, only r3c5 is still open. Place Gerald there.",
+   "focus": [
+    [
+     2,
+     4
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ]
+    ],
+    "F": [
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   "suspect": "G",
+   "cell": [
+    2,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Frederick “was not beside the hay wagon and was in row 2”: of the 3 tiles that fit, only r2c1 is still open. Place Frederick there.",
+   "focus": [
+    [
+     1,
+     0
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      1,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    "C": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "suspect": "F",
+   "cell": [
+    1,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Byron “was beside a potted palm”: of the 3 tiles that fit, only r7c1 is still open. Place Byron there.",
+   "focus": [
+    [
+     6,
+     0
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    6,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      6,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Polaroid check",
+   "kind": "eliminate",
+   "text": "Charlotte stood against the wall of an area that held a scapegoat with black hair, but was not in it. Polaroid check — scapegoats with black hair: Byron, Dominic and Elspeth. None of them can still make that true with Charlotte on the marked tiles, so Charlotte cannot be there.",
+   "focus": [
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_TRAIT_NO_WALL",
+    "ruleKey": "RULE_TRAIT_FILTER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "C",
+       "atom": {
+        "kind": "WALL_ZONE_P",
+        "subject": "C",
+        "params": {
+         "trait": "HAIR_BLACK",
+         "selfMatch": false
+        }
+       }
+      }
+     },
+     "poll": {
+      "templateKey": "FRAG_POLL",
+      "params": {
+       "trait": "HAIR_BLACK",
+       "holders": [
+        "B",
+        "D",
+        "E"
+       ]
+      }
+     },
+     "coords": [
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "suspect": "C"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Charlotte can only be at r5c2, r6c2 or r7c2, and those tiles all lie on one line of sight. Whichever one Charlotte takes, she watches all of it, so nobody else can stand on r7c2.",
+   "focus": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "C",
+     "options": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "coords": [
+      [
+       6,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Dominic “was the only person on a trail of footprints and was not beside the scarecrow”: of the 2 tiles that fit, only r7c6 is still open. Place Dominic there.",
+   "focus": [
+    [
+     6,
+     5
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    6,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      6,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Elspeth “was beside the scarecrow”: of the 3 tiles that fit, only r5c7 is still open. Place Elspeth there.",
+   "focus": [
+    [
+     4,
+     6
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      4,
+      1
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    4,
+    6
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 2,
+   "rule": "Monopoly mask",
+   "kind": "eliminate",
+   "text": "Dominic was the only person on a trail of footprints, so no other person (S. H. Adow included) can be on any trail of footprints.",
+   "focus": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_MONOPOLY_ON",
+    "ruleKey": "RULE_MONOPOLY",
+    "params": {
+     "owner": "D",
+     "prop": "FOOTPRINTS"
+    }
+   }
+  },
+  {
+   "n": 10,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Charlotte “stood against the wall of an area that held a scapegoat with black hair, but was not in it”: every tile that fits is ruled out except r6c2. Place Charlotte there.",
+   "focus": [
+    [
+     5,
+     1
+    ]
+   ],
+   "elims": {},
+   "suspect": "C",
+   "cell": [
+    5,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      5,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r7c3. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     6,
+     2
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    6,
+    2
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      6,
+      2
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "A",
+   "cell": [
+    0,
+    2
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     2
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Only one tile fits",
+    "kind": "place",
+    "text": "Annabel “was beside a wheelbarrow”: only r1c3 fits. Place Annabel there.",
+    "focus": [
+     [
+      0,
+      2
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "F": [
+      [
+       1,
+       2
+      ]
+     ],
+     "G": [
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     0,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_ONE_FIT",
+     "ruleKey": "RULE_SINGLE_FIT",
+     "params": {
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       0,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    2,
+    4
+   ],
+   "needs": [
+    "A"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Gerald “was beside a table and could see into another area”: of the 2 tiles that fit, only r3c5 is still open. Place Gerald there.",
+    "focus": [
+     [
+      2,
+      4
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "F": [
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    "suspect": "G",
+    "cell": [
+     2,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       2,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    1,
+    0
+   ],
+   "needs": [
+    "A",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Frederick “was not beside the hay wagon and was in row 2”: of the 3 tiles that fit, only r2c1 is still open. Place Frederick there.",
+    "focus": [
+     [
+      1,
+      0
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       1,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "C": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "suspect": "F",
+    "cell": [
+     1,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       1,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    6,
+    0
+   ],
+   "needs": [
+    "A",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Byron “was beside a potted palm”: of the 3 tiles that fit, only r7c1 is still open. Place Byron there.",
+    "focus": [
+     [
+      6,
+      0
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       6,
+       0
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     6,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       6,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    6,
+    5
+   ],
+   "needs": [
+    "A",
+    "B",
+    "F",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "key": [
+    1
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Polaroid check",
+     "kind": "eliminate",
+     "text": "Charlotte stood against the wall of an area that held a scapegoat with black hair, but was not in it. Polaroid check — scapegoats with black hair: Byron, Dominic and Elspeth. None of them can still make that true with Charlotte on the marked tiles, so Charlotte cannot be there.",
+     "focus": [
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        1,
+        5
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_TRAIT_NO_WALL",
+      "ruleKey": "RULE_TRAIT_FILTER",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "WALL_ZONE_P",
+          "subject": "C",
+          "params": {
+           "trait": "HAIR_BLACK",
+           "selfMatch": false
+          }
+         }
+        }
+       },
+       "poll": {
+        "templateKey": "FRAG_POLL",
+        "params": {
+         "trait": "HAIR_BLACK",
+         "holders": [
+          "B",
+          "D",
+          "E"
+         ]
+        }
+       },
+       "coords": [
+        [
+         1,
+         5
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         5
+        ],
+        [
+         3,
+         6
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         6
+        ],
+        [
+         5,
+         2
+        ],
+        [
+         5,
+         3
+        ],
+        [
+         5,
+         4
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         6,
+         2
+        ],
+        [
+         6,
+         4
+        ],
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         6
+        ]
+       ],
+       "suspect": "C"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Charlotte can only be at r5c2, r6c2 or r7c2, and those tiles all lie on one line of sight. Whichever one Charlotte takes, she watches all of it, so nobody else can stand on r7c2.",
+     "focus": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        6,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "C",
+       "options": [
+        [
+         4,
+         1
+        ],
+        [
+         5,
+         1
+        ],
+        [
+         6,
+         1
+        ]
+       ],
+       "coords": [
+        [
+         6,
+         1
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 3,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Dominic “was the only person on a trail of footprints and was not beside the scarecrow”: of the 2 tiles that fit, only r7c6 is still open. Place Dominic there.",
+    "focus": [
+     [
+      6,
+      5
+     ]
+    ],
+    "elims": {
+     "E": [
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     6,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       6,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    4,
+    6
+   ],
+   "needs": [
+    "A",
+    "B",
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Elspeth “was beside the scarecrow”: of the 3 tiles that fit, only r5c7 is still open. Place Elspeth there.",
+    "focus": [
+     [
+      4,
+      6
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     4,
+     6
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    5,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "key": [
+    0,
+    1
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Polaroid check",
+     "kind": "eliminate",
+     "text": "Charlotte stood against the wall of an area that held a scapegoat with black hair, but was not in it. Polaroid check — scapegoats with black hair: Byron, Dominic and Elspeth. None of them can still make that true with Charlotte on the marked tiles, so Charlotte cannot be there.",
+     "focus": [
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        3,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_TRAIT_NO_WALL",
+      "ruleKey": "RULE_TRAIT_FILTER",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "WALL_ZONE_P",
+          "subject": "C",
+          "params": {
+           "trait": "HAIR_BLACK",
+           "selfMatch": false
+          }
+         }
+        }
+       },
+       "poll": {
+        "templateKey": "FRAG_POLL",
+        "params": {
+         "trait": "HAIR_BLACK",
+         "holders": [
+          "B",
+          "D",
+          "E"
+         ]
+        }
+       },
+       "coords": [
+        [
+         3,
+         1
+        ],
+        [
+         5,
+         2
+        ],
+        [
+         5,
+         3
+        ],
+        [
+         5,
+         4
+        ],
+        [
+         6,
+         2
+        ]
+       ],
+       "suspect": "C"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Monopoly mask",
+     "kind": "eliminate",
+     "text": "Dominic was the only person on a trail of footprints, so no other person (S. H. Adow included) can be on any trail of footprints.",
+     "focus": [
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        6,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_MONOPOLY_ON",
+      "ruleKey": "RULE_MONOPOLY",
+      "params": {
+       "owner": "D",
+       "prop": "FOOTPRINTS"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 3,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Charlotte “stood against the wall of an area that held a scapegoat with black hair, but was not in it”: every tile that fits is ruled out except r6c2. Place Charlotte there.",
+    "focus": [
+     [
+      5,
+      1
+     ]
+    ],
+    "elims": {},
+    "suspect": "C",
+    "cell": [
+     5,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       5,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    6,
+    2
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r7c3. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      6,
+      2
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     6,
+     2
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       6,
+       2
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 1,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.0,
+   "elims_before_first_place": 0,
+   "last_fifth_t1_share": 0.5,
+   "hardest_last_pos": 0.889,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.333,
+   "late_elim_gap": 1,
+   "place_push": 3.0,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.667,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   1,
+   2,
+   2,
+   3,
+   3,
+   3,
+   33
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 6,
+  "shadow_candidates_before_last_two": 11,
+  "dark_known_at": 7,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 1,
+  "trait_atoms": [
+   "WALL_ZONE_P"
+  ],
+  "trait_rules_used": [
+   "trait_filter"
+  ],
+  "trait_load_bearing": true,
+  "biome_props_on_board": [
+   "BUCKET",
+   "HAYBALE",
+   "HAY_WAGON",
+   "MUD",
+   "PLANT",
+   "SCARECROW",
+   "TREE",
+   "WATER_TOWER",
+   "WELL",
+   "WHEELBARROW"
+  ],
+  "biome_props_in_clues": [
+   "PLANT",
+   "SCARECROW",
+   "WHEELBARROW"
+  ],
+  "biome_props_load_bearing": [
+   "PLANT",
+   "SCARECROW",
+   "WHEELBARROW"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 58,
+  "rules_used": [
+   "monopoly",
+   "ray_block",
+   "trait_filter"
+  ],
+  "steps": 10,
+  "difficulty_score": 12,
+  "hardest_step_tier": 2,
+  "tall_scale": 1.45,
+  "model": "m-20261127-1804"
+ },
+ "daily": "2026-12-01"
+}

@@ -1,0 +1,1846 @@
+{
+ "id": "daily-2026-12-07",
+ "title": "Daily Contract, Monday 7 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Very Easy · Beach",
+ "theme": "BEACH",
+ "difficulty": "Very Easy",
+ "tier": "easy",
+ "shape": "rect",
+ "seed": 261207,
+ "attempt": 257,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "BEV0606RAR1-261207",
+ "puzzleId": "BEV0606RAR1-261207",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 9,
+ "zoneWord": "area",
+ "size": 6,
+ "rooms": [
+  [
+   1,
+   3,
+   3,
+   3,
+   3,
+   2
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   1,
+   4,
+   4,
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   4,
+   4,
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   4,
+   4,
+   2,
+   2,
+   2
+  ]
+ ],
+ "roomNames": [
+  "Rock Jetty",
+  "Cabana",
+  "Sandy Cove",
+  "Lighthouse",
+  "Tide Pools"
+ ],
+ "roomIds": [
+  "ROCK_JETTY",
+  "CABANA",
+  "SANDY_COVE",
+  "LIGHTHOUSE",
+  "TIDE_POOLS"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  [
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  [
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  [
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  [
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "water": [
+  {
+   "kind": "TIDE_POOL",
+   "cells": [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ]
+  }
+ ],
+ "windows": [
+  [
+   0,
+   0,
+   "N"
+  ],
+  [
+   4,
+   0,
+   "W"
+  ]
+ ],
+ "contents": [
+  [
+   "",
+   "STOOL",
+   "SPIRAL_STAIRS",
+   "",
+   "",
+   "DRIFTWOOD"
+  ],
+  [
+   "",
+   "BOULDER",
+   "BARREL",
+   "BARREL",
+   "",
+   "DRIFTWOOD"
+  ],
+  [
+   "LOCKER",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "CORPSE",
+   "BOAT",
+   "DRIFTWOOD",
+   "TOWEL",
+   "TOWEL",
+   ""
+  ],
+  [
+   "",
+   "",
+   "STARFISH",
+   "TOWEL",
+   "BOULDER",
+   "SANDCASTLE"
+  ],
+  [
+   "LOCKER",
+   "",
+   "STARFISH",
+   "",
+   "TIKI_TORCH",
+   "PALM"
+  ]
+ ],
+ "multiTile": [],
+ "corpse": [
+  3,
+  0
+ ],
+ "biomeProps": [
+  "BOAT",
+  "BOULDER",
+  "DRIFTWOOD",
+  "LOCKER",
+  "PALM",
+  "SANDCASTLE",
+  "SPIRAL_STAIRS",
+  "STARFISH",
+  "TIKI_TORCH",
+  "TOWEL"
+ ],
+ "propClasses": {
+  "BARREL": "SHORT",
+  "BOAT": "LOW",
+  "BOULDER": "TALL",
+  "DRIFTWOOD": "LOW",
+  "LOCKER": "TALL",
+  "PALM": "TALL",
+  "SANDCASTLE": "SHORT",
+  "SPIRAL_STAIRS": "TALL",
+  "STARFISH": "LOW",
+  "STOOL": "LOW",
+  "TIKI_TORCH": "SHORT",
+  "TOWEL": "LOW"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.4,
+  "lowTiles": 10,
+  "openTiles": 25,
+  "lowKinds": [
+   "BOAT",
+   "DRIFTWOOD",
+   "STARFISH",
+   "STOOL",
+   "TOWEL"
+  ],
+  "roomProps": {
+   "LIGHTHOUSE": [
+    "SPIRAL_STAIRS",
+    "STOOL"
+   ],
+   "SANDY_COVE": [
+    "BOULDER",
+    "DRIFTWOOD",
+    "PALM",
+    "SANDCASTLE",
+    "TIKI_TORCH",
+    "TOWEL"
+   ],
+   "ROCK_JETTY": [
+    "BARREL",
+    "BOULDER"
+   ],
+   "CABANA": [
+    "LOCKER"
+   ],
+   "TIDE_POOLS": [
+    "BOAT",
+    "DRIFTWOOD",
+    "STARFISH"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Alma",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 4,
+    "cloth": 4
+   },
+   "look": "black curly hair, necktie",
+   "clue": "Alma was in a corner.",
+   "text": "Alma was in a corner.",
+   "atoms": [
+    {
+     "kind": "CORNER",
+     "subject": "A",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Byron",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "mustache",
+    "tie": "scarf",
+    "skin": 0,
+    "cloth": 7
+   },
+   "look": "brown wavy hair, mustache, scarf",
+   "clue": "Byron was in row 1.",
+   "text": "Byron was in row 1.",
+   "atoms": [
+    {
+     "kind": "ROW",
+     "subject": "B",
+     "params": {
+      "index": 0
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Chester",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 3
+   },
+   "look": "black crop hair, horn-rimmed glasses, fedora",
+   "clue": "Chester was standing over a stranded starfish.",
+   "text": "Chester was standing over a stranded starfish.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "C",
+     "params": {
+      "prop": "STARFISH"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Dorothy",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 1
+   },
+   "look": "black wavy hair, fedora",
+   "clue": "Dorothy was sitting on a driftwood log and was in front of an opening between two areas.",
+   "text": "Dorothy was sitting on a driftwood log and was in front of an opening between two areas.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "D",
+     "params": {
+      "prop": "DRIFTWOOD"
+     }
+    },
+    {
+     "kind": "DOOR",
+     "subject": "D",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Ezra",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "beard",
+    "tie": "scarf",
+    "skin": 0,
+    "cloth": 1
+   },
+   "look": "black crop hair, beard, scarf",
+   "clue": "Ezra was beside the spiral staircase.",
+   "text": "Ezra was beside the spiral staircase.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "E",
+     "params": {
+      "prop": "SPIRAL_STAIRS"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Freya",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 5
+   },
+   "look": "brown wavy hair",
+   "clue": "Freya was alone and was not beside any barrel.",
+   "text": "Freya was alone and was not beside any barrel.",
+   "atoms": [
+    {
+     "kind": "NOT_BESIDE",
+     "subject": "F",
+     "params": {
+      "prop": "BARREL"
+     }
+    },
+    {
+     "kind": "ALONE",
+     "subject": "F",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    4
+   ]
+  }
+ ],
+ "shadow": [
+  3,
+  3
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Only one tile fits",
+   "kind": "place",
+   "text": "Dorothy “was sitting on a driftwood log and was in front of an opening between two areas”: only r1c6 fits. Place Dorothy there.",
+   "focus": [
+    [
+     0,
+     5
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      0,
+      5
+     ]
+    ],
+    "B": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "E": [
+     [
+      0,
+      3
+     ]
+    ],
+    "F": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    0,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_ONE_FIT",
+    "ruleKey": "RULE_SINGLE_FIT",
+    "params": {
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      0,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Ezra “was beside the spiral staircase”: of the 2 tiles that fit, only r1c2 is still open. Place Ezra there.",
+   "focus": [
+    [
+     0,
+     1
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      0,
+      1
+     ]
+    ],
+    "B": [
+     [
+      0,
+      1
+     ]
+    ],
+    "F": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    0,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Byron “was in row 1”: of the 5 tiles that fit, only r1c1 is still open. Place Byron there.",
+   "focus": [
+    [
+     0,
+     0
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      0,
+      0
+     ]
+    ],
+    "F": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    0,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Alma “was in a corner”: of the 4 tiles that fit, only r6c2 is still open. Place Alma there.",
+   "focus": [
+    [
+     5,
+     1
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      5,
+      2
+     ]
+    ],
+    "F": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    5,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      5,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Chester “was standing over a stranded starfish”: of the 2 tiles that fit, only r5c3 is still open. Place Chester there.",
+   "focus": [
+    [
+     4,
+     2
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "suspect": "C",
+   "cell": [
+    4,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Freya was alone in the area, but Dorothy must be in the Sandy Cove, so Freya cannot be in it.",
+   "focus": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_BLOCKED_ONE",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "owner": "F",
+     "bits": [
+      {
+       "templateKey": "FRAG_MUST_BE_IN",
+       "params": {
+        "suspects": [
+         "D"
+        ],
+        "room": "SANDY_COVE"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Freya “was alone and was not beside any barrel”: every tile that fits is ruled out except r3c5. Place Freya there.",
+   "focus": [
+    [
+     2,
+     4
+    ]
+   ],
+   "elims": {},
+   "suspect": "F",
+   "cell": [
+    2,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r4c4. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     3,
+     3
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    3,
+    3
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      3,
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "D",
+   "cell": [
+    0,
+    5
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     5
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Only one tile fits",
+    "kind": "place",
+    "text": "Dorothy “was sitting on a driftwood log and was in front of an opening between two areas”: only r1c6 fits. Place Dorothy there.",
+    "focus": [
+     [
+      0,
+      5
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       0,
+       5
+      ]
+     ],
+     "B": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "E": [
+      [
+       0,
+       3
+      ]
+     ],
+     "F": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     0,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_ONE_FIT",
+     "ruleKey": "RULE_SINGLE_FIT",
+     "params": {
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       0,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    0,
+    1
+   ],
+   "needs": [
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Ezra “was beside the spiral staircase”: of the 2 tiles that fit, only r1c2 is still open. Place Ezra there.",
+    "focus": [
+     [
+      0,
+      1
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       0,
+       1
+      ]
+     ],
+     "B": [
+      [
+       0,
+       1
+      ]
+     ],
+     "F": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     0,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       0,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    0,
+    0
+   ],
+   "needs": [
+    "D",
+    "E"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Byron “was in row 1”: of the 5 tiles that fit, only r1c1 is still open. Place Byron there.",
+    "focus": [
+     [
+      0,
+      0
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       0,
+       0
+      ]
+     ],
+     "F": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     0,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    5,
+    1
+   ],
+   "needs": [
+    "B",
+    "D",
+    "E"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Alma “was in a corner”: of the 4 tiles that fit, only r6c2 is still open. Place Alma there.",
+    "focus": [
+     [
+      5,
+      1
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       5,
+       2
+      ]
+     ],
+     "F": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     5,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       5,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    4,
+    2
+   ],
+   "needs": [
+    "A",
+    "B"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Chester “was standing over a stranded starfish”: of the 2 tiles that fit, only r5c3 is still open. Place Chester there.",
+    "focus": [
+     [
+      4,
+      2
+     ]
+    ],
+    "elims": {
+     "F": [
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     4,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       4,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    2,
+    4
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Freya was alone in the area, but Dorothy must be in the Sandy Cove, so Freya cannot be in it.",
+     "focus": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_ALONE_BLOCKED_ONE",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "owner": "F",
+       "bits": [
+        {
+         "templateKey": "FRAG_MUST_BE_IN",
+         "params": {
+          "suspects": [
+           "D"
+          ],
+          "room": "SANDY_COVE"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Freya “was alone and was not beside any barrel”: every tile that fits is ruled out except r3c5. Place Freya there.",
+    "focus": [
+     [
+      2,
+      4
+     ]
+    ],
+    "elims": {},
+    "suspect": "F",
+    "cell": [
+     2,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       2,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    3,
+    3
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r4c4. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      3,
+      3
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     3,
+     3
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       3,
+       3
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 1,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.0,
+   "elims_before_first_place": 0,
+   "last_fifth_t1_share": 0.5,
+   "hardest_last_pos": 0.833,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.667,
+   "late_elim_gap": 1,
+   "place_push": 4.67,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.8,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   1,
+   2,
+   2,
+   4,
+   5,
+   22
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 4,
+  "shadow_candidates_before_last_two": 8,
+  "dark_known_at": 6,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "BOAT",
+   "BOULDER",
+   "DRIFTWOOD",
+   "LOCKER",
+   "PALM",
+   "SANDCASTLE",
+   "SPIRAL_STAIRS",
+   "STARFISH",
+   "TIKI_TORCH",
+   "TOWEL"
+  ],
+  "biome_props_in_clues": [
+   "DRIFTWOOD",
+   "SPIRAL_STAIRS",
+   "STARFISH"
+  ],
+  "biome_props_load_bearing": [
+   "DRIFTWOOD",
+   "SPIRAL_STAIRS",
+   "STARFISH"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 14,
+  "rules_used": [
+   "alone"
+  ],
+  "steps": 7,
+  "difficulty_score": 9,
+  "hardest_step_tier": 2,
+  "tall_scale": 1.15,
+  "model": "m-20261128-1007"
+ },
+ "daily": "2026-12-07"
+}
