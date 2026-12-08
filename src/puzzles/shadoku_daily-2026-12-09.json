@@ -1,0 +1,2096 @@
+{
+ "id": "daily-2026-12-09",
+ "title": "Daily Contract, Wednesday 9 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Easy · Mountains",
+ "theme": "MOUNTAINS",
+ "difficulty": "Easy",
+ "tier": "easy",
+ "shape": "lwing",
+ "seed": 261209,
+ "attempt": 1010,
+ "traitMode": "off",
+ "propMode": "require",
+ "castKey": "MOE0707LOR1-261209",
+ "puzzleId": "MOE0707LOR1-261209",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 10,
+ "zoneWord": "area",
+ "size": 7,
+ "rooms": [
+  [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   2,
+   2,
+   4,
+   4,
+   4,
+   4
+  ],
+  [
+   2,
+   2,
+   2,
+   4,
+   4,
+   -1,
+   -1
+  ],
+  [
+   2,
+   2,
+   2,
+   4,
+   4,
+   -1,
+   -1
+  ]
+ ],
+ "roomNames": [
+  "Shelter",
+  "Base Camp",
+  "Ski Lodge",
+  "Cliff Path",
+  "Footbridge"
+ ],
+ "roomIds": [
+  "SHELTER",
+  "BASE_CAMP",
+  "SKI_LODGE",
+  "CLIFF_PATH",
+  "FOOTBRIDGE"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  [
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    6
+   ]
+  ],
+  [
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  [
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    4
+   ]
+  ],
+  [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  [
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "water": [
+  {
+   "kind": "LAKE",
+   "cells": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "windows": [
+  [
+   0,
+   3,
+   "N"
+  ]
+ ],
+ "contents": [
+  [
+   "BARREL",
+   "BARREL",
+   "FIREPLACE",
+   "",
+   "",
+   "",
+   "TENT"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "CORPSE"
+  ],
+  [
+   "SHELF",
+   "SLED",
+   "LOCKER",
+   "CAIRN",
+   "",
+   "",
+   ""
+  ],
+  [
+   "SLED",
+   "SLED",
+   "TRAPDOOR",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "SHELF",
+   "",
+   "FIREPLACE",
+   "ICE",
+   "",
+   "",
+   "FOOTPRINTS"
+  ],
+  [
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "ICE",
+   "LANTERN",
+   "VOID",
+   "VOID"
+  ],
+  [
+   "SHELF",
+   "",
+   "SHELF",
+   "LANTERN",
+   "LANTERN",
+   "VOID",
+   "VOID"
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  1,
+  6
+ ],
+ "biomeProps": [
+  "CAIRN",
+  "FIREPLACE",
+  "ICE",
+  "LANTERN",
+  "LOCKER",
+  "SHELF",
+  "SLED",
+  "TENT"
+ ],
+ "propClasses": {
+  "BARREL": "SHORT",
+  "CAIRN": "SHORT",
+  "FIREPLACE": "TALL",
+  "FOOTPRINTS": "LOW",
+  "ICE": "LOW",
+  "LANTERN": "SHORT",
+  "LOCKER": "TALL",
+  "SHELF": "TALL",
+  "SLED": "LOW",
+  "TENT": "TALL",
+  "TRAPDOOR": "LOW"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.333,
+  "lowTiles": 10,
+  "openTiles": 30,
+  "lowKinds": [
+   "FOOTPRINTS",
+   "ICE",
+   "SLED",
+   "TRAPDOOR"
+  ],
+  "roomProps": {
+   "SHELTER": [
+    "BARREL",
+    "FIREPLACE"
+   ],
+   "BASE_CAMP": [
+    "TENT"
+   ],
+   "SKI_LODGE": [
+    "FIREPLACE",
+    "FOOTPRINTS",
+    "LOCKER",
+    "SHELF",
+    "SLED",
+    "TRAPDOOR"
+   ],
+   "CLIFF_PATH": [
+    "CAIRN"
+   ],
+   "FOOTBRIDGE": [
+    "FOOTPRINTS",
+    "ICE",
+    "LANTERN"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Adelaide",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "beret",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 6
+   },
+   "look": "brown short hair, horn-rimmed glasses, beret",
+   "clue": "Adelaide was beside the stone cairn.",
+   "text": "Adelaide was beside the stone cairn.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "A",
+     "params": {
+      "prop": "CAIRN"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Bridget",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 0,
+    "cloth": 0
+   },
+   "look": "blonde ponytail hair",
+   "clue": "Bridget was beside a lantern.",
+   "text": "Bridget was beside a lantern.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "B",
+     "params": {
+      "prop": "LANTERN"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Clement",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "grey",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 0,
+    "cloth": 6
+   },
+   "look": "grey crop hair, horn-rimmed glasses, bowtie",
+   "clue": "Clement was beside a fireplace.",
+   "text": "Clement was beside a fireplace.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "C",
+     "params": {
+      "prop": "FIREPLACE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Desmond",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 1
+   },
+   "look": "red wavy hair",
+   "clue": "Desmond was standing on a trail of footprints and was in column 2.",
+   "text": "Desmond was standing on a trail of footprints and was in column 2.",
+   "atoms": [
+    {
+     "kind": "COL",
+     "subject": "D",
+     "params": {
+      "index": 1
+     }
+    },
+    {
+     "kind": "ON",
+     "subject": "D",
+     "params": {
+      "prop": "FOOTPRINTS"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Estelle",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 5
+   },
+   "look": "black bob hair",
+   "clue": "Estelle was in the Shelter and could see into another area.",
+   "text": "Estelle was in the Shelter and could see into another area.",
+   "atoms": [
+    {
+     "kind": "SEE_OTHER_ROOM",
+     "subject": "E",
+     "params": {}
+    },
+    {
+     "kind": "ROOM",
+     "subject": "E",
+     "params": {
+      "room": "SHELTER"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Frances",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "red",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 0,
+    "cloth": 6
+   },
+   "look": "red bob hair, horn-rimmed glasses",
+   "clue": "Frances was alone.",
+   "text": "Frances was alone.",
+   "atoms": [
+    {
+     "kind": "ALONE",
+     "subject": "F",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gustav",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 4,
+    "cloth": 4
+   },
+   "look": "bald, bowtie",
+   "clue": "Gustav was sitting on a sled.",
+   "text": "Gustav was sitting on a sled.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "G",
+     "params": {
+      "prop": "SLED"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    0
+   ]
+  }
+ ],
+ "shadow": [
+  2,
+  6
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Only one tile fits",
+   "kind": "place",
+   "text": "Desmond “was standing on a trail of footprints and was in column 2”: only r6c2 fits. Place Desmond there.",
+   "focus": [
+    [
+     5,
+     1
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      5,
+      3
+     ]
+    ],
+    "C": [
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "E": [
+     [
+      1,
+      1
+     ]
+    ],
+    "F": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    "G": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    5,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_ONE_FIT",
+    "ruleKey": "RULE_SINGLE_FIT",
+    "params": {
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      5,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Bridget “was beside a lantern”: of the 2 tiles that fit, only r5c5 is still open. Place Bridget there.",
+   "focus": [
+    [
+     4,
+     4
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      2,
+      4
+     ]
+    ],
+    "F": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    4,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Adelaide “was beside the stone cairn”: of the 2 tiles that fit, only r4c4 is still open. Place Adelaide there.",
+   "focus": [
+    [
+     3,
+     3
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    3,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Estelle “was in the Shelter and could see into another area”: of the 2 tiles that fit, only r1c4 is still open. Place Estelle there.",
+   "focus": [
+    [
+     0,
+     3
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      0,
+      3
+     ]
+    ],
+    "F": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    0,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      0,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Gustav “was sitting on a sled”: of the 3 tiles that fit, only r4c1 is still open. Place Gustav there.",
+   "focus": [
+    [
+     3,
+     0
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      3,
+      2
+     ]
+    ],
+    "F": [
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   },
+   "suspect": "G",
+   "cell": [
+    3,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      3,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Clement “was beside a fireplace”: of the 5 tiles that fit, only r2c3 is still open. Place Clement there.",
+   "focus": [
+    [
+     1,
+     2
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "suspect": "C",
+   "cell": [
+    1,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Frances was alone in the area, but Adelaide must be on the Cliff Path, so Frances cannot be in it.",
+   "focus": [
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_BLOCKED_ONE",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "owner": "F",
+     "bits": [
+      {
+       "templateKey": "FRAG_MUST_BE_IN",
+       "params": {
+        "suspects": [
+         "A"
+        ],
+        "room": "CLIFF_PATH"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Frances “was alone”: every tile that fits is ruled out except r2c6. Place Frances there.",
+   "focus": [
+    [
+     1,
+     5
+    ]
+   ],
+   "elims": {},
+   "suspect": "F",
+   "cell": [
+    1,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      1,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r3c7. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     2,
+     6
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    2,
+    6
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      2,
+      6
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "D",
+   "cell": [
+    5,
+    1
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     5,
+     1
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Only one tile fits",
+    "kind": "place",
+    "text": "Desmond “was standing on a trail of footprints and was in column 2”: only r6c2 fits. Place Desmond there.",
+    "focus": [
+     [
+      5,
+      1
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       5,
+       3
+      ]
+     ],
+     "C": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "E": [
+      [
+       1,
+       1
+      ]
+     ],
+     "F": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "G": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     5,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_ONE_FIT",
+     "ruleKey": "RULE_SINGLE_FIT",
+     "params": {
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       5,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    4,
+    4
+   ],
+   "needs": [
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Bridget “was beside a lantern”: of the 2 tiles that fit, only r5c5 is still open. Place Bridget there.",
+    "focus": [
+     [
+      4,
+      4
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       2,
+       4
+      ]
+     ],
+     "F": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     4,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       4,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    3,
+    3
+   ],
+   "needs": [
+    "B"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Adelaide “was beside the stone cairn”: of the 2 tiles that fit, only r4c4 is still open. Place Adelaide there.",
+    "focus": [
+     [
+      3,
+      3
+     ]
+    ],
+    "elims": {
+     "F": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     3,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       3,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    0,
+    3
+   ],
+   "needs": [
+    "A",
+    "B",
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Estelle “was in the Shelter and could see into another area”: of the 2 tiles that fit, only r1c4 is still open. Place Estelle there.",
+    "focus": [
+     [
+      0,
+      3
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       0,
+       3
+      ]
+     ],
+     "F": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     0,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       0,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    3,
+    0
+   ],
+   "needs": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Gustav “was sitting on a sled”: of the 3 tiles that fit, only r4c1 is still open. Place Gustav there.",
+    "focus": [
+     [
+      3,
+      0
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       3,
+       2
+      ]
+     ],
+     "F": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "suspect": "G",
+    "cell": [
+     3,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       3,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    1,
+    2
+   ],
+   "needs": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Clement “was beside a fireplace”: of the 5 tiles that fit, only r2c3 is still open. Place Clement there.",
+    "focus": [
+     [
+      1,
+      2
+     ]
+    ],
+    "elims": {
+     "F": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     1,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       1,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    1,
+    5
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Frances was alone in the area, but Adelaide must be on the Cliff Path, so Frances cannot be in it.",
+     "focus": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_ALONE_BLOCKED_ONE",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "owner": "F",
+       "bits": [
+        {
+         "templateKey": "FRAG_MUST_BE_IN",
+         "params": {
+          "suspects": [
+           "A"
+          ],
+          "room": "CLIFF_PATH"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Frances “was alone”: every tile that fits is ruled out except r2c6. Place Frances there.",
+    "focus": [
+     [
+      1,
+      5
+     ]
+    ],
+    "elims": {},
+    "suspect": "F",
+    "cell": [
+     1,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       1,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    2,
+    6
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r3c7. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      2,
+      6
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     2,
+     6
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       2,
+       6
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 1,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.0,
+   "elims_before_first_place": 0,
+   "last_fifth_t1_share": 0.5,
+   "hardest_last_pos": 0.857,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.667,
+   "late_elim_gap": 1,
+   "place_push": 5.14,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.833,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   1,
+   2,
+   2,
+   2,
+   3,
+   5,
+   30
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 2,
+  "shadow_candidates_before_last_two": 3,
+  "dark_known_at": 7,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "CAIRN",
+   "FIREPLACE",
+   "ICE",
+   "LANTERN",
+   "LOCKER",
+   "SHELF",
+   "SLED",
+   "TENT"
+  ],
+  "biome_props_in_clues": [
+   "CAIRN",
+   "FIREPLACE",
+   "LANTERN",
+   "SLED"
+  ],
+  "biome_props_load_bearing": [
+   "CAIRN",
+   "FIREPLACE",
+   "LANTERN",
+   "SLED"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 16,
+  "rules_used": [
+   "alone"
+  ],
+  "steps": 8,
+  "difficulty_score": 10,
+  "hardest_step_tier": 2,
+  "tall_scale": 1.6,
+  "model": "m-20261128-1007"
+ },
+ "daily": "2026-12-09"
+}
