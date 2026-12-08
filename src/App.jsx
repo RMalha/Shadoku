@@ -1,15 +1,8 @@
-import ShadokuApp from "./ShadokuApp";
-import { onSignIn, onSession, onSignOut, onCheckUsername, onUsernameChange, onAvatarChange, onDeleteAccount, takeAuthError } from "./auth.js";
+import ShadokuSite from "./ShadokuSite";
 
-// Read once, before the first render: the address bar is cleaned of ?auth_error=… at the same time.
-const AUTH_ERROR = takeAuthError();
-
+// www.shadoku.net is the game's front door since 2026-12-08 (ShadokuSite.jsx): Home, Play, About, Contact and the legal pages; the game
+// and its accounts live in the app (app.shadoku.net and Google Play). The old in-site game (ShadokuApp.jsx, with the sign-in hooks of
+// ./auth.js) is kept for the standalone bundle (src/bundle.py); auth.js stays for the app, which imports it.
 export default function App() {
-  return (
-    <ShadokuApp
-      onSignIn={onSignIn} onSession={onSession} onSignOut={onSignOut}
-      onCheckUsername={onCheckUsername} onUsernameChange={onUsernameChange} onAvatarChange={onAvatarChange} onDeleteAccount={onDeleteAccount}
-      authError={AUTH_ERROR}
-    />
-  );
+  return <ShadokuSite />;
 }

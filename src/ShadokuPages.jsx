@@ -5,7 +5,8 @@
  *   /about                 AboutPage     what Shadoku is, how a puzzle is made, the homage
  *   /contact               ContactPage   the e-mail, and what to put in a report
  *   /legal  (and /privacy) LegalPage     the terms and privacy text of the sign-in pop-up (the Play Store's privacy policy URL)
- *   /delete-account        DeleteAccountPage  how to delete an account and what goes (the Play Store's account deletion URL)
+ *   /delete-account        DeleteAccountPage  how to delete an account and what goes (the Play Store's account deletion URL); its button opens the game
+ *                                            (accounts live in the app since 2026-12-08: the website's router sends /play there)
  *   (any puzzle, gated)    AppGatePage   on an Android phone's browser, a puzzle opens "Play in the app" instead (src/platform.js PHONE_GATED)
  *   /profile               ProfilePage   (signed in) Info: avatar, codename, name, e-mail, sign-in provider; the avatar maker (ShadokuAvatar.jsx)
  *   /profile/stats                       Stats: contracts played and fulfilled, relics, hints, fastest time per difficulty
@@ -164,8 +165,6 @@ const DELETE_STEPS = 3; // ui.deleteAccount.app.1 …
 const DELETE_GONE = 6;  // ui.deleteAccount.gone.1 … (what functions/api/account.js erases)
 export function DeleteAccountPage({ go }) {
   const { t } = useLang();
-  const { user } = useAuth();
-  const modals = useModals();
   usePageTitle("page.deleteAccount");
   const list = (key, n, Tag = "ul") => (
     <Tag className="sh-page-list">
@@ -179,9 +178,7 @@ export function DeleteAccountPage({ go }) {
       <section className="sh-pcard">
         <h2 className="sh-type">{t("deleteAccount.app.h")}</h2>
         {list("app", DELETE_STEPS, "ol")}
-        {user
-          ? <button type="button" className="sh-btn" onClick={() => go("/profile")}>{t("deleteAccount.toProfile")}</button>
-          : <button type="button" className="sh-btn" onClick={modals.openSignIn}>{t("nav.signIn")}</button>}
+        <button type="button" className="sh-btn" onClick={() => go("/play")}>{t("site.toGame")}</button>
       </section>
       <section className="sh-pcard">
         <h2 className="sh-type">{t("deleteAccount.mail.h")}</h2>

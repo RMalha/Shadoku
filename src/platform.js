@@ -7,7 +7,9 @@
 // removed from the address bar. Use it for app-only features and wording, never for anything a player could
 // cheat with: anyone can add ?source=twa to a URL. The server cannot trust it either.
 //
-// The phone gate: on an Android phone's browser the puzzles are played in the Play Store app (ShadokuApp shows
+// The front door (2026-12-08): the website no longer plays; GAME_URL and APP_LETTER below say where its Play button goes.
+//
+// The phone gate (the old in-site game, still used by the standalone bundle's ShadokuApp): on an Android phone's browser the puzzles are played in the Play Store app (ShadokuApp shows
 // AppGatePage instead of a board). iPhones, tablets and computers play in the browser as before. The app, and the
 // site installed from the browser, are never gated: if the app's launch marker were ever lost, it falls back to
 // "installed" and still plays.
@@ -24,6 +26,9 @@ const PREVIEW_KEY = "shadoku-phonegate";
 /** The Play Store app's package name (Bubblewrap's packageId): permanent once published. */
 export const PLAY_PACKAGE = "net.shadoku.app";
 export const PLAY_URL = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`;
+/** Where the game is played in a browser (the app's browser build; the website is only the front door since 2026-12-08):
+ *  the website's Play button and every old game address (/play/<name>, /daily, /profile, /community…) go there. */
+export const GAME_URL = "https://app.shadoku.net/";
 /** The host the app opens (its Digital Asset Links live there: /.well-known/assetlinks.json). */
 export const APP_HOST = "www.shadoku.net";
 /** The launch switch: true once the app is public on Google Play. */
@@ -70,6 +75,9 @@ export const IS_ANDROID_APP = PLATFORM === "android";
 export const IS_APP = PLATFORM !== "web";
 /** True on an Android phone's browser. */
 export const IS_ANDROID_PHONE = isAndroidPhone();
+/** The website's front door (src/ShadokuSite.jsx): an Android phone is not sent to GAME_URL, it gets the letter that points to the
+ *  Google Play app. `?phonegate=preview` shows the letter in any browser tab, to try it on a computer. */
+export const APP_LETTER = IS_ANDROID_PHONE || LAUNCH.preview;
 /** Puzzles open the "Play in the app" page instead of the board: an Android phone's browser, once the switch is on (or in a preview tab). */
 export const PHONE_GATED = PLATFORM === "web" && (LAUNCH.preview || (PHONE_GATE && IS_ANDROID_PHONE));
 

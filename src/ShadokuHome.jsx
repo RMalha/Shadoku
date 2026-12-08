@@ -129,6 +129,7 @@ export const STRINGS = {
     "nav.pDaily": "Daily Contracts",
     "nav.about": "About",
     "nav.contact": "Contact",
+    "nav.play": "Play",
     "nav.home": "← Home",
     "nav.help": "Help",
 
@@ -205,8 +206,17 @@ export const STRINGS = {
     "env.initiate": "INITIATE: S. H. ADOW",
     "env.status": "STATUS: AWAITING YOUR SIGNATURE",
 
+    /* The website's front door (ShadokuSite.jsx, 2026-12-08): the game lives in the app; an Android phone gets the letter */
+    "site.opening": "Opening the game…",
+    "site.toGame": "Open the game",
+    "site.letter.title": "Your contracts are waiting in the app",
+    "site.letter.text": "On an Android phone, Shadoku is played in the free Shadoku app from Google Play: the Story, the Daily Contract, the duels and everything else the Syndicate has in store.",
+    "site.letter.open": "Already have it? Open the app",
+    "site.letter.desktop": "On a computer, a tablet or an iPhone, Shadoku plays in the browser at app.shadoku.net.",
+    "site.letter.sign": "The Syndicate",
+
     "coffee.title": "Support Shadoku",
-    "coffee.text": "Shadoku is free, with no ads. If the contracts kept you up at night, you can buy me a coffee.",
+    "coffee.text": "Shadoku is free to play. If the contracts kept you up at night, you can buy me a coffee.",
     "coffee.link": "Buy me a coffee",
 
     "homage.title": "An Homage to Murdoku",
@@ -899,15 +909,14 @@ export function LanguageSelector() {
   );
 }
 
-/** The site's pages, in menu order: [{ to, key }] (labels: t(`nav.${key}`)); a `heading` has no page and heads the `sub` pages after it. */
-export const SITE_PAGES = [{ to: "/", key: "pHome" }, { key: "pContracts", heading: true }, { to: "/play", key: "pStory", sub: true }, { to: "/daily", key: "pDaily", sub: true },
-  { key: "pCommunity", heading: true }, { to: "/community/create", key: "pCreate", sub: true }, { to: "/community", key: "pCommunityPuzzles", sub: true },
-  { to: "/about", key: "about", sep: true }, { to: "/contact", key: "contact" }];
+/** The site's pages, in menu order: [{ to, key }] (labels: t(`nav.${key}`)). Since 2026-12-08 the website is the game's front door: Home, Play
+ *  (the router sends /play to the game, or to the Android letter: src/ShadokuSite.jsx), About, Contact. A new page (the Book, later) is one
+ *  more entry here, its ui.nav.<key> label and its route in ShadokuSite.jsx PAGES. */
+export const SITE_PAGES = [{ to: "/", key: "pHome" }, { to: "/play", key: "play" }, { to: "/about", key: "about" }, { to: "/contact", key: "contact" }];
 
 /**
- * The site header shared by every page: logo + `extra` + language + sign-in (or the codename chip) + a ☰ button whose dropdown lists
- * the pages (SITE_PAGES), then Sign In, or (signed in) the Profile group: Info, Stats, Collection, Log Out. `current` marks the page you
- * are on; `onNav(to)` navigates (default: useNav()).
+ * The site header shared by every page: logo + `extra` + the pages (SITE_PAGES) as links on a wide window + language + a ☰ button whose
+ * dropdown lists the same pages (a phone). `current` marks the page you are on; `onNav(to)` navigates (default: useNav()).
  */
 export function SiteHeader({ onLogo, extra = null, style, current = "", onNav }) {
   const ctxNav = useNav();
@@ -918,6 +927,7 @@ export function SiteHeader({ onLogo, extra = null, style, current = "", onNav })
       </button>
       <div className="sh-header-r">
         {extra && <span className="sh-hide-m sh-extra">{extra}</span>}
+        <SiteNav current={current} onNav={onNav} />
         <HeaderControls />
         <SiteMenu current={current} onNav={onNav} />
       </div>
@@ -925,18 +935,29 @@ export function SiteHeader({ onLogo, extra = null, style, current = "", onNav })
   );
 }
 
+/** The site's pages as a row of links in the header (a wide window; a phone has the ☰ menu instead). */
+export function SiteNav({ current = "", onNav }) {
+  const { t } = useLang();
+  const ctxNav = useNav();
+  return (
+    <nav className="sh-topnav" aria-label={t("nav.menu")}>
+      {SITE_PAGES.map((m) => (
+        <a key={m.to} href={m.to} className={m.to === current ? "on" : ""} aria-current={m.to === current ? "page" : undefined}
+          onClick={(e) => { e.preventDefault(); (onNav || ctxNav)(m.to); }}>{t(`nav.${m.key}`)}</a>
+      ))}
+    </nav>
+  );
+}
+
 /** The ☰ button and its dropdown of site pages. Any tap outside the two (the codename chip too) closes it. The dropdown
  *  hangs from the nearest positioned box: the site header, or the game's own header on a phone (ShadokuGame `headEnd`). */
 export function SiteMenu({ current = "", onNav }) {
   const { t } = useLang();
-  const modals = useModals();
   const ctxNav = useNav();
   const [open, setOpen] = useState(false);
-  const [folded, toggle] = useMenuFold();
   const ref = useRef(null);
   useDismiss(open, setOpen, ref);
   const nav = (to) => { setOpen(false); (onNav || ctxNav)(to); };
-  const initiated = !!store.get(TUTORIAL_KEY);
   const link = (to, label, cls = "") => (
     <a key={to} href={to} className={`${cls}${to === current ? " on" : ""}`} aria-current={to === current ? "page" : undefined} onClick={(e) => { e.preventDefault(); nav(to); }}>{label}</a>
   );
@@ -947,13 +968,7 @@ export function SiteMenu({ current = "", onNav }) {
       </button>
       {open && (
         <nav className="sh-menu" aria-label={t("nav.menu")}>
-          {SITE_PAGES.map((m, i) => (m.heading ? <button key={m.key} type="button" className="sh-menu-h" aria-expanded={!folded.has(m.key)} onClick={() => toggle(m.key)}>{t(`nav.${m.key}`)}<span className="fold" aria-hidden="true" /></button>
-            : m.sub && folded.has(SITE_PAGES.slice(0, i).reverse().find((x) => x.heading).key) ? null // its group (Contracts, Community) is folded
-            : m.to === "/play" && !initiated
-              ? <button key={m.to} type="button" className="sub" onClick={() => { setOpen(false); modals.openInitiation(); }}>{t("nav.pInitiation")}</button> // before the initiation: its envelope, not the story
-              : m.to === "/daily" && !initiated // the daily contracts open after the initiation too: locked, it offers the initiation
-                ? <button key={m.to} type="button" className="sub" title={t("game.lockTip")} onClick={() => { setOpen(false); modals.openInitiation(); }}>{t("nav.pDaily")} <span aria-hidden="true">🔒</span></button>
-                : link(m.to, t(`nav.${m.key}`), m.sub ? "sub" : m.sep ? "sh-menu-sep" : "")))}
+          {SITE_PAGES.map((m) => link(m.to, t(`nav.${m.key}`)))}
         </nav>
       )}
     </div>
@@ -997,8 +1012,9 @@ export function SiteFooter() {
     </footer>
   );
 }
+/** The header's controls: the language (the website has no sign-in since 2026-12-08: accounts live in the app). */
 export function HeaderControls() {
-  return <div className="sh-controls"><LanguageSelector /><UserPill /></div>;
+  return <div className="sh-controls"><LanguageSelector /></div>;
 }
 
 /* ═════════════════════════ SHOWCASE FRAMES ═════════════════════════ */
@@ -1435,7 +1451,7 @@ function InitiationModal({ onClose, onStart, onSkip }) {
 }
 
 /* ═════════════════════════ PAGE ═════════════════════════ */
-function HomeInner({ onPlay, onStart, onSkip, onNav, screenshots }) {
+function HomeInner({ onPlay, onStart, onSkip, onNav, screenshots, envelope = null, account = true }) {
   const { t } = useLang();
   const shots = Array.isArray(screenshots) ? screenshots : [];
   const [envVisible, setEnvVisible] = useState(false);
@@ -1468,7 +1484,7 @@ function HomeInner({ onPlay, onStart, onSkip, onNav, screenshots }) {
         </section>
 
         <section className="sh-env-section" aria-label={t("env.contract")}>
-          <Envelope onPlay={onPlay} onStart={onStart} onSkip={onSkip} />
+          {envelope || <Envelope onPlay={onPlay} onStart={onStart} onSkip={onSkip} />}
         </section>
 
         <div id="sh-story" className="sh-story">
@@ -1480,7 +1496,7 @@ function HomeInner({ onPlay, onStart, onSkip, onNav, screenshots }) {
           <Showcase3 shot={shots[2]} />
         </div>
 
-        <CredentialsCard />
+        {account && <CredentialsCard />}
 
         <aside className="sh-homage" aria-labelledby="sh-homage-h">
           <span className="sh-homage-ico" aria-hidden="true">🔍</span>
@@ -1510,14 +1526,16 @@ function HomeInner({ onPlay, onStart, onSkip, onNav, screenshots }) {
  *  onStart     the first visit's "Accept the contract": opens the tutorial puzzle itself (falls back to onPlay)
  *  onSkip      "Skip Initiation" under that envelope: marks the initiation done and opens the contracts page
  *  screenshots optional static images that replace the live showcases
+ *  envelope    an element drawn instead of the contract envelope (the website's front door: ShadokuSite.jsx DrawnEnvelope)
+ *  account     false: no Syndicate Credentials card (sign-in lives in the app since 2026-12-08)
  */
-export default function ShadokuHome({ onPlay, onStart, onSkip, onNav, screenshots, ...authHooks }) {
+export default function ShadokuHome({ onPlay, onStart, onSkip, onNav, screenshots, envelope = null, account = true, ...authHooks }) {
   const hasProviders = useContext(LangCtx);
   const play = onPlay || (() => {
     pushPath("/play");
     try { window.dispatchEvent(new PopStateEvent("popstate")); } catch { /* noop */ }
   });
-  const body = <HomeInner onPlay={play} onStart={onStart} onSkip={onSkip} onNav={onNav} screenshots={screenshots} />;
+  const body = <HomeInner onPlay={play} onStart={onStart} onSkip={onSkip} onNav={onNav} screenshots={screenshots} envelope={envelope} account={account} />;
   return hasProviders ? body : <ShadokuProviders {...authHooks}>{body}</ShadokuProviders>;
 }
 
@@ -1544,6 +1562,10 @@ svg{direction:ltr}
 .sh-controls,.sh-userpill{display:flex;align-items:center;gap:10px}
 .sh-header{box-sizing:border-box}.sh-header-r{display:flex;align-items:center;gap:10px}.sh-extra{display:inline-flex}
 .sh-menuwrap{display:contents} /* the dropdown keeps hanging from the header */
+.sh-topnav{display:none;align-items:center;gap:2px}
+.sh-topnav a{padding:8px 14px;border-radius:9px;color:var(--sh-cream);text-decoration:none;font:600 16px 'Barlow',sans-serif;white-space:nowrap}
+.sh-topnav a:hover,.sh-topnav a:focus-visible{background:rgba(217,155,38,.14);outline:none}.sh-topnav a.on{color:var(--sh-brass)}
+@media (min-width:961px){.sh-header .sh-topnav{display:flex}.sh-header .sh-burger{display:none}}
 .sh-burger{display:inline-flex;align-items:center;justify-content:center;width:40px;height:38px;padding:0;border-radius:10px;border:1px solid #34344a;background:#1c1c25;color:var(--sh-cream);cursor:pointer}
 .sh-burger:hover,.sh-burger[aria-expanded=true]{border-color:var(--sh-brass);color:var(--sh-brass)}
 .sh-header .sh-select,.sh-header .sh-btn,.sh-header .sh-burger{min-height:40px;height:40px} /* 40px tap targets; the 40px logo sets the header height anyway */
