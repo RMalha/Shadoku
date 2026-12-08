@@ -181,6 +181,36 @@ const DEV = { env: { ...baseEnv, DEV_BILLING: "1" }, host: LOCAL };
   eq("a banned sign-in that was deleted as inactive is still banned", (await app("POST", "/api/app/auth/google", undefined, { body: { sub: "9540004" } })).status, 403);
 }
 
+/* ───────────── the fresh start of the switch to the app (task=reset, 2026-12-08) ───────────── */
+{
+  const name = (id, codename) => { kv.set(`user:${id}`, JSON.stringify({ username: codename })); kv.set(`name:${codename.toLowerCase()}`, id); };
+  NOW += DAY;
+  const t1 = await phone("9560001"); name(t1.account.id, "Tester_1"); // a closed tester with the app
+  name("github:9560002", "Tester_2"); kv.set("progress:github:9560002", "{}"); // a tester known only to the website
+  const closed = await phone("9560003"); name(closed.account.id, "Closed_1"); // another closed tester
+  const oldGuest = await guest();
+  name("google:9560004", "Web_1"); kv.set("progress:google:9560004", "{}"); d1.raw.prepare("INSERT INTO players (id, codename, updated) VALUES ('google:9560004', 'Web_1', 0)").run();
+  name("google:9560005", "Web_2"); // a website player who will open the public app
+  NOW += 3600 * 1000;
+  const launch = NOW; // the public launch
+  NOW += 3600 * 1000;
+  const play = await phone("9560006"), playGuest = await guest(), webToApp = await phone("9560005");
+  const mine = await phone("9560007"); name(mine.account.id, "Mine_1"); // the author's own account, in the app after the launch, to be reset too
+  const keep = "keep=Tester_1,tester_2", erase = "erase=Mine_1,Nobody_9";
+  eq("the reset needs the codenames to keep and a launch time in the past", [(await cron(`task=reset&before=${launch}`)).status, (await cron(`task=reset&${keep}`)).status, (await cron(`task=reset&${keep}&before=${NOW + DAY}`)).status, (await cron(`task=reset&keep=bad name&before=${launch}`)).status, (await hit("POST", `/api/cron/retention?task=reset&${keep}&before=${launch}`)).status, (await cron(`task=reset&${keep}&erase=TESTER_1&before=${launch}`)).status], [400, 400, 400, 400, 401, 400]);
+  const dry = await cron(`task=reset&${keep}&${erase}&before=${launch}&dry=1`);
+  eq("a dry run counts the testers it keeps and erases nothing", [dry.status, dry.body.keep, dry.body.keepMissing, dry.body.erase, dry.body.eraseMissing, dry.body.erased, dry.body.due.app > 1, dry.body.due.site > 1, kv.has("name:closed_1")], [200, 2, [], 1, ["Nobody_9"], 0, true, true, true]);
+  const typo = await cron(`task=reset&keep=Tester_1,Tester_X&before=${launch}`);
+  eq("a codename to keep that nobody holds stops it before anything is erased", [typo.status, typo.body.error, typo.body.keepMissing, typo.body.erased, kv.has("name:closed_1")], [409, "keep_missing", ["Tester_X"], 0, true]);
+  let calls = 0, erased = 0, r;
+  do { r = await cron(`task=reset&${keep}&${erase}&before=${new Date(launch).toISOString()}&limit=25`); erased += r.body.erased || 0; calls++; } while (r.status === 200 && r.body.more && calls < 200);
+  eq("it runs in pieces until nothing is due", [r.status, r.body.more, erased === dry.body.due.app + dry.body.due.site, (await cron(`task=reset&${keep}&${erase}&before=${launch}&dry=1`)).body.due], [200, false, true, { app: 0, site: 0 }]);
+  const works = async (s) => (await app("GET", "/api/app/wallet", s.token)).status;
+  eq("the testers, the Play players and the website player who opened the app since keep their accounts", [await works(t1), kv.get("name:tester_1"), kv.get("name:tester_2"), kv.has("progress:github:9560002"), await works(play), await works(playGuest), await works(webToApp), kv.get("name:web_2")], [200, t1.account.id, "github:9560002", true, 200, 200, 200, "google:9560005"]);
+  eq("everyone else is gone, on both sides, and their codenames are free", [await works(closed) === 200, await works(oldGuest) === 200, kv.has("name:closed_1"), kv.has("name:web_1"), kv.has("progress:google:9560004"), one("SELECT COUNT(*) AS n FROM players WHERE id = 'google:9560004'").n, one("SELECT COUNT(*) AS n FROM accounts WHERE id = ?", closed.account.id).n], [false, false, false, false, false, 0, 0]);
+  eq("a codename on the erase list goes even though it joined after the launch", [await works(mine) === 200, kv.has("name:mine_1")], [false, false]);
+}
+
 console.log(`${n} checks, ${bad.length} failed`);
 bad.forEach((b) => console.log("  FAIL " + b));
 process.exit(bad.length ? 1 : 0);

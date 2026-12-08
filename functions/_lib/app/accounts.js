@@ -34,7 +34,7 @@
  * 409 (guest_progress, account_exists, linked_elsewhere) the answer carries a `resume` ticket (handoff.js) that stands in for
  * the proof for 10 minutes, from the same account's token only.
  */
-import { sessionAlive, getRecord, getProgress, deleteRecord } from "../auth.js";
+import { sessionAlive, getRecord, getProgress, deleteRecord, getCodename } from "../auth.js";
 import { readBody, seenStatement } from "../db.js";
 import { limit } from "../ratelimit.js";
 import { postFrom, when, wrote, newOp, openWallet } from "./ledger.js";
@@ -50,12 +50,15 @@ const cleanInstall = (v) => (typeof v === "string" && CLIENT_ID_RE.test(v) ? v :
 const cleanVersion = (v) => (typeof v === "string" && /^[0-9A-Za-z .+_()-]{1,40}$/.test(v) ? v : "");
 const providerOf = (id) => id.slice(0, id.indexOf(":"));
 
-/** What the phone keeps after a sign-in: the token, when it runs out, who it is. */
+/** What the phone keeps after a sign-in: the token, when it runs out, who it is. `account.name` is the account's codename ("" = none; never
+ *  for a guest): the app's contract (app/src/net/session.js adoptSession) needs it to show a codename set on the website and to move the
+ *  phone's only to an account that has none. Missing until 2026-12-08, so the app asked a website player for a codename again.
+ *  (`name` here is the provider's display name, sealed in the token: not the codename.) */
 async function session(env, { id, kind, provider, name = "", avatar = "", device }) {
   return {
     token: await sealAppToken(env, { id, dev: device, provider, name, avatar }),
     expires: Date.now() + APP_TOKEN_SEC * 1000,
-    account: { id, kind, provider },
+    account: { id, kind, provider, ...(kind === "guest" ? {} : { name: await getCodename(env, id) }) },
     device,
   };
 }

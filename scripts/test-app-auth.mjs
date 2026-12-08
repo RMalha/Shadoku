@@ -309,7 +309,7 @@ async function afternoon(token) {
   const dev = (opt) => call("POST /auth/dev", { body: { name: "Agent_7" }, ...opt });
   eq("the test sign-in does not exist without DEV_LOGIN, nor away from localhost", [(await dev()).status, (await dev({ env: { DEV_LOGIN: "1" } })).status, (await dev({ env: { DEV_LOGIN: "1" }, host: "https://app-phase-2.shadoku.pages.dev" })).status], [404, 404, 404]);
   const d = await dev({ env: { DEV_LOGIN: "1" }, host: LOCAL });
-  eq("…on localhost it signs in the test player /api/auth/dev/login makes", [d.status, d.body.account, (await call("POST /auth/dev", { body: { name: "x" }, env: { DEV_LOGIN: "1" }, host: LOCAL })).status], [200, { id: "dev:agent_7", kind: "full", provider: "dev" }, 401]);
+  eq("…on localhost it signs in the test player /api/auth/dev/login makes", [d.status, d.body.account, (await call("POST /auth/dev", { body: { name: "x" }, env: { DEV_LOGIN: "1" }, host: LOCAL })).status], [200, { id: "dev:agent_7", kind: "full", provider: "dev", name: "" }, 401]);
   eq("a provider that does not exist signs nobody in", [(await call("POST /auth/link", { token: d.body.token, body: { provider: "apple", code: "x" } })).status, (await call("POST /auth/link", { token: d.body.token, body: { provider: "pgs", code: "x" } })).status], [503, 401]);
 }
 
@@ -322,7 +322,7 @@ async function afternoon(token) {
   eq("the guest's afternoon", [had.coins, had.hints, had.inventory, had.streak.current, had.social.instagram, had.hintsToday.used], [70, 3, { pack_silver: 1 }, 1, "claimed", 1]);
 
   const s = await signIn(1001, { token: g.token, body: { coins: 99999, merge: { coins: 99999 }, account: "google:rich" } });
-  eq("signing in answers a token for the Google account, on the same device", [s.status, s.body.account, s.body.device, (await unseal(baseEnv, s.body.token)).name], [200, { id: T, kind: "full", provider: "google" }, g.device, "Player 1001"]);
+  eq("signing in answers a token for the Google account, on the same device", [s.status, s.body.account, s.body.device, (await unseal(baseEnv, s.body.token)).name], [200, { id: T, kind: "full", provider: "google", name: "" }, g.device, "Player 1001"]);
   eq("…and says what came along", s.body.merge, { result: "moved", coins: 70, hints: 3 });
   const has = file(await state(s.body.token));
   eq("THE GUEST KEEPS ITS COINS: the account has them, the guest account has none", [coins(T), wallet(T).hints, wallet(G)], [70, 3, { coins: 0, hints: 0 }]);
@@ -430,7 +430,9 @@ async function afternoon(token) {
   kv.set("user:google:2003", JSON.stringify({ username: "WebOnly_1" }));
   const w = await guest();
   await afternoon(w.token);
-  eq("an account that only ever used the website takes the guest whole", [(await signIn(2003, { token: w.token })).body.merge, wallet("google:2003")], [{ result: "moved", coins: 70, hints: 3 }, { coins: 70, hints: 3 }]);
+  const web = await signIn(2003, { token: w.token });
+  eq("an account that only ever used the website takes the guest whole", [web.body.merge, wallet("google:2003")], [{ result: "moved", coins: 70, hints: 3 }, { coins: 70, hints: 3 }]);
+  eq("…and the app is told the codename it chose on the website (account.name; 2026-12-08: the app asked for one again)", web.body.account.name, "WebOnly_1");
   // …and an account that only looked at the app (dealt its quests, opened a social card? no: a visit is history)
   const looked = await signIn(2004);
   await call("GET /bootstrap", { token: looked.body.token }); await state(looked.body.token);
@@ -483,7 +485,7 @@ async function afternoon(token) {
   // signing in with the second provider (it has no endpoint yet: the sign-in itself is called, as its endpoint will call it)
   const signInWith = async (who, token, body = {}) => { const request = requestOf("POST /auth/google", { token, body }); const door = await appDoor(request, baseEnv); return signInCore(door, request, { name: "", avatar: "", ...who }, body); };
   const linked = await signInWith({ provider: "github", sub: "77" }, g.token, { leaveGuest: true });
-  eq("that sign-in now opens the account it was linked to (and a guest's new contract counts there)", [linked.status, linked.body.account, linked.body.merge.result, coins(A), rows("SELECT id FROM accounts WHERE id = 'github:77'").length], [200, { id: A, kind: "full", provider: "github" }, "solves", 35, 0]);
+  eq("that sign-in now opens the account it was linked to (and a guest's new contract counts there)", [linked.status, linked.body.account, linked.body.merge.result, coins(A), rows("SELECT id FROM accounts WHERE id = 'github:77'").length], [200, { id: A, kind: "full", provider: "github", name: "" }, "solves", 35, 0]);
   eq("…and the account lists both", (await call("GET /bootstrap", { token: linked.body.token })).body.account.signIns, ["google", "github"]);
   eq("linking it again changes nothing", [(await link(a.body.token, "github", "77")).body, one("SELECT COUNT(*) AS n FROM identities").n], [{ ok: true, duplicate: true, signIns: ["google", "github"] }, 1]);
   eq("one sign-in per provider", [(await link(a.body.token, "github", "78")).body.error, (await link(a.body.token, "google", "4999")).body.error], ["provider_linked", "provider_linked"]);
@@ -510,7 +512,7 @@ async function afternoon(token) {
   const code = pgsCode("g1001");
   pgsSeen = [];
   const s = await pgs(code, { token: g.token, body: { appVersion: "2.0.0" } });
-  eq("a Play Games code signs the phone in to pgs:<playerId>, the guest's things along", [s.status, s.body.account, s.body.device, s.body.merge, wallet("pgs:g1001"), (await unseal(baseEnv, s.body.token)).name], [200, { id: "pgs:g1001", kind: "full", provider: "pgs" }, g.device, { result: "moved", coins: 70, hints: 3 }, { coins: 70, hints: 3 }, "Gamer g1001"]);
+  eq("a Play Games code signs the phone in to pgs:<playerId>, the guest's things along", [s.status, s.body.account, s.body.device, s.body.merge, wallet("pgs:g1001"), (await unseal(baseEnv, s.body.token)).name], [200, { id: "pgs:g1001", kind: "full", provider: "pgs", name: "" }, g.device, { result: "moved", coins: 70, hints: 3 }, { coins: 70, hints: 3 }, "Gamer g1001"]);
   eq("…the server made the exchange itself, with its own client and secret, for an Android code (no redirect address)", pgsSeen.map((f) => [f.client_id, f.client_secret, f.grant_type, f.redirect_uri, f.code === code]), [[PGS_CLIENT, "pgs-secret", "authorization_code", "", true]]);
   eq("the code works once", [(await pgs(code, { token: s.body.token })).status, (await pgs(code)).body.error], [401, "invalid"]);
   eq("a new code for the same player opens the same account", (await pgs(pgsCode("g1001"))).body.account.id, "pgs:g1001");
@@ -557,7 +559,7 @@ async function afternoon(token) {
   const gh = (body, token, env) => call("POST /auth/github", { token, body, env });
   eq("a wrong verifier, or none, gets nothing, and leaves the code to the phone that has the right one", [(await gh({ code: t.code, verifier: randomToken(48) }, g.token)).status, (await gh({ code: t.code }, g.token)).status, (await gh({ code: t.code, verifier: "short" }, g.token)).status, one("SELECT COUNT(*) AS n FROM app_signin_codes WHERE sub = '5150'").n], [401, 401, 401, 1]);
   const s = await gh({ code: t.code, verifier: v, appVersion: "2.1.0" }, g.token);
-  eq("code and verifier sign the phone in to the website's GitHub account, the guest along", [s.status, s.body.account, s.body.merge, s.body.device, coins("github:5150"), (await unseal(baseEnv, s.body.token)).name], [200, { id: "github:5150", kind: "full", provider: "github" }, { result: "moved", coins: 25, hints: 0 }, g.device, 25, "Octo Cat"]);
+  eq("code and verifier sign the phone in to the website's GitHub account, the guest along", [s.status, s.body.account, s.body.merge, s.body.device, coins("github:5150"), (await unseal(baseEnv, s.body.token)).name], [200, { id: "github:5150", kind: "full", provider: "github", name: "" }, { result: "moved", coins: 25, hints: 0 }, g.device, 25, "Octo Cat"]);
   eq("the code works once", [(await gh({ code: t.code, verifier: v })).body.error, one("SELECT COUNT(*) AS n FROM app_signin_codes WHERE sub = '5150'").n], ["invalid", 0]);
   const late = await githubTab("5150");
   NOW += 61 * 1000;

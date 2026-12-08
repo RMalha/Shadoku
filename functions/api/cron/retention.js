@@ -6,12 +6,17 @@
 //   duels      1v1 matches nobody came back to are brought up to now, so they end and their ratings settle (duel.js)  → { due, closed }
 //   voided     Google Play's list of refunded and revoked purchases is compared with ours; each is taken back once (billing.js sweepVoided)
 //              → { listed, due, voided, more }, or { skipped: "billing_unavailable" } while Play billing is not set up
+//   reset      ONE-OFF, the website's switch to the app (2026-12-08): every account is erased except the ones holding the codenames in
+//              `keep` (comma-separated, required) and the app accounts made at or after `before` (ms or an ISO date, required: the public
+//              launch); at most `limit` (1 to 25, default 10) per call, call again while `more` (retention.js resetAccounts)
+//              `erase` (comma-separated, optional): codenames erased even when the rules would keep them (a name in both: 400)
+//              → { keep, keepMissing, erase, eraseMissing, due: { app, site }, erased, more }; a `keep` codename nobody holds: 409 keep_missing, nothing erased
 // `dry=1` counts and deletes nothing. No answer ever names an account.
 // Called by the Worker in tools/cloud/retention with `Authorization: Bearer <CRON_SECRET>` (a Pages secret of 32+ characters).
 // Without the secret set the endpoint does not exist for anybody: 503. It reads no cookie and no app token.
-import { json, sha256b64u } from "../../_lib/auth.js";
+import { json, sha256b64u, USERNAME_RE } from "../../_lib/auth.js";
 import { clock } from "../../_lib/app/context.js";
-import { sweepExpired, backfillSeen, eraseInactive } from "../../_lib/retention.js";
+import { sweepExpired, backfillSeen, eraseInactive, resetAccounts } from "../../_lib/retention.js";
 import { sweepDuels } from "../../_lib/app/duel.js";
 import { sweepVoided } from "../../_lib/app/billing.js";
 import { billingVerifier } from "../../_lib/app/verifiers.js";
@@ -40,6 +45,18 @@ export async function onRequestPost({ request, env }) {
     if (out.error === "unconfigured") return json({ ok: true, task, dry, skipped: "billing_unavailable" }); // nothing is sold yet: nothing to compare
     if (out.error) return json({ error: out.error }, 502);
     console.log(JSON.stringify({ at: "retention", task, dry, listed: out.listed, due: out.due, voided: out.voided, more: out.more }));
+    return json({ ok: true, task, dry, ...out });
+  }
+  if (task === "reset") {
+    const names = (k) => (url.searchParams.get(k) || "").split(",").map((n) => n.trim()).filter(Boolean);
+    const keep = names("keep"), erase = names("erase"), lower = new Set(keep.map((n) => n.toLowerCase()));
+    const raw = url.searchParams.get("before") || "", before = /^\d+$/.test(raw) ? Number(raw) : Date.parse(raw);
+    if (!keep.length || [...keep, ...erase].some((n) => !USERNAME_RE.test(n)) || erase.some((n) => lower.has(n.toLowerCase())) || !Number.isFinite(before) || before > now) return json({ error: "format" }, 400);
+    const limit = Math.min(25, Math.max(1, parseInt(url.searchParams.get("limit") || "10", 10) || 10));
+    const out = await resetAccounts(env, { keep, erase, before, limit, dry });
+    console.log(JSON.stringify({ at: "retention", task, dry, keep: out.keep, keepMissing: out.keepMissing, erase: out.erase, eraseMissing: out.eraseMissing, due: out.due, erased: out.erased, more: out.more, error: out.error }));
+    if (out.error === "storage") return json({ error: "storage" }, 503);
+    if (out.error) return json({ ...out, ok: false }, 409);
     return json({ ok: true, task, dry, ...out });
   }
   return json({ error: "format" }, 400);

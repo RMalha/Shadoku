@@ -23,7 +23,7 @@
  * "Seen" is the table account_seen (db.js): a signed-in page load on the site (api/auth/session.js) or any call of the app with
  * its token (app/context.js) notes it, once a day. An account that predates the table gets its row from `backfill`.
  */
-import { endSessions, deleteRecord } from "./auth.js";
+import { endSessions, deleteRecord, codenameOwner } from "./auth.js";
 import { db, erasePlayer, ERRORS_KEEP_DAYS } from "./db.js";
 import { eraseAppAccount, ERASED_ACCOUNT } from "./app/context.js";
 
@@ -133,4 +133,62 @@ export async function eraseInactive(env, { now = Date.now(), limit = 1, dry = fa
     erased++;
   }
   return { erased, corrected, more: due.length > limit };
+}
+
+/**
+ * The fresh start of the website's switch to the app (the author, 2026-12-08: "testers who've been closed testing the game on android
+ * should keep their accounts (Malha2, Zetsubou, nihamk16, PnkBstrEdz). other accounts should be deleted and people should start over";
+ * the players of the public Android app keep theirs). One-off, POST /api/cron/retention?task=reset.
+ *
+ * Kept: the accounts holding the `keep` codenames (and the guests merged into them), and every app account made at or after `before`
+ * (the public launch: those are Play players; a website account that opened the app since has its app row from then, so it stays too).
+ * Erased, like a deletion (eraseAccount): every other app account (the closed test's, guests included) and every account known only
+ * to the website (a codename, an avatar, saved progress, a ranking row, a rating or a puzzle, and no app account).
+ * `erase`: codenames erased whatever the rules above say (the author's own GitHub account, TheGamerX, 2026-12-08: "it should be reset
+ * as well", though it may sign in to the public app before the switch); a name nobody holds is only counted (`eraseMissing`).
+ * Refused (`keepMissing`) while a `keep` codename belongs to nobody: a typo must not erase a tester. At most `limit` per call;
+ * `dry`: count only. No answer names an account. → { keep, keepMissing, erase, eraseMissing, due: { app, site }, erased, more } | { error }
+ */
+export async function resetAccounts(env, { keep = [], erase = [], before, limit = 10, dry = false } = {}) {
+  const d = await db(env);
+  if (!d) return { error: "storage" };
+  const have = await tablesOf(d);
+  const owners = await Promise.all(keep.map((name) => codenameOwner(env, name)));
+  const keepMissing = keep.filter((_, i) => !owners[i]);
+  const kept = new Set(owners.filter(Boolean));
+  const doomedOwners = await Promise.all(erase.map((name) => codenameOwner(env, name)));
+  const eraseMissing = erase.filter((_, i) => !doomedOwners[i]), doomed = new Set(doomedOwners.filter(Boolean));
+  const app = have.has("accounts") ? (await d.prepare("SELECT id, created, merged_into FROM accounts").all()).results : [];
+  const appIds = new Set(app.map((a) => a.id));
+  for (const a of app) if (a.created >= before) kept.add(a.id);
+  for (const id of doomed) kept.delete(id);
+  for (const a of app) if (a.merged_into && kept.has(a.merged_into)) kept.add(a.id);
+  for (const a of app) if (a.merged_into && doomed.has(a.merged_into)) kept.delete(a.id);
+  const dueApp = app.filter((a) => !kept.has(a.id)).map((a) => a.id);
+  const site = new Set();
+  const sources = [["players", "id"], ["puzzles", "author_id"], ["ratings", "user_id"], ["account_seen", "id"]].filter(([t]) => have.has(t));
+  for (const [t, col] of sources) for (const r of (await d.prepare(`SELECT DISTINCT ${col} AS id FROM ${t}`).all()).results) if (r.id) site.add(r.id);
+  if (env.SHADOKU_KV && typeof env.SHADOKU_KV.list === "function") {
+    for (const prefix of ["user:", "progress:"]) {
+      let cursor;
+      for (;;) {
+        const list = await env.SHADOKU_KV.list({ prefix, cursor });
+        for (const k of list.keys) site.add(k.name.slice(prefix.length));
+        if (list.list_complete || !list.cursor) break;
+        cursor = list.cursor;
+      }
+    }
+  }
+  const dueSite = [...site].filter((id) => !appIds.has(id) && !kept.has(id)).sort();
+  const due = [...dueApp.sort(), ...dueSite];
+  const out = { keep: keep.length - keepMissing.length, keepMissing, erase: erase.length - eraseMissing.length, eraseMissing, due: { app: dueApp.length, site: dueSite.length }, erased: 0, more: due.length > 0 };
+  if (dry) return out;
+  if (keepMissing.length) return { ...out, error: "keep_missing" };
+  for (const id of due.slice(0, limit)) {
+    await eraseAccount(env, id);
+    if (have.has("account_seen")) await d.prepare("DELETE FROM account_seen WHERE id = ?").bind(id).run();
+    out.erased++;
+  }
+  out.more = due.length > limit;
+  return out;
 }
