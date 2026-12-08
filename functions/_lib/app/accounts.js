@@ -299,7 +299,7 @@ export const proofFailure = (who) => ({ status: IDENTITY_FAIL[who.error], body: 
 const RESUMABLE = ["guest_progress", "account_exists", "linked_elsewhere"];
 /** A 409 that the player may answer later, for a one-time proof: + `resume`, for account `by` (the token that asked). */
 export async function withResume(env, who, by, out) {
-  if (out.status !== 409 || !ONE_TIME.has(who.provider) || !RESUMABLE.includes(out.body.error) || !by) return out;
+  if (out.status !== 409 || !(ONE_TIME.has(who.provider) || who.oneTime) || !RESUMABLE.includes(out.body.error) || !by) return out;
   return { ...out, body: { ...out.body, resume: await sealResume(env, who, by) } };
 }
 

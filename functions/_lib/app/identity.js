@@ -141,6 +141,12 @@ export async function verifyPgsCode(env, code) {
 
 /* ───────────── GitHub, handed over by the website's callback ───────────── */
 /** { code, verifier } → who signed in on GitHub in the Custom Tab (handoff.js). @returns {Promise<Identity>} */
+/** The browser build's Google sign-in: the website's own Google flow, handed over by a one-time code (handoff.js). */
+async function verifyGoogleHandoff(env, body) {
+  if (!providerConfigured(env, "google")) return no("unconfigured");
+  return redeemHandoff(env, "google", body);
+}
+
 async function verifyGithubHandoff(env, body) {
   if (!providerConfigured(env, "github")) return no("unconfigured");
   return redeemHandoff(env, "github", body);
@@ -163,7 +169,7 @@ function verifyDev(env, request, name) {
 export async function verifyIdentity(env, request, provider, body) {
   let who;
   if (env.IDENTITY_VERIFIER && typeof env.IDENTITY_VERIFIER.verify === "function") who = await env.IDENTITY_VERIFIER.verify(provider, body);
-  else if (provider === "google") who = await verifyGoogleIdToken(env, body.idToken);
+  else if (provider === "google") who = body && typeof body.code === "string" ? await verifyGoogleHandoff(env, body) : await verifyGoogleIdToken(env, body.idToken);
   else if (provider === "pgs") who = await verifyPgsCode(env, body.code);
   else if (provider === "github") who = await verifyGithubHandoff(env, body);
   else if (provider === "dev") who = verifyDev(env, request, body.name);
@@ -171,7 +177,9 @@ export async function verifyIdentity(env, request, provider, body) {
   if (!who || !who.ok) return no(who && ["unconfigured", "upstream"].includes(who.error) ? who.error : "invalid");
   // whatever verified it, the id must be fit to stand in an account id, and "guest" is never a provider
   if (who.provider !== provider || provider === "guest" || !/^[a-z]{2,12}$/.test(provider) || typeof who.sub !== "string" || !SUB_RE.test(who.sub)) return no("invalid");
-  return { ok: true, provider, sub: who.sub, name: clean(who.name, 80), avatar: clean(who.avatar, 300) };
+  // a handed-over code is spent by one exchange: its 409s carry a resume ticket (accounts.js withResume), like Play Games' and GitHub's
+  const oneTime = provider === "google" && !!body && typeof body.code === "string";
+  return { ok: true, provider, sub: who.sub, name: clean(who.name, 80), avatar: clean(who.avatar, 300), ...(oneTime ? { oneTime: true } : {}) };
 }
 
 /** The HTTP status of a failed check. */

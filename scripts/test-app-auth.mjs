@@ -594,6 +594,60 @@ async function afternoon(token) {
   eq("a callback whose state is not its cookie's is refused (an app's cookie ends on the app's page)",[(await siteAuth("callback.js", `?code=x&state=${sto.searchParams.get("state")}`, { cookie: (await githubTab("5150")).start.headers.get("Set-Cookie").split(";")[0] })).headers.get("Location")], ["/app/auth/return?error=state"]);
 }
 
+/* ───────────── the browser build (app.shadoku.net, 2026-12-08): Google and GitHub handed over to its own origin ───────────── */
+{
+  section();
+  const GO = new Map(); // Google's authorization codes (a stand-in for Google's consent and token endpoint)
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url);
+    if (u === "https://oauth2.googleapis.com/token") {
+      const f = new URLSearchParams(String(init.body)), c = GO.get(f.get("code"));
+      GO.delete(f.get("code"));
+      const fine = c && f.get("client_id") === CLIENT && f.get("client_secret") === "g-secret" && f.get("redirect_uri") === `${SITE}/api/auth/google/callback` && (await sha256b64u(f.get("code_verifier") || "")) === c.challenge;
+      return reply(fine ? 200 : 400, fine ? { access_token: `gat_${c.sub}`, token_type: "Bearer" } : { error: "invalid_grant" });
+    }
+    if (u === "https://openidconnect.googleapis.com/v1/userinfo") {
+      const sub = String(new Headers(init.headers).get("Authorization") || "").replace("Bearer gat_", "");
+      return reply(200, { sub, name: `Web ${sub}`, email_verified: false, picture: "" });
+    }
+    return prevFetch(url, init);
+  };
+  const env = { GOOGLE_CLIENT_SECRET: "g-secret" };
+  const webTab = async (provider, user, { verifier = randomToken(48) } = {}) => {
+    const start = await siteAuth("login.js", `?app=1&web=1&code_challenge=${await sha256b64u(verifier)}`, { provider, env });
+    const to = new URL(start.headers.get("Location"), SITE);
+    const cookie = (start.headers.get("Set-Cookie") || "").split(";")[0];
+    const code = `${provider}_w${user}`;
+    if (provider === "google") GO.set(code, { sub: String(user), challenge: to.searchParams.get("code_challenge") });
+    else GH.codes.set(code, { user, challenge: to.searchParams.get("code_challenge") });
+    const back = await siteAuth("callback.js", `?code=${code}&state=${to.searchParams.get("state")}`, { cookie, provider, env });
+    const where = new URL(back.headers.get("Location"), SITE);
+    return { to, back, where, code: where.searchParams.get("signin_code"), verifier, cookies: back.headers.getSetCookie() };
+  };
+  const g = await webTab("google", 7001);
+  eq("the browser build's Google sign-in is the website's, handed back to app.shadoku.net and nowhere else, with no session cookie", [g.to.origin, g.back.status, g.where.origin + g.where.pathname, /^[A-Za-z0-9_-]{43}$/.test(g.code || ""), g.cookies.some((c) => /sh_session=/.test(c))], ["https://accounts.google.com", 302, "https://app.shadoku.net/", true, false]);
+  eq("…a wrong verifier gets nothing", (await call("POST /auth/google", { body: { code: g.code, verifier: randomToken(48) }, env })).status, 401);
+  const s = await call("POST /auth/google", { body: { code: g.code, verifier: g.verifier }, env });
+  eq("…the code and its verifier sign in to google:<sub>, the account the website and the Android app know", [s.status, s.body.account && s.body.account.id], [200, "google:7001"]);
+  eq("…once", (await call("POST /auth/google", { body: { code: g.code, verifier: g.verifier }, env })).status, 401);
+  eq("…and an ID token still works as before (the Android app)", (await signIn(7001)).body.account.id, "google:7001");
+  const h = await webTab("github", 5150);
+  eq("GitHub ends on app.shadoku.net too", [h.where.origin + h.where.pathname, (await call("POST /auth/github", { body: { code: h.code, verifier: h.verifier } })).body.account.id], ["https://app.shadoku.net/", "github:5150"]);
+  const at = (r) => { const l = new URL(r.headers.get("Location"), SITE); return l.origin + l.pathname + l.search; };
+  const c = await sha256b64u(randomToken(48));
+  eq("Google is handed over only to the browser build (the Android app has Credential Manager); a browser start that fails ends on app.shadoku.net", [at(await siteAuth("login.js", `?app=1&code_challenge=${c}`, { provider: "google", env })), at(await siteAuth("login.js", "?app=1&web=1&code_challenge=short", { provider: "google", env })), at(await siteAuth("login.js", `?app=1&web=1&code_challenge=${c}`, { provider: "google" }))],
+    [`${SITE}/app/auth/return?error=request`, "https://app.shadoku.net/?signin_error=request", "https://app.shadoku.net/?signin_error=not_configured"]);
+  const gx = await guest();
+  await sync(gx.token, [solveEv("x2")]);
+  const w2 = await webTab("google", 2002); // google:2002 has its own history (an earlier section): the guest's would stay behind
+  const ask = await call("POST /auth/google", { token: gx.token, body: { code: w2.code, verifier: w2.verifier }, env });
+  eq("a handed-over Google code is spent by one exchange, so its 409 carries a resume ticket (an ID token's does not)", [ask.status, ask.body.error, typeof ask.body.resume === "string" && ask.body.resume.length > 20], [409, "guest_progress", true]);
+  const resumed = await call("POST /auth/google", { token: gx.token, body: { resume: ask.body.resume, leaveGuest: true }, env });
+  eq("…and the ticket finishes it", [resumed.status, resumed.body.account && resumed.body.account.id], [200, "google:2002"]);
+  globalThis.fetch = prevFetch;
+}
+
 /* ───────────── linking Play Games and GitHub: a Play Games account with no codename is absorbed; two full accounts never merge ───────────── */
 {
   section();

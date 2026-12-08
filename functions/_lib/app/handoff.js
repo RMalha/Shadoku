@@ -9,12 +9,18 @@
  * "Return to Shadoku" button on that page: public/app/auth/return.js). The app sends code and verifier to
  * POST /api/app/auth/github (or /auth/link), where redeemHandoff takes the row: once, and only with the right verifier.
  *
+ * THE BROWSER BUILD (app.shadoku.net, 2026-12-08: the website's game moves into the app) has no Credential Manager and no App
+ * Link, so it uses the same handoff for Google AND GitHub: a full-page visit to /api/auth/<provider>/login?app=1&web=1 with
+ * the challenge, and the callback sends the browser to APP_ORIGIN/?signin_code=<code> (or ?signin_error=<why>), never to any
+ * other address. The tab that started it holds the verifier; POST /api/app/auth/<provider> { code, verifier } as above.
+ *
  * THE RESUME TICKET. A Play Games server auth code and a handoff code are good for ONE exchange. When the sign-in they prove
  * cannot go ahead yet (409 guest_progress: the player must agree first; 409 account_exists / linked_elsewhere: the app offers
  * to switch to that account), the answer carries `resume`: a sealed ticket naming that sign-in, good for 10 minutes and only
  * with the bearer token of the account that asked. The phone sends it in place of the proof ({ resume, leaveGuest: true }).
  */
 import { seal, unseal, sha256b64u, randomToken } from "../auth.js";
+import { APP_ORIGIN } from "./cors.js";
 
 /** How long a handoff code lives. */
 export const HANDOFF_SEC = 60;
@@ -32,6 +38,12 @@ const RESUME_AUD = "app-resume";
 /** The page that hands a sign-in to the app (public/app/auth/return.html, an App Link): ?code=<code> or ?error=<why>. Relative:
  *  the callback's own origin, https://www.shadoku.net on the live site. */
 export const appReturnUrl = (params) => `/app/auth/return?${new URLSearchParams(params)}`;
+/** The browser build's return (web=1): its own origin with ?signin_code= or ?signin_error=, absolute and fixed (no caller picks it). */
+export const webReturnUrl = (params) => `${APP_ORIGIN}/?${new URLSearchParams(Object.entries(params).map(([k, v]) => [`signin_${k}`, v]))}`;
+export const handoffReturn = (web, params) => (web ? webReturnUrl(params) : appReturnUrl(params));
+/** Which sign-ins can be handed over: GitHub (the Android app's Custom Tab, the browser build), Google in the browser build only
+ *  (the Android app asks Credential Manager for an ID token). */
+export const handoffAllowed = (provider, web) => provider === "github" || (web === true && provider === "google");
 
 const now = (env) => (typeof env.NOW === "function" ? env.NOW() : Date.now());
 const codeKey = (code) => sha256b64u(`shadoku-handoff|${code}`);
