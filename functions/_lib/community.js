@@ -29,7 +29,7 @@ export function cleanCase(d, id, difficulty) {
   if (problems.length) return { problems };
   const n = d.rooms.length;
   const data = {
-    id, community: true, engine: "community-1", title: d.title.trim(), theme: d.theme, difficulty, size: n, shape: "rect",
+    id, community: true, engine: "community-1", ...(d.rules === 5 ? { rules: 5 } : {}), title: d.title.trim(), theme: d.theme, difficulty, size: n, shape: "rect",
     zoneWord: d.zoneWord === "area" ? "area" : "room", surface: str(d.surface, 16) || "FLOOR",
     rooms: d.rooms, roomIds: d.roomIds, roomNames: d.roomNames, doors: d.doors, windows: [], contents: d.contents, multiTile: [],
     corpse: d.corpse, propClasses: d.propClasses,

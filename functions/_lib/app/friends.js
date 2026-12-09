@@ -53,7 +53,7 @@ const shown = (rec) => shownAvatar((rec && rec.avatar) || "", { avatar: "" });
 const OPEN = "a.kind = 'full' AND a.banned = 0 AND a.merged_into IS NULL";
 
 /** → the account id behind a codename, if that account may be found; else null. */
-async function findAccount(ctx, codename) {
+export async function findAccount(ctx, codename) {
   const id = await codenameOwner(ctx.env, codename);
   if (!id) return null;
   const ok = await ctx.d.prepare(`SELECT 1 AS x FROM accounts a WHERE a.id = ? AND ${OPEN}`).bind(id).first();
@@ -75,7 +75,7 @@ export async function areFriends(d, a, b) {
 }
 
 /** codename + avatar of each account id, as other players see them ("Agent" when it has none). */
-async function people(env, ids) {
+export async function people(env, ids) {
   const recs = await Promise.all(ids.map((id) => getRecord(env, id).catch(() => ({}))));
   return new Map(ids.map((id, i) => [id, { codename: (recs[i] && recs[i].username) || "Agent", avatar: shown(recs[i]) }]));
 }
@@ -214,7 +214,8 @@ export async function respondFriend(ctx, body) {
 
 /**
  * POST /api/app/friends/remove { codename } → { ok }. Ends a friendship (either friend may); the hideout ratings the two gave
- * each other go with it, and an open friendly invitation between them is cancelled. 400 format; 404 not_friend.
+ * each other go with it, except a rating of a hideout its owner shares in the gallery (gallery.js: any signed-in player may rate
+ * that one, so it stays), and an open friendly invitation between them is cancelled. 400 format; 404 not_friend.
  */
 export async function removeFriend(ctx, body) {
   const no = await refused(ctx);
@@ -225,20 +226,20 @@ export async function removeFriend(ctx, body) {
   if (!other || other === id) return answer(404, { error: "not_friend" });
   const res = await d.batch([
     d.prepare("DELETE FROM friendships WHERE pair = ? AND state = 'accepted' RETURNING id").bind(pairKey(id, other)),
-    d.prepare("DELETE FROM hideout_ratings WHERE ((owner = ?1 AND rater = ?2) OR (owner = ?2 AND rater = ?1)) AND NOT EXISTS (SELECT 1 FROM friendships WHERE pair = ?3)").bind(id, other, pairKey(id, other)),
+    d.prepare("DELETE FROM hideout_ratings WHERE ((owner = ?1 AND rater = ?2) OR (owner = ?2 AND rater = ?1)) AND NOT EXISTS (SELECT 1 FROM friendships WHERE pair = ?3) AND NOT EXISTS (SELECT 1 FROM hideouts h WHERE h.account_id = hideout_ratings.owner AND h.public = 1)").bind(id, other, pairKey(id, other)),
     d.prepare("UPDATE duel_invites SET state = 'cancelled', answered = ?1 WHERE ((account_id = ?2 AND to_account = ?3) OR (account_id = ?3 AND to_account = ?2)) AND state = 'open' AND NOT EXISTS (SELECT 1 FROM friendships WHERE pair = ?4)").bind(now, id, other, pairKey(id, other)),
   ].filter(Boolean)).catch(async (e) => { // a database without the 1v1's tables (migration 0008): the same without the invitation
     if (!/no such table/i.test(String(e && e.message))) throw e;
     return d.batch([
       d.prepare("DELETE FROM friendships WHERE pair = ? AND state = 'accepted' RETURNING id").bind(pairKey(id, other)),
-      d.prepare("DELETE FROM hideout_ratings WHERE ((owner = ?1 AND rater = ?2) OR (owner = ?2 AND rater = ?1)) AND NOT EXISTS (SELECT 1 FROM friendships WHERE pair = ?3)").bind(id, other, pairKey(id, other)),
+      d.prepare("DELETE FROM hideout_ratings WHERE ((owner = ?1 AND rater = ?2) OR (owner = ?2 AND rater = ?1)) AND NOT EXISTS (SELECT 1 FROM friendships WHERE pair = ?3) AND NOT EXISTS (SELECT 1 FROM hideouts h WHERE h.account_id = hideout_ratings.owner AND h.public = 1)").bind(id, other, pairKey(id, other)),
     ]);
   });
   return wrote(res[0]) ? answer(200, { ok: true }) : answer(404, { error: "not_friend" });
 }
 
-/** → { avg (one decimal), count, mine (the caller's stars, or null) } for an account's hideout. */
-async function hideoutRating(d, owner, me) {
+/** → { avg (one decimal), count, mine (the caller's stars, or null) } for an account's hideout (also gallery.js). */
+export async function hideoutRating(d, owner, me) {
   const r = await d.prepare("SELECT COUNT(*) AS n, AVG(stars) AS avg, (SELECT stars FROM hideout_ratings WHERE owner = ?1 AND rater = ?2) AS mine FROM hideout_ratings WHERE owner = ?1").bind(owner, me).first();
   return { avg: r.n ? Math.round(r.avg * 10) / 10 : 0, count: r.n, mine: owner === me ? null : r.mine === null || r.mine === undefined ? null : r.mine };
 }

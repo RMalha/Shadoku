@@ -277,9 +277,9 @@ export async function snapshot(ctx) {
 /* ───────────── deleting an account (architecture 4.11) ───────────── */
 // every table whose rows name an account and go with it
 // (hideouts and hideout_rooms: migration 0005, achievements: 0006, the 1v1's duel_*: 0008, Infinite's infinite_*: 0010, push_log: 0013,
-// the Inbox's notices and marks: 0017; a table not applied yet is skipped)
+// the Inbox's notices and marks: 0017, the hideout reports it made: 0018; a table not applied yet is skipped)
 const ERASED = ["wallets", "ledger", "inventory", "entitlements", "ad_tickets", "ad_rewards", "solves", "quest_state", "streaks", "social_visits", "flags", "pack_opens", "card_merges", "hint_uses", "shop_refreshes", "devices", "identities", "hideouts", "hideout_rooms", "achievements",
-  "duel_ratings", "duel_queue", "duel_dealt", "duel_recordings", "duel_invites", "infinite_served", "infinite_draws", "push_log", "inbox", "inbox_marks"];
+  "duel_ratings", "duel_queue", "duel_dealt", "duel_recordings", "duel_invites", "infinite_served", "infinite_draws", "push_log", "inbox", "inbox_marks", "hideout_reports"];
 // The 1v1's rows that name the account in another column. An invitation TO the account goes. A match is also the opponent's:
 // it stays, with "erased" in the account's place (the opponent keeps its result and its rating change; a match still being
 // played goes to the opponent, who is the only one left asking).
@@ -291,6 +291,8 @@ const ERASED_ELSEWHERE = [
   ["friendships", "DELETE FROM friendships WHERE requester = ?1 OR addressee = ?1"],
   ["hideout_ratings", "DELETE FROM hideout_ratings WHERE owner = ?1 OR rater = ?1"],
   ["inbox", "DELETE FROM inbox WHERE source = ?1"],
+  // shared hideouts (migration 0018): the reports made about its hideout (those it made go by ERASED's account_id)
+  ["hideout_reports", "DELETE FROM hideout_reports WHERE owner = ?1"],
 ];
 // the ledger lines that are about money: copied, without the account, before the ledger goes
 const MONEY_REASONS = ["iap", "refund"];

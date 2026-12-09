@@ -10,8 +10,9 @@
  * What one call does, in ONE db.batch (atomic):
  *   1. the catalogue: every hideout prop of hideout_props.js and every avatar cosmetic of src/avatarCosmeticsList.js that has a
  *      card rarity (common .. legendary) gets its `items` row if it has none (kind "prop" / "avatar", priced by rarity like any
- *      cosmetic). The real cosmetic rows "come with their art" and are not seeded by any migration yet; without them a pack
- *      cannot be opened (409 empty_pool) and the Shop has no cosmetics of the day. A row that exists is left as it is. The
+ *      cosmetic). The same list reaches the other databases as data through `node scripts/app-cosmetics-seed.mjs` (loaded on
+ *      shadoku-test and production 2026-11-30); without those rows a pack cannot be opened (409 empty_pool) and the Shop has
+ *      no cosmetics of the day. A row that exists is left as it is. The
  *      starting set (unlimited, never a card) and the achievements' unique items (migration 0006) are not added here.
  *   2. the inventory, topped up to the kit's count (qty = MAX(held, kit): an account that holds more keeps what it holds):
  *        hideout props (kind prop / furniture)   KIT_PROPS copies of the card and of each variant (tiers 0-4): props are counted

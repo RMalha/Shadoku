@@ -103,9 +103,12 @@ const freshBinds = (id) => Array(HISTORY.length + 2).fill(id);
 // everything of a guest that is keyed by its account and is not the wallet or the ledger (those move by ledger lines)
 const MOVED = ["inventory", "entitlements", "solves", "quest_state", "streaks", "social_visits", "hint_uses", "pack_opens", "card_merges", "shop_refreshes", "ad_tickets", "ad_rewards", "purchases", "flags"];
 // …and those of the later migrations, moved only once they exist (0005 hideouts and their rooms, 0006 achievements, 0010 the
-// Infinite boards served and drawn). The account, new to the app, can have no achievement of its own and at most a
-// starter-only room 1: the guest's replace them (an Infinite draw it made without a solve goes too: its ad ticket did as well).
-const MOVED_LATER = ["hideouts", "hideout_rooms", "achievements", "infinite_served", "infinite_draws"];
+// Infinite boards served and drawn, 0018 the hideout reports it made). The account, new to the app, can have no achievement of its
+// own and at most a starter-only room 1: the guest's replace them (an Infinite draw it made without a solve goes too: its ad ticket
+// did as well). KEEP_TARGET: the account's own rows stay and the guest's join them (a guest cannot report a hideout, so it has none;
+// one the account reported too stays the account's).
+const MOVED_LATER = ["hideouts", "hideout_rooms", "achievements", "infinite_served", "infinite_draws", "hideout_reports"];
+const KEEP_TARGET = new Set(["hideout_reports"]);
 
 /**
  * Which accounts a closing statement may close: a guest, or (absorb) a Play Games account that still has nothing that makes it
@@ -138,7 +141,9 @@ function moveStatements(d, { guest, target, op, day, now, later = [], absorb = f
     // what the account was dealt while it was empty makes room for the guest's
     ...["quest_state", "streaks", "ad_tickets"].map((table) => tied(`DELETE FROM ${table} WHERE account_id = ?`, target)),
     ...MOVED.map((table) => tied(`UPDATE ${table} SET account_id = ? WHERE account_id = ?`, target, guest)),
-    ...later.flatMap((table) => [tied(`DELETE FROM ${table} WHERE account_id = ?`, target), tied(`UPDATE ${table} SET account_id = ? WHERE account_id = ?`, target, guest)]),
+    ...later.flatMap((table) => (KEEP_TARGET.has(table)
+      ? [tied(`UPDATE OR IGNORE ${table} SET account_id = ? WHERE account_id = ?`, target, guest)]
+      : [tied(`DELETE FROM ${table} WHERE account_id = ?`, target), tied(`UPDATE ${table} SET account_id = ? WHERE account_id = ?`, target, guest)])),
     tied(
       `UPDATE accounts SET tz_offset = (SELECT tz_offset FROM accounts WHERE id = ?), last_sync = MAX(last_sync, (SELECT last_sync FROM accounts WHERE id = ?)) WHERE id = ?`,
       guest, guest, target),
