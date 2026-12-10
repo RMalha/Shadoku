@@ -160,6 +160,47 @@ export function areaRegions(p) {
   p.roomIds.forEach((id, i) => { const z = onBoard.has(i) ? th.zones.find((x) => x.id === id) : null; if (z) (z.inside ? inside : outside).push(i); });
   return inside.length && outside.length ? { inside, outside } : null;
 }
+/* ---- Kinds of area (clue kinds *_CLS, house rules CLASS_*; engine shadoku_solver.zone_classes; the author, 2026-12-10: "the backstage keyword
+ * should highlight all the backstage rooms") ----
+ * A clue may name a kind of area instead of an area: "in a backstage room", "on a deck", "in an outdoor area" ({zclass}: ZCLASS.<ID>.one / .many / .in).
+ * classAreas(p) → { <class id>: room indexes } for the kinds the case's clues and house rules name: IN / OUT are the inside and outside areas,
+ * a named kind the board's areas whose zone the catalog lists under it (creatorCatalog.json zones[].classes). Its words light those areas
+ * ("zc:<id>"), so "backstage room" lights the Green Room and the Prop Store too, not just the area called Backstage. */
+const classIdsOf = (p) => {
+  const ids = new Set(), take = (a) => { const c = a && a.params && a.params.zclass; if (c) ids.add(String(c)); };
+  [...(p.suspects || []), ...(p.assassins || [])].forEach((q) => (Array.isArray(q.atoms) ? q.atoms : []).forEach(take));
+  (p.globalRules || []).forEach(take);
+  return ids;
+};
+export function classAreas(p) {
+  const ids = p ? classIdsOf(p) : new Set();
+  if (!ids.size || !Array.isArray(p.roomIds)) return null;
+  const theme = String(p.theme || "").toUpperCase(), th = CATALOG.themes[theme], onBoard = new Set(p.rooms.flat()), out = {};
+  const sides = th ? themeSides(p, th, onBoard) : scenarioSides(p, theme, onBoard);
+  ids.forEach((c) => {
+    if (c === "IN" || c === "OUT") { if (sides) out[c] = c === "IN" ? sides.inside : sides.outside; return; }
+    if (!th) return;
+    const rooms = [];
+    p.roomIds.forEach((id, i) => { const z = onBoard.has(i) ? th.zones.find((x) => x.id === id) : null; if (z && (z.classes || []).includes(c)) rooms.push(i); });
+    if (rooms.length) out[c] = rooms;
+  });
+  return Object.keys(out).length ? out : null;
+}
+/** A scenario board's inside and outside areas (creatorCatalog.json scenarioInside), for the clue highlight only: the catalog keeps the scenarios out of
+ *  `themes`, which also decides how a board's walls and area names are drawn. */
+function scenarioSides(p, theme, onBoard) {
+  const ins = CATALOG.scenarioInside && CATALOG.scenarioInside[theme];
+  if (!Array.isArray(ins)) return null;
+  const inside = [], outside = [];
+  p.roomIds.forEach((id, i) => { if (onBoard.has(i)) (ins.includes(id) ? inside : outside).push(i); });
+  return inside.length && outside.length ? { inside, outside } : null;
+}
+/** A theme board's inside and outside areas, whatever its clues say (master's areaSides). */
+function themeSides(p, th, onBoard) {
+  const inside = [], outside = [];
+  p.roomIds.forEach((id, i) => { const z = onBoard.has(i) ? th.zones.find((x) => x.id === id) : null; if (z) (z.inside ? inside : outside).push(i); });
+  return inside.length && outside.length ? { inside, outside } : null;
+}
 /* Open ground (2026-11-19, the author: "no wall between two outdoor areas"): the board's indoor areas, whatever its clues say.
    A zone the catalog does not know counts as indoor, so its openings are drawn as before. */
 export function indoorRooms(p) {
@@ -664,11 +705,13 @@ const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Returns `emph(text)` → an array of strings and styled spans for one case. */
 function buildEmphasis(p, colorOf, t = tEn) {
   const kinds = new Map();
+  const onBoard = new Set((p.contents || []).flat().filter(Boolean));
   const add = (term, v) => {
     const t = String(term || "").trim().toLowerCase();
-    if (t.length < 2) return;
+    if (t.length < (v.k === "zc" ? 1 : 2)) return; // one character only for a kind of area (Japanese 店, "shop")
     const old = kinds.get(t);
     if (!old) kinds.set(t, v);
+    else if (old.k === "pr" && v.k === "zc" && !old.kind.split(",").some((k) => onBoard.has(k))) kinds.set(t, v); // "Every tent held…" on a Carnival board: the kind of area, not the camping tent no tile of it holds
     else if (old.k === "pr" && v.k === "pr" && !old.kind.split(",").includes(v.kind)) kinds.set(t, { k: "pr", kind: `${old.kind},${v.kind}` }); // one word, two props ("pine tree": PINE and SNOW_PINE): hovering lights both
   };
   const tx = (k, fb) => { const v = t(k); return typeof v === "string" && v && v !== k ? v : fb; };
@@ -689,6 +732,16 @@ function buildEmphasis(p, colorOf, t = tEn) {
   const neg = t("emph.negations"), kw = t("emph.logic");
   wordList(neg === "emph.negations" ? NEGATIONS : neg).forEach((n) => add(n, { k: "neg" }));
   const regions = areaRegions(p); // "inside" / "outside" are keywords only on a board with such a clue: elsewhere "outside" is just a word
+  // a kind of area a clue names ("backstage room", "decks", "in an outdoor area"): every form of its words lights all its areas; longer than an
+  // area's own name, so "backstage room" is never read as the area called Backstage. Every form a locale has (gen: el/fi/pl/uk, every/other: cs),
+  // each also without a short leading article: pt-PT's "as barracas de praia" is printed "das barracas de praia"
+  Object.keys(classAreas(p) || {}).forEach((c) => ["one", "many", "in", "gen", "every", "other"].forEach((f) => {
+    const w = tx(`ZCLASS.${c}.${f}`, "");
+    if (!w) return;
+    add(w, { k: "zc", c });
+    const bare = w.replace(/^\S{1,3}\s+/u, "");
+    if (bare !== w && bare.length >= 4) add(bare, { k: "zc", c });
+  }));
   Object.entries(KW_WORDS).forEach(([c, en]) => {
     if (REGION_KW[c] && !regions) return;
     wordList(tx(`kw.${c}.words`, en)).forEach((n) => (n[0] === "!" ? add(n.slice(1), { k: "skip" }) : add(n, { k: "kw", c })));
@@ -721,6 +774,9 @@ function buildEmphasis(p, colorOf, t = tEn) {
     re.lastIndex = 0;
     while ((m = re.exec(src))) {
       const start = m.index + m[1].length, word = m[2], v = kindOf(word);
+      // the next term may use this one's last character as its boundary: Chinese / Japanese words touch ("每個" + "室外區域"), and a
+      // consumed boundary would hide the second one. A Latin word ends in \w, which can never be that boundary (no lookbehind: old Safari)
+      re.lastIndex = m.index + m[0].length - 1;
       if (!v || v.k === "skip") continue; // a "!" phrase of a keyword's word list: plain text
       if (start > last) out.push(src.slice(last, start));
       const k = `e${i++}`;
@@ -729,6 +785,7 @@ function buildEmphasis(p, colorOf, t = tEn) {
       else if (v.k === "neg") out.push(<strong key={k} className="sk-neg">{word}</strong>);
       else if (v.k === "kw") out.push(<b key={k} className="sk-kw" data-kw={v.c} data-hi={REGION_KW[v.c] ? `io:${v.c}` : undefined}>{word}</b>); // "inside" / "outside" also light their areas
       else if (v.k === "ln") out.push(<b key={k} className="sk-kw" data-hi={`${v.axis}:${v.n}`}>{word}</b>);
+      else if (v.k === "zc") out.push(<em key={k} className="sk-rm" data-hi={`zc:${v.c}`}>{word}</em>); // a kind of area: all its areas
       else if (v.k === "bare") out.push(tips.has(start) ? <b key={k} className="sk-kw sk-bare" data-tip={tips.get(start)}>{word}</b> : <b key={k} className="sk-kw">{word}</b>);
       else out.push(<em key={k} className={v.k === "rm" ? "sk-rm" : "sk-pr"} data-hi={v.k === "rm" ? `rm:${v.i}` : `pr:${v.kind}`}>{word}</em>);
       last = start + word.length;
@@ -1986,6 +2043,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
   /* A board with an inside / outside clue (areaRegions): what "inside" and "outside" mean here, naming its areas as the board labels
      them and listed the way the clues list things (ui.fmt.list.*). Shown by the two keyword tooltips and in the Inspect panel. */
   const regions = useMemo(() => areaRegions(p), [p]);
+  const classes = useMemo(() => classAreas(p), [p]); // the kinds of area its clues name (backstage rooms, decks ...): their areas
   const regionText = useMemo(() => {
     if (!regions) return null;
     const labels = p.roomLabels || p.roomNames;
@@ -2285,7 +2343,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
   }), []);
   const resetOpts = useCallback(() => { setSettings({ ...DEFAULT_SETTINGS }); try { localStorage.removeItem(SETTINGS_KEY); } catch (e) { /* ignore */ } }, []);
   /* Clue hover ("Keyword Tooltips"): names, rooms, props and "row 5" light up their tiles; core words show their meaning. */
-  const KW_GATE = { nm: "kwPeople", rm: "kwRooms", pr: "kwObjects", row: "kwLines", col: "kwLines", io: "kwRooms" }; // io: "inside" / "outside" light their areas
+  const KW_GATE = { nm: "kwPeople", rm: "kwRooms", pr: "kwObjects", row: "kwLines", col: "kwLines", io: "kwRooms", zc: "kwRooms" }; // io: "inside" / "outside" light their areas; zc: a kind of area, all of them
   const onClueOver = (e) => {
     if (e.pointerType && e.pointerType !== "mouse") return;
     const at = e.target && e.target.closest ? e.target : null;
@@ -2316,14 +2374,14 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
     keys.forEach((hk) => {
       const i = hk.indexOf(":"), type = hk.slice(0, i), val = hk.slice(i + 1);
       if (type === "nm") { if (st.tokens[val]) add(...st.tokens[val]); return; }
-      const side = type === "io" && regions ? regions[val] || [] : null; // "io:inside" / "io:outside": every tile of those areas
+      const side = type === "io" && regions ? regions[val] || [] : type === "zc" ? (classes && classes[val]) || [] : null; // "io:inside" / "io:outside", "zc:BACKSTAGE": every tile of those areas
       for (let r = 0; r < geo.R; r++) for (let c = 0; c < geo.C; c++) {
         if (geo.isVoid(r, c)) continue;
         if ((type === "pr" && val.split(",").includes(geo.kind(r, c))) || (type === "rm" && String(geo.room(r, c)) === val) || (type === "row" && r === +val - 1) || (type === "col" && c === +val - 1) || (side && side.includes(geo.room(r, c)))) add(r, c);
       }
     });
     return out.length ? out : null;
-  }, [clueHi, selClueHi, geo, st.tokens, regions]);
+  }, [clueHi, selClueHi, geo, st.tokens, regions, classes]);
   const hiCard = clueHi && clueHi.startsWith("nm:") ? clueHi.slice(3) : null;
   useEffect(() => { clearClueHover(); }, [p.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
