@@ -154,11 +154,10 @@ const REGION_KINDS = ["INSIDE", "OUTSIDE", "BOTH_IN", "BOTH_OUT", "IN_OUT"];
 const HOUSE_D = "M4-7.4 8.8-3.3H7.3V0H5V-2.5H3V0H.7V-3.3H-.8Z"; // a small house standing on the text baseline, 8 wide (the inside areas' mark)
 export function areaRegions(p) {
   const uses = !!p && [...(p.suspects || []), ...(p.assassins || [])].some((q) => Array.isArray(q.atoms) && q.atoms.some((a) => a && REGION_KINDS.includes(a.kind)));
-  const th = uses ? CATALOG.themes[String(p.theme || "").toUpperCase()] : null;
-  if (!th || !Array.isArray(p.roomIds)) return null;
-  const onBoard = new Set(p.rooms.flat()), inside = [], outside = [];
-  p.roomIds.forEach((id, i) => { const z = onBoard.has(i) ? th.zones.find((x) => x.id === id) : null; if (z) (z.inside ? inside : outside).push(i); });
-  return inside.length && outside.length ? { inside, outside } : null;
+  if (!uses || !Array.isArray(p.roomIds)) return null;
+  // a scenario board (2026-12-10) is not in the catalog's themes: its sides come from scenarioInside
+  const theme = String(p.theme || "").toUpperCase(), th = CATALOG.themes[theme], onBoard = new Set(p.rooms.flat());
+  return th ? themeSides(p, th, onBoard) : scenarioSides(p, theme, onBoard);
 }
 /* ---- Kinds of area (clue kinds *_CLS, house rules CLASS_*; engine shadoku_solver.zone_classes; the author, 2026-12-10: "the backstage keyword
  * should highlight all the backstage rooms") ----
