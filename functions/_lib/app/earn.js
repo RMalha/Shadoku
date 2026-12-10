@@ -11,7 +11,7 @@ import { flag, snapshot } from "./context.js";
 import { claimQuest, questBumps, questDefs } from "./quests.js";
 import { ON, achievementStatements, unlocksOf } from "./achievements.js";
 import { solveInfinite } from "./infinite.js";
-import { proofOf, proofPays, proofReady, storedAnswer } from "./proof.js";
+import { proofOfAny, proofPays, proofReady, storedAnswers } from "./proof.js";
 import {
   CASE_ID_RE, CLIENT_ID_RE, COSMETIC_GROUP, HINTS_PER_DAY, SOCIAL_NETWORKS, SOCIAL_REWARD, STREAK_CYCLE,
   addDays, clampAt, clampTz, dailyCase, dayKey, dayStart, difficultyKey, intIn, questCounts, randomInt, solveReward,
@@ -28,7 +28,7 @@ export const localHour = (at, tz) => new Date(at + tz * 60000).getUTCHours();
  * board (dealt by the server, not in case_index) has its own rules: infinite.js solveInfinite.
  * A solve faster than the board's minimum counts as progress, pays nothing and raises a flag.
  * Since migration 0016 the event's `placements` are checked against the case's answer (proof.js): the verdict is kept on the row
- * and answered as `proof`; where SOLVE_PROOF enforces it for this caller (proof.js proofRule: "enforce", or "auto" for a build that
+ * and answered as `proof` (the current answer or, for a remade board, an earlier one: proof.js storedAnswers); where SOLVE_PROOF enforces it for this caller (proof.js proofRule: "enforce", or "auto" for a build that
  * sends placements) a missing or wrong proof is refused (proof_missing / proof_wrong), nothing written.
  */
 async function solve(ctx, ev, at, day) {
@@ -45,7 +45,7 @@ async function solve(ctx, ev, at, day) {
   const min = cfg.min_solve_seconds[info.size] || 0;
   const fast = seconds < min;
   // the solve proof (proof.js, SEC-03): the placements against the answer the server keeps; refused only where proofRule enforces it
-  const checks = await proofReady(d), proof = checks ? proofOf(await storedAnswer(d, ev.caseId), ev.placements) : null;
+  const checks = await proofReady(d), proof = checks ? proofOfAny(await storedAnswers(d, ev.caseId), ev.placements) : null; // a remade board's earlier answer counts too
   if (proof && !proofPays(ctx, proof)) {
     if (await d.prepare("SELECT 1 AS x FROM solves WHERE account_id = ? AND case_id = ?").bind(id, ev.caseId).first()) return { result: "duplicate" };
     if (proof === "wrong") await flag(d, id, "solve_proof", { caseId: ev.caseId, proof }, now).run();

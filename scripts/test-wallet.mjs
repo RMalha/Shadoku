@@ -1040,6 +1040,20 @@ audit("after the scripted tests");
   eq("the verdicts", [proofOf(ans, { S: [4, 4], B: [2, 3], A: [0, 1] }), proofOf(ans, undefined), proofOf(ans, { A: [0, 1], B: [2, 3] }), proofOf(ans, { A: [0, 1], B: [2, 3], S: [4, 3] }),
     proofOf(ans, { A: [0, 1], B: [2, 3], S: [4, 4], C: [1, 1] }), proofOf(ans, "x"), proofOf(ans, { A: [0, 1], B: [2, 3], S: "4,4" }), proofOf(null, {})],
     ["ok", "missing", "wrong", "wrong", "wrong", "wrong", "wrong", "unchecked"]);
+  { // a remade board (2026-12-10: a1c1p03 refused for players still on the old board): its earlier answer counts as well
+    const { proofOfAny } = await import("../functions/_lib/app/proof.js");
+    const old = { A: [1, 1], B: [3, 3], S: [0, 0] };
+    eq("every answer a case has had: any match is ok, else the current answer's verdict, none at all is unchecked",
+      [proofOfAny([ans, old], { A: [1, 1], B: [3, 3], S: [0, 0] }), proofOfAny([ans, old], { A: [0, 1], B: [2, 3], S: [4, 4] }), proofOfAny([ans, old], { A: [1, 1], B: [2, 3], S: [4, 4] }),
+        proofOfAny([ans, old], undefined), proofOfAny([], {}), proofOfAny([null], {})],
+      ["ok", "ok", "wrong", "missing", "unchecked", "unchecked"]);
+    if (fs.existsSync(path.join(ROOT, "engine", "puzzles_app"))) { // master: the generated list is in step with git
+      const { execFileSync } = await import("node:child_process");
+      let fresh = true;
+      try { execFileSync(process.execPath, [path.join(ROOT, "scripts", "app-previous-answers.mjs"), "--check"], { cwd: ROOT, stdio: "pipe" }); } catch { fresh = false; }
+      ok("answers_previous.js is up to date (node scripts/app-previous-answers.mjs)", fresh);
+    }
+  }
   eq("the switch: observe unless SOLVE_PROOF says enforce", [proofMode({}), proofMode({ SOLVE_PROOF: "observe" }), proofMode({ SOLVE_PROOF: "ENFORCE" }), proofMode({ SOLVE_PROOF: "1" })], ["observe", "observe", "enforce", "observe"]);
   if (fs.existsSync(path.join(ROOT, "engine", "puzzles"))) { // master: every bundled case and every daily at hand has its answer
     const idx = caseIndex(), answers = new Map(caseAnswers().map((a) => [a.caseId, a]));
@@ -1107,6 +1121,27 @@ audit("after the scripted tests");
     [[["pa3"], REWARD_OF("e1"), ["solve_proof"]], [["pa3"], REWARD_OF("e1"), ["solve_proof"]]]);
   d1.raw.prepare("UPDATE devices SET app_version = '1.2.2' WHERE account_id = ?").run(NEW);
   eq("…the rule follows the version the device last reported", (await verdicts(NEW)).slice(0, 2), ["ok:missing", "ok:wrong"]);
+
+  // a remade board (answers_previous.js): the browser build, held to the proof, is paid for the old board's answer and for the new one
+  {
+    const { storedAnswers } = await import("../functions/_lib/app/proof.js");
+    const PREV = (await import("../functions/_lib/app/answers_previous.js")).default;
+    const id = Object.keys(PREV).find((k) => /^a1c/.test(k)) || Object.keys(PREV)[0];
+    if (id) {
+      const cur = { ...PREV[id][0] }, k = Object.keys(cur)[0];
+      cur[k] = [cur[k][0] === 0 ? 1 : 0, cur[k][1]]; // an answer of its own, unlike the earlier one
+      CASES[id] = ["story", "Easy", 7];
+      d1.raw.prepare("INSERT OR REPLACE INTO case_index (case_id, mode, difficulty, size, active) VALUES (?, 'story', 'Easy', 7, 1)").run(id);
+      d1.raw.prepare("INSERT OR REPLACE INTO case_answers (case_id, answer) VALUES (?, ?)").run(id, JSON.stringify(cur));
+      eq("every answer of a remade case: the stored one first, then the earlier ones; none stored means none at all",
+        [(await storedAnswers(d1, id)).length, (await storedAnswers(d1, id))[0], await storedAnswers(d1, "never-stored", { "never-stored": [cur] }, {})], [1 + PREV[id].length, cur, []]);
+      const W1 = "google:remade-old", W2 = "google:remade-new", W3 = "google:remade-wrong";
+      const one = async (as, placements) => { const r = (await call("POST /sync", { as, body: { events: [solveEv(id, { placements })] }, ...auto, headers: webH })).body.results[0]; return r.result === "ok" ? `ok:${r.proof}` : `${r.result}:${r.reason}`; };
+      const bad = { ...cur, [k]: [9, 9] };
+      eq("…the browser build: the old board's answer and the new one are paid, anything else is still refused",
+        [await one(W1, PREV[id][0]), await one(W2, cur), await one(W3, bad)], ["ok:ok", "ok:ok", "rejected:proof_wrong"]);
+    }
+  }
 
   // a daily missing from case_answers: the answer the deployment carries (daily_cases.js, written by tools/release_daily.py)
   const mkDaily = { ...mk, assassins: [{ id: "O", solution: [1, 1] }] };
