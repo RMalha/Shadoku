@@ -19,7 +19,7 @@
  * Every string is a ui.about.*, ui.contact.*, ui.legal.*, ui.deleteAccount.*, ui.appGate.* or ui.profile.* key in src/locales/en.json.
  */
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { SiteHeader, SiteFooter, useLang, useAuth, useModals, AuthButtons, Avatar, Rich, CONTACT_EMAIL, PROFILE_PAGES, ContractEnvelope, CoffeeCard, LegalText } from "./ShadokuHome.jsx";
+import { SiteHeader, SiteFooter, useLang, useAuth, useModals, AuthButtons, Avatar, Rich, CONTACT_EMAIL, SOCIALS, PROFILE_PAGES, ContractEnvelope, CoffeeCard, LegalText } from "./ShadokuHome.jsx";
 import { AvatarMaker } from "./ShadokuAvatar.jsx";
 import { PUZZLES, normalizePuzzles, readPlayStats, fmtTime, dailyRecords } from "./ShadokuGame.jsx";
 import { RelicCollection, EvidenceBoard, FinalDossier, ObsidianEnvelope, OmegaFolder, RELIC_CASES, UMBRA_HARD, UMBRA_FINALE, isUnlocked, resetUmbraLocks, useUmbraTick } from "./umbra.jsx";
@@ -105,6 +105,14 @@ export function ContactPage({ go }) {
           <a className="sh-contact-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
         <a className="sh-btn" href={`mailto:${CONTACT_EMAIL}`}>{t("contact.write")}</a>
+      </section>
+      <section className="sh-pcard sh-contact sh-contact-places">
+        {SOCIALS.filter((s) => s.handle).map((s) => (
+          <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer">
+            <span className="sh-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d={s.d} fill="currentColor" /></svg></span>
+            <span><span className="sh-muted sm">{s.label}</span><b className="sh-contact-mail">{s.handle}</b></span>
+          </a>
+        ))}
       </section>
       <section className="sh-pcard">
         <h2 className="sh-type">{t("contact.tips.h")}</h2>
@@ -414,6 +422,9 @@ const PAGES_CSS = `
 .sh-contact-mail{display:block;font:700 clamp(17px,2.4vw,20px) 'Barlow',sans-serif;color:var(--sh-cream);word-break:break-all;text-decoration:none}
 .sh-contact-mail:hover{color:var(--sh-brass)}
 .sh-contact a.sh-btn{text-decoration:none}
+.sh-contact-places a{flex:1 1 240px;display:flex;align-items:center;gap:16px;min-width:0;text-decoration:none}
+.sh-contact-places a:hover .sh-contact-mail{color:var(--sh-brass)}
+.sh-contact-places .sh-contact-ico{flex:none}
 .sh-psignin{max-width:460px;margin-inline:auto}.sh-psignin>p{text-align:center}
 .sh-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:5px;border-radius:12px;background:#1c1c25;border:1px solid var(--sh-line)}
 .sh-tabs a{padding:9px 16px;border-radius:9px;color:var(--sh-cream);text-decoration:none;font:600 15px 'Barlow',sans-serif}
