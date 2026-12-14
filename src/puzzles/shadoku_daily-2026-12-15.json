@@ -1,0 +1,1717 @@
+{
+ "id": "daily-2026-12-15",
+ "title": "Daily Contract, Tuesday 15 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Easy · Desert",
+ "theme": "DESERT",
+ "difficulty": "Easy",
+ "tier": "easy",
+ "shape": "lwing",
+ "seed": 261215,
+ "attempt": 255,
+ "traitMode": "off",
+ "propMode": "require",
+ "castKey": "DEE0707LOR1-261215",
+ "puzzleId": "DEE0707LOR1-261215",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 7,
+ "zoneWord": "area",
+ "size": 7,
+ "rooms": [
+  [
+   0,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  [
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   2,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  [
+   2,
+   2,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ ],
+ "roomNames": [
+  "Canyon",
+  "Bazaar",
+  "Dig Site",
+  "Dry River",
+  "Oasis"
+ ],
+ "roomIds": [
+  "CANYON",
+  "BAZAAR",
+  "DIG_SITE",
+  "DRY_RIVER",
+  "OASIS"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  [
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    3
+   ]
+  ],
+  [
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    4
+   ]
+  ],
+  [
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    5
+   ]
+  ],
+  [
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  [
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "water": [
+  {
+   "kind": "OASIS",
+   "cells": [
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  }
+ ],
+ "windows": [],
+ "contents": [
+  [
+   "OBELISK",
+   "FOOTPRINTS",
+   "",
+   "",
+   "MARKET_STALL",
+   "VOID",
+   "VOID"
+  ],
+  [
+   "",
+   "BONES",
+   "",
+   "WOVEN_MAT",
+   "POTTERY_SHARDS",
+   "VOID",
+   "VOID"
+  ],
+  [
+   "CHAIR",
+   "CHAIR",
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "",
+   "BOULDER"
+  ],
+  [
+   "OBELISK",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "SCORPION_NEST"
+  ],
+  [
+   "AMPHORA",
+   "",
+   "",
+   "",
+   "",
+   "CORPSE",
+   "BONES"
+  ],
+  [
+   "PILLAR",
+   "CHAIR",
+   "WOVEN_MAT",
+   "POTTERY_SHARDS",
+   "",
+   "",
+   ""
+  ],
+  [
+   "AMPHORA",
+   "CHAIR",
+   "WOVEN_MAT",
+   "PALM",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  4,
+  5
+ ],
+ "biomeProps": [
+  "AMPHORA",
+  "BONES",
+  "BOULDER",
+  "MARKET_STALL",
+  "OBELISK",
+  "PALM",
+  "PILLAR",
+  "POTTERY_SHARDS",
+  "SCORPION_NEST",
+  "WOVEN_MAT"
+ ],
+ "propClasses": {
+  "AMPHORA": "SHORT",
+  "BONES": "LOW",
+  "BOULDER": "TALL",
+  "CHAIR": "LOW",
+  "FOOTPRINTS": "LOW",
+  "MARKET_STALL": "TALL",
+  "OBELISK": "TALL",
+  "PALM": "TALL",
+  "PILLAR": "TALL",
+  "POTTERY_SHARDS": "LOW",
+  "SCORPION_NEST": "LOW",
+  "WOVEN_MAT": "LOW"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.444,
+  "lowTiles": 16,
+  "openTiles": 36,
+  "lowKinds": [
+   "BONES",
+   "CHAIR",
+   "FOOTPRINTS",
+   "POTTERY_SHARDS",
+   "SCORPION_NEST",
+   "WOVEN_MAT"
+  ],
+  "roomProps": {
+   "CANYON": [
+    "BONES",
+    "FOOTPRINTS",
+    "OBELISK"
+   ],
+   "BAZAAR": [
+    "MARKET_STALL",
+    "POTTERY_SHARDS",
+    "WOVEN_MAT"
+   ],
+   "DIG_SITE": [
+    "AMPHORA",
+    "CHAIR",
+    "OBELISK",
+    "PILLAR"
+   ],
+   "DRY_RIVER": [
+    "BONES",
+    "BOULDER",
+    "FOOTPRINTS",
+    "SCORPION_NEST"
+   ],
+   "OASIS": [
+    "PALM",
+    "POTTERY_SHARDS",
+    "WOVEN_MAT"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Agatha",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "grey",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 2,
+    "cloth": 1
+   },
+   "look": "grey short hair, necktie",
+   "clue": "Agatha was in the Canyon.",
+   "text": "Agatha was in the Canyon.",
+   "atoms": [
+    {
+     "kind": "ROOM",
+     "subject": "A",
+     "params": {
+      "room": "CANYON"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Byron",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "bowtie",
+    "skin": 2,
+    "cloth": 4
+   },
+   "look": "red crop hair, goatee, bowtie",
+   "clue": "Byron was standing over a bleached skeleton.",
+   "text": "Byron was standing over a bleached skeleton.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "B",
+     "params": {
+      "prop": "BONES"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Conrad",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 3,
+    "cloth": 2
+   },
+   "look": "bald",
+   "clue": "Conrad was beside the oasis pool.",
+   "text": "Conrad was beside the oasis pool.",
+   "atoms": [
+    {
+     "kind": "BESIDE_WATER",
+     "subject": "C",
+     "params": {
+      "water": "OASIS"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Daphne",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 1
+   },
+   "look": "black wavy hair",
+   "clue": "Daphne was sitting on a woven mat.",
+   "text": "Daphne was sitting on a woven mat.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "D",
+     "params": {
+      "prop": "WOVEN_MAT"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Everett",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "mustache",
+    "tie": "necktie",
+    "skin": 4,
+    "cloth": 5
+   },
+   "look": "red short hair, mustache, necktie",
+   "clue": "Everett was beside the Corpse.",
+   "text": "Everett was beside the Corpse.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "E",
+     "params": {
+      "prop": "CORPSE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Fiona",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "cloche",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 3
+   },
+   "look": "blonde bob hair, round glasses, cloche",
+   "clue": "Fiona was beside an amphora.",
+   "text": "Fiona was beside an amphora.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "F",
+     "params": {
+      "prop": "AMPHORA"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    1
+   ]
+  }
+ ],
+ "shadow": [
+  2,
+  0
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Fiona can only be at r5c2 or r7c2, and those tiles all lie on one line of sight. Whichever one Fiona takes, she watches all of it, so nobody else can stand on r1c2 or r2c2.",
+   "focus": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "B": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "F",
+     "options": [
+      [
+       4,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "coords": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Byron “was standing over a bleached skeleton”: of the 2 tiles that fit, only r5c7 is still open. Place Byron there.",
+   "focus": [
+    [
+     4,
+     6
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      5,
+      6
+     ]
+    ],
+    "E": [
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      6
+     ]
+    ],
+    "F": [
+     [
+      4,
+      1
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    4,
+    6
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      4,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Everett “was beside the Corpse”: of the 3 tiles that fit, only r4c6 is still open. Place Everett there.",
+   "focus": [
+    [
+     3,
+     5
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    3,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      3,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Conrad “was beside the oasis pool”: of the 3 tiles that fit, only r6c5 is still open. Place Conrad there.",
+   "focus": [
+    [
+     5,
+     4
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "suspect": "C",
+   "cell": [
+    5,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      5,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Fiona “was beside an amphora”: of the 2 tiles that fit, only r7c2 is still open. Place Fiona there.",
+   "focus": [
+    [
+     6,
+     1
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      6,
+      2
+     ]
+    ]
+   },
+   "suspect": "F",
+   "cell": [
+    6,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      6,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Daphne “was sitting on a woven mat”: of the 3 tiles that fit, only r2c4 is still open. Place Daphne there.",
+   "focus": [
+    [
+     1,
+     3
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    1,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      1,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Agatha “was in the Canyon”: of the 5 tiles that fit, only r1c3 is still open. Place Agatha there.",
+   "focus": [
+    [
+     0,
+     2
+    ]
+   ],
+   "elims": {},
+   "suspect": "A",
+   "cell": [
+    0,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r3c1. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     2,
+     0
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    2,
+    0
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      2,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "B",
+   "cell": [
+    4,
+    6
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Fiona can only be at r5c2 or r7c2, and those tiles all lie on one line of sight. Whichever one Fiona takes, she watches all of it, so nobody else can stand on r1c2 or r2c2.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "B": [
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "F",
+       "options": [
+        [
+         4,
+         1
+        ],
+        [
+         6,
+         1
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Byron “was standing over a bleached skeleton”: of the 2 tiles that fit, only r5c7 is still open. Place Byron there.",
+    "focus": [
+     [
+      4,
+      6
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       5,
+       6
+      ]
+     ],
+     "E": [
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       6
+      ]
+     ],
+     "F": [
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     4,
+     6
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    3,
+    5
+   ],
+   "needs": [
+    "B"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Everett “was beside the Corpse”: of the 3 tiles that fit, only r4c6 is still open. Place Everett there.",
+    "focus": [
+     [
+      3,
+      5
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     3,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       3,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    5,
+    4
+   ],
+   "needs": [
+    "B",
+    "E"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Conrad “was beside the oasis pool”: of the 3 tiles that fit, only r6c5 is still open. Place Conrad there.",
+    "focus": [
+     [
+      5,
+      4
+     ]
+    ],
+    "elims": {
+     "D": [
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     5,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       5,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    6,
+    1
+   ],
+   "needs": [
+    "B",
+    "C",
+    "E"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Fiona “was beside an amphora”: of the 2 tiles that fit, only r7c2 is still open. Place Fiona there.",
+    "focus": [
+     [
+      6,
+      1
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "D": [
+      [
+       6,
+       2
+      ]
+     ]
+    },
+    "suspect": "F",
+    "cell": [
+     6,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       6,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    1,
+    3
+   ],
+   "needs": [
+    "B",
+    "C",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Daphne “was sitting on a woven mat”: of the 3 tiles that fit, only r2c4 is still open. Place Daphne there.",
+    "focus": [
+     [
+      1,
+      3
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     1,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       1,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    0,
+    2
+   ],
+   "needs": [
+    "D",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Agatha “was in the Canyon”: of the 5 tiles that fit, only r1c3 is still open. Place Agatha there.",
+    "focus": [
+     [
+      0,
+      2
+     ]
+    ],
+    "elims": {},
+    "suspect": "A",
+    "cell": [
+     0,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       0,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    2,
+    0
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r3c1. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      2,
+      0
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     2,
+     0
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 0,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.167,
+   "elims_before_first_place": 1,
+   "last_fifth_t1_share": 1.0,
+   "hardest_last_pos": 1.0,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 1.0,
+   "late_elim_gap": 0,
+   "place_push": 1.5,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 1.0,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   2,
+   2,
+   3,
+   3,
+   3,
+   5
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 2,
+  "shadow_candidates_before_last_two": 6,
+  "dark_known_at": 6,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 1,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "AMPHORA",
+   "BONES",
+   "BOULDER",
+   "MARKET_STALL",
+   "OBELISK",
+   "PALM",
+   "PILLAR",
+   "POTTERY_SHARDS",
+   "SCORPION_NEST",
+   "WOVEN_MAT"
+  ],
+  "biome_props_in_clues": [
+   "AMPHORA",
+   "BONES",
+   "WOVEN_MAT"
+  ],
+  "biome_props_load_bearing": [
+   "AMPHORA",
+   "BONES",
+   "WOVEN_MAT"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 14,
+  "rules_used": [
+   "ray_block"
+  ],
+  "steps": 7,
+  "difficulty_score": 7,
+  "hardest_step_tier": 1,
+  "tall_scale": 1.3,
+  "model": "m-20261205-1008"
+ },
+ "daily": "2026-12-15"
+}
