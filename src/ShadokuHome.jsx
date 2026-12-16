@@ -40,7 +40,8 @@ export const CONTACT_EMAIL = "shadoku.game@proton.me";
 export const MURDOKU_URL = "https://murdoku.com";
 /** How Google uses data from apps that show its ads: the privacy policy links it (ui.legal.s7.p, [[googleads]]). */
 export const GOOGLE_ADS_URL = "https://policies.google.com/technologies/partner-sites";
-export const COFFEE_URL = "https://ko-fi.com/ruimalha"; // also on the victory screen (ShadokuGame.jsx)
+export const COFFEE_URL = "https://buymeacoffee.com/shadoku"; // also on the victory screen (ShadokuGame.jsx)
+export const KOFI_URL = "https://ko-fi.com/ruimalha"; // shown beside COFFEE_URL, also on the victory screen
 const LANG_KEY = "shadoku-lang";
 const USER_KEY = "shadoku-user";
 export const TUTORIAL_KEY = "shadoku-tutorial-done"; // set once the initiation is solved or skipped (ShadokuApp re-exports it)
@@ -879,7 +880,7 @@ function LegalModal({ onClose }) {
   );
 }
 
-/** Buy me a coffee: under the Murdoku homage on the landing page, and on /about. */
+/** Buy me a coffee and Ko-fi: under the Murdoku homage on the landing page, and on /about. */
 export function CoffeeCard() {
   const { t } = useLang();
   return (
@@ -888,7 +889,10 @@ export function CoffeeCard() {
       <div>
         <h2 id="sh-coffee-h" className="sh-type">{t("coffee.title")}</h2>
         <p>{t("coffee.text")}</p>
-        <a className="sh-btn sh-coffee-btn" href={COFFEE_URL} target="_blank" rel="noopener noreferrer">☕ {t("coffee.link")}</a>
+        <div className="sh-coffee-row">
+          <a className="sh-btn sh-coffee-btn" href={COFFEE_URL} target="_blank" rel="noopener noreferrer">☕ {t("coffee.link")}</a>
+          <a className="sh-btn sh-coffee-btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">Ko-fi</a>
+        </div>
       </div>
     </aside>
   );
@@ -1761,7 +1765,8 @@ svg{direction:ltr}
 
 /* homage + footer */
 .sh-homage{display:flex;gap:16px;align-items:flex-start;max-width:760px;margin:0 auto 40px;padding:20px 24px;background:rgba(217,155,38,.08);border:1px solid rgba(217,155,38,.4);border-radius:12px;margin-inline:auto;width:calc(100% - 32px)}
-.sh-coffee-btn{margin-top:12px;text-decoration:none;display:inline-flex}
+.sh-coffee-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sh-coffee-btn{text-decoration:none;display:inline-flex}
 .sh-homage-ico{font-size:28px}.sh-homage h2{margin:0 0 4px;font-size:20px;color:var(--sh-brass)}.sh-homage p{margin:0;color:var(--sh-cream)}
 .sh-footer{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px clamp(14px,3vw,32px) calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--sh-line);color:var(--sh-muted);font-size:14px}
 .sh-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}

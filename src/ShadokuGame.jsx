@@ -3081,7 +3081,7 @@ function GameScreen({ puzzles: puzzlesProp = PUZZLES, logoSrc, lab: Lab = null, 
                 <span className="sk-done-lbl">{omegaNext ? t("sanctum.folder.caption") : blackNext ? t("conspiracy.envelope.caption") : `${nxtLabel} · ${(heads[idx + 1] && heads[idx + 1].title) || ""}`}</span>
               </div>
             )}
-            <p className="sk-done-coffee">{tr("game.done.coffee", "Enjoying Shadoku?")} <a href="https://ko-fi.com/ruimalha" target="_blank" rel="noopener noreferrer">☕ {tr("game.done.coffeeLink", "Buy me a coffee")}</a></p>
+            <p className="sk-done-coffee">{tr("game.done.coffee", "Enjoying Shadoku?")} <a href="https://buymeacoffee.com/shadoku" target="_blank" rel="noopener noreferrer">☕ {tr("game.done.coffeeLink", "Buy me a coffee")}</a> · <a href="https://ko-fi.com/ruimalha" target="_blank" rel="noopener noreferrer">Ko-fi</a></p>
           </DoneWindow>
         );
       })()}
