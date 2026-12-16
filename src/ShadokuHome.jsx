@@ -40,7 +40,7 @@ export const CONTACT_EMAIL = "shadoku.game@proton.me";
 export const MURDOKU_URL = "https://murdoku.com";
 /** How Google uses data from apps that show its ads: the privacy policy links it (ui.legal.s7.p, [[googleads]]). */
 export const GOOGLE_ADS_URL = "https://policies.google.com/technologies/partner-sites";
-export const COFFEE_URL = "https://buymeacoffee.com/shadoku"; // also on the victory screen (ShadokuGame.jsx)
+export const COFFEE_URL = "https://ko-fi.com/ruimalha"; // also on the victory screen (ShadokuGame.jsx)
 const LANG_KEY = "shadoku-lang";
 const USER_KEY = "shadoku-user";
 export const TUTORIAL_KEY = "shadoku-tutorial-done"; // set once the initiation is solved or skipped (ShadokuApp re-exports it)
