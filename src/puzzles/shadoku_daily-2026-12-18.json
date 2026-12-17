@@ -1,0 +1,6590 @@
+{
+ "id": "daily-2026-12-18",
+ "title": "Daily Contract, Friday 18 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Medium · Farm",
+ "theme": "FARM",
+ "difficulty": "Medium",
+ "tier": "medium",
+ "shape": "rect",
+ "seed": 261218,
+ "attempt": 84,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "FAM0808RAR1-261218",
+ "puzzleId": "FAM0808RAR1-261218",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 53,
+ "zoneWord": "area",
+ "size": 8,
+ "rooms": [
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3
+  ]
+ ],
+ "roomNames": [
+  "Stable",
+  "Wheatfield",
+  "Greenhouse",
+  "Pasture"
+ ],
+ "roomIds": [
+  "STABLE",
+  "WHEATFIELD",
+  "GREENHOUSE",
+  "PASTURE"
+ ],
+ "doors": [
+  [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    4
+   ]
+  ],
+  [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  [
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    7
+   ]
+  ],
+  [
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    4
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "water": [
+  {
+   "kind": "STREAM",
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ]
+   ]
+  }
+ ],
+ "windows": [
+  [
+   7,
+   3,
+   "S"
+  ],
+  [
+   7,
+   0,
+   "S"
+  ],
+  [
+   2,
+   0,
+   "E"
+  ]
+ ],
+ "contents": [
+  [
+   "CORPSE",
+   "MUD",
+   "",
+   "",
+   "",
+   "WELL",
+   "PUDDLE",
+   "TRACTOR"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "STOOL",
+   "STRAW_MAT",
+   "STRAW_MAT",
+   "STRAW_MAT",
+   "MUD",
+   "",
+   "",
+   ""
+  ],
+  [
+   "PLANT",
+   "",
+   "",
+   "BARREL",
+   "MUD",
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "FOOTPRINTS"
+  ],
+  [
+   "",
+   "HAYBALE",
+   "CHICKEN_FEED",
+   "",
+   "",
+   "",
+   "FOOTPRINTS",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "STOOL",
+   "",
+   "",
+   "FOOTPRINTS",
+   "HORSE"
+  ],
+  [
+   "CRATE",
+   "HORSE",
+   "BARREL",
+   "STOOL",
+   "",
+   "",
+   "FOOTPRINTS",
+   "PUDDLE"
+  ],
+  [
+   "STOOL",
+   "BARREL",
+   "BARREL",
+   "HORSE",
+   "",
+   "",
+   "WELL",
+   "TROUGH"
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ]
+  },
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  0,
+  0
+ ],
+ "biomeProps": [
+  "CHICKEN_FEED",
+  "HAYBALE",
+  "HORSE",
+  "MUD",
+  "PLANT",
+  "STRAW_MAT",
+  "TRACTOR",
+  "TROUGH",
+  "WELL"
+ ],
+ "propClasses": {
+  "BARREL": "SHORT",
+  "CHICKEN_FEED": "LOW",
+  "CRATE": "SHORT",
+  "FOOTPRINTS": "LOW",
+  "HAYBALE": "TALL",
+  "HORSE": "PERCH",
+  "MUD": "LOW",
+  "PLANT": "TALL",
+  "PUDDLE": "LOW",
+  "STOOL": "LOW",
+  "STRAW_MAT": "LOW",
+  "TRACTOR": "TALL",
+  "TROUGH": "SHORT",
+  "WELL": "SHORT"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.365,
+  "lowTiles": 19,
+  "openTiles": 52,
+  "lowKinds": [
+   "CHICKEN_FEED",
+   "FOOTPRINTS",
+   "MUD",
+   "PUDDLE",
+   "STOOL",
+   "STRAW_MAT"
+  ],
+  "roomProps": {
+   "WHEATFIELD": [
+    "FOOTPRINTS",
+    "MUD",
+    "PUDDLE",
+    "TRACTOR",
+    "WELL"
+   ],
+   "GREENHOUSE": [
+    "CRATE",
+    "PLANT",
+    "STOOL"
+   ],
+   "STABLE": [
+    "BARREL",
+    "CHICKEN_FEED",
+    "HAYBALE",
+    "HORSE",
+    "STOOL",
+    "STRAW_MAT"
+   ],
+   "PASTURE": [
+    "FOOTPRINTS",
+    "HORSE",
+    "PUDDLE",
+    "TROUGH",
+    "WELL"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Alistair",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "scarf",
+    "skin": 3,
+    "cloth": 5
+   },
+   "look": "bald, goatee, scarf",
+   "clue": "Alistair was in the Stable or in the Pasture. He was not on the same side as Cyril: one of them was inside, the other outside.",
+   "text": "Alistair was in the Stable or in the Pasture. He was not on the same side as Cyril: one of them was inside, the other outside.",
+   "atoms": [
+    {
+     "kind": "IN_OUT",
+     "subject": "A",
+     "params": {
+      "other": "C"
+     }
+    },
+    {
+     "kind": "ROOM_PAIR",
+     "subject": "A",
+     "params": {
+      "room": "STABLE",
+      "room2": "PASTURE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     1
+    ],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Blanche",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bun",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 3,
+    "cloth": 7
+   },
+   "look": "black bun hair",
+   "clue": "Blanche was exactly two columns east of someone who was beside the crate.",
+   "text": "Blanche was exactly two columns east of someone who was beside the crate.",
+   "atoms": [
+    {
+     "kind": "OFF_BESIDE",
+     "subject": "B",
+     "params": {
+      "prop": "CRATE",
+      "dir": "E",
+      "dist": 2
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Cyril",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "none",
+    "facialHair": "mustache",
+    "tie": "scarf",
+    "skin": 2,
+    "cloth": 1
+   },
+   "look": "bald, horn-rimmed glasses, mustache, scarf",
+   "clue": "Cyril was alone and was in the same row as a barrel.",
+   "text": "Cyril was alone and was in the same row as a barrel.",
+   "atoms": [
+    {
+     "kind": "ALONE",
+     "subject": "C",
+     "params": {}
+    },
+    {
+     "kind": "ROW_HAS",
+     "subject": "C",
+     "params": {
+      "prop": "BARREL"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Delphine",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 1,
+    "cloth": 4
+   },
+   "look": "black ponytail hair, fedora, necktie",
+   "clue": "Delphine was the only person on a horse.",
+   "text": "Delphine was the only person on a horse.",
+   "atoms": [
+    {
+     "kind": "ONLY_ON",
+     "subject": "D",
+     "params": {
+      "prop": "HORSE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Estelle",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "blonde",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 6
+   },
+   "look": "blonde ponytail hair, round glasses",
+   "clue": "Estelle was sitting on a straw mat and was northeast of Blanche.",
+   "text": "Estelle was sitting on a straw mat and was northeast of Blanche.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "E",
+     "params": {
+      "prop": "STRAW_MAT"
+     }
+    },
+    {
+     "kind": "OCT_OF",
+     "subject": "E",
+     "params": {
+      "other": "B",
+      "dir": "NE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Flora",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "long",
+    "hairLength": "long",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 2
+   },
+   "look": "brown long hair",
+   "clue": "Flora was beside a horse. She was alone with someone.",
+   "text": "Flora was beside a horse. She was alone with someone.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "F",
+     "params": {
+      "prop": "HORSE"
+     }
+    },
+    {
+     "kind": "ALONE_WITH_PPL",
+     "subject": "F",
+     "params": {
+      "count": 1
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": [
+     1
+    ]
+   },
+   "solution": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gerald",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 3,
+    "cloth": 2
+   },
+   "look": "blonde curly hair",
+   "clue": "Gerald was beside a stone well. He was on the same side of the stream as Horace.",
+   "text": "Gerald was beside a stone well. He was on the same side of the stream as Horace.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "G",
+     "params": {
+      "prop": "WELL"
+     }
+    },
+    {
+     "kind": "SAME_BANK",
+     "subject": "G",
+     "params": {
+      "water": "STREAM",
+      "other": "H"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     0
+    ],
+    "people": [
+     1
+    ]
+   },
+   "solution": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Horace",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "beard",
+    "tie": "none",
+    "skin": 0,
+    "cloth": 5
+   },
+   "look": "black curly hair, beard",
+   "clue": "Horace was exactly one column east of Flora.",
+   "text": "Horace was exactly one column east of Flora.",
+   "atoms": [
+    {
+     "kind": "EXACT_OFFSET",
+     "subject": "H",
+     "params": {
+      "other": "F",
+      "dir": "E",
+      "dist": 1
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "H",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    7
+   ]
+  }
+ ],
+ "shadow": [
+  3,
+  1
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [
+  {
+   "id": "EVERY_ROOM",
+   "text": "Every area holds at least one scapegoat.",
+   "kind": "EVERY_ROOM",
+   "params": {}
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Estelle can only be at r3c2, r3c3 or r3c4, and those tiles all lie on one line of sight. Whichever one Estelle takes, she watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "B": [
+     [
+      2,
+      2
+     ]
+    ],
+    "H": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "E",
+     "options": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "coords": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Blanche can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Blanche takes, she watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "C": [
+     [
+      3,
+      2
+     ]
+    ],
+    "E": [
+     [
+      2,
+      2
+     ]
+    ],
+    "H": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "B",
+     "options": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "coords": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 2,
+   "rule": "Monopoly mask",
+   "kind": "eliminate",
+   "text": "Delphine was the only person on a horse, so no other person (S. H. Adow included) can be on any horse.",
+   "focus": [
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    "C": [
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    "H": [
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_MONOPOLY_ON",
+    "ruleKey": "RULE_MONOPOLY",
+    "params": {
+     "owner": "D",
+     "prop": "HORSE"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Cyril was alone in the area, but Estelle must be in the Stable, so Cyril cannot be in it.",
+   "focus": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_BLOCKED_ONE",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "owner": "C",
+     "bits": [
+      {
+       "templateKey": "FRAG_MUST_BE_IN",
+       "params": {
+        "suspects": [
+         "E"
+        ],
+        "room": "STABLE"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Estelle was northeast of Blanche. Estelle is in row 3, so Blanche must be south of that row.",
+   "focus": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COMPASS_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "E",
+       "atom": {
+        "kind": "OCT_OF",
+        "subject": "E",
+        "params": {
+         "other": "B",
+         "dir": "NE"
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_COMPASS_GT_AT.ROW",
+       "params": {
+        "x": "E",
+        "y": "B",
+        "line": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Flora was alone with someone, but the Stable must already hold Blanche and Estelle, so Flora cannot be there.",
+   "focus": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COUNT_ZONE_HELD",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "F",
+       "atom": {
+        "kind": "ALONE_WITH_PPL",
+        "subject": "F",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     },
+     "rooms": [
+      "STABLE"
+     ],
+     "suspects": [
+      "B",
+      "E"
+     ],
+     "suspect": "F"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Cyril was alone in the area, but Flora must be in the Pasture, so Cyril cannot be in it.",
+   "focus": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_BLOCKED_ONE",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "owner": "C",
+     "bits": [
+      {
+       "templateKey": "FRAG_MUST_BE_IN",
+       "params": {
+        "suspects": [
+         "F"
+        ],
+        "room": "PASTURE"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Estelle was northeast of Blanche. Blanche is in column 3, so Estelle must be east of that column.",
+   "focus": [
+    [
+     2,
+     1
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COMPASS_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "E",
+       "atom": {
+        "kind": "OCT_OF",
+        "subject": "E",
+        "params": {
+         "other": "B",
+         "dir": "NE"
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_COMPASS_GT_AT.COL",
+       "params": {
+        "x": "B",
+        "y": "E",
+        "line": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Estelle “was sitting on a straw mat and was northeast of Blanche”: of the 3 tiles that fit, only r3c4 is still open. Place Estelle there.",
+   "focus": [
+    [
+     2,
+     3
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    "D": [
+     [
+      7,
+      3
+     ]
+    ],
+    "H": [
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    2,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Horace was exactly one column east of Flora. Flora can only be in columns 7–8, which leaves Horace column 8; Horace can only be in column 8, which leaves Flora column 7.",
+   "focus": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      4,
+      7
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "H": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_OFFSET_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "H",
+       "atom": {
+        "kind": "EXACT_OFFSET",
+        "subject": "H",
+        "params": {
+         "other": "F",
+         "dir": "E",
+         "dist": 1
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_OFFSET_BIT",
+       "params": {
+        "y": "F",
+        "src": {
+         "templateKey": "FRAG_LINES_RANGE.COL",
+         "params": {
+          "from": 6,
+          "to": 7
+         }
+        },
+        "x": "H",
+        "left": {
+         "templateKey": "FRAG_LINES_ONE.COL",
+         "params": {
+          "line": 7
+         }
+        }
+       }
+      },
+      {
+       "templateKey": "FRAG_OFFSET_BIT",
+       "params": {
+        "y": "H",
+        "src": {
+         "templateKey": "FRAG_LINES_ONE.COL",
+         "params": {
+          "line": 7
+         }
+        },
+        "x": "F",
+        "left": {
+         "templateKey": "FRAG_LINES_ONE.COL",
+         "params": {
+          "line": 6
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Flora “was beside a horse. She was alone with someone”: of the 5 tiles that fit, only r6c7 is still open. Place Flora there.",
+   "focus": [
+    [
+     5,
+     6
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      6
+     ]
+    ],
+    "B": [
+     [
+      5,
+      2
+     ]
+    ],
+    "C": [
+     [
+      3,
+      6
+     ]
+    ],
+    "D": [
+     [
+      5,
+      7
+     ]
+    ],
+    "G": [
+     [
+      0,
+      6
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "suspect": "F",
+   "cell": [
+    5,
+    6
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      5,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "n": 12,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Delphine “was the only person on a horse”: of the 3 tiles that fit, only r7c2 is still open. Place Delphine there.",
+   "focus": [
+    [
+     6,
+     1
+    ]
+   ],
+   "elims": {},
+   "suspect": "D",
+   "cell": [
+    6,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      6,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 13,
+   "tier": 2,
+   "rule": "No empty area",
+   "kind": "eliminate",
+   "text": "Every area holds at least one scapegoat. Only Cyril can still reach the Greenhouse, so Cyril must be in it.",
+   "focus": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_EVERY_ROOM",
+    "ruleKey": "RULE_EVERY_ROOM",
+    "params": {
+     "rule": {
+      "templateKey": "GLOBAL.EVERY_ROOM",
+      "params": {}
+     },
+     "suspect": "C",
+     "room": "GREENHOUSE"
+    }
+   }
+  },
+  {
+   "n": 14,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Cyril “was alone and was in the same row as a barrel”: every tile that fits is ruled out except r8c1. Place Cyril there.",
+   "focus": [
+    [
+     7,
+     0
+    ]
+   ],
+   "elims": {},
+   "suspect": "C",
+   "cell": [
+    7,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      7,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 15,
+   "tier": 2,
+   "rule": "Inside or outside",
+   "kind": "eliminate",
+   "text": "Alistair was not on the same side as Cyril: one of them was inside, the other outside. Alistair and Cyril can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     3,
+     1
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_INSIDE_OUT",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "A",
+       "atom": {
+        "kind": "IN_OUT",
+        "subject": "A",
+        "params": {
+         "other": "C"
+        }
+       }
+      }
+     },
+     "owner": "A",
+     "other": "C"
+    }
+   }
+  },
+  {
+   "n": 16,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Flora was alone with someone and can only be in the Pasture, which must hold Alistair, so nobody else can be there.",
+   "focus": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "elims": {
+    "G": [
+     [
+      7,
+      5
+     ]
+    ],
+    "H": [
+     [
+      4,
+      7
+     ],
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COUNT_FULL",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "F",
+       "atom": {
+        "kind": "ALONE_WITH_PPL",
+        "subject": "F",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     },
+     "room": "PASTURE",
+     "suspects": [
+      "A"
+     ]
+    }
+   }
+  },
+  {
+   "n": 17,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Gerald “was beside a stone well. He was on the same side of the stream as Horace”: of the 4 tiles that fit, only r1c5 is still open. Place Gerald there.",
+   "focus": [
+    [
+     0,
+     4
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      4,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      4
+     ]
+    ]
+   },
+   "suspect": "G",
+   "cell": [
+    0,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      0,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 18,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Horace can only be at r2c8, r3c8 or r4c8, and those tiles all lie on one line of sight. Whichever one Horace takes, he watches all of it, so nobody else can stand on r5c8.",
+   "focus": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "H",
+     "options": [
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "coords": [
+      [
+       4,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 19,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r5c6 cannot be a hiding spot (Flora was alone with someone in the Pasture), so someone must watch it. Only Alistair can still see it, so Alistair must stand on r5c6, r7c6 or r8c6.",
+   "focus": [
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      4,
+      5
+     ],
+     "ban": {
+      "templateKey": "BAN_SAID_IN",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ALONE_WITH_PPL",
+          "subject": "F",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       },
+       "room": "PASTURE"
+      }
+     },
+     "suspect": "A",
+     "coords": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 20,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r7c8 cannot be a hiding spot (Flora was alone with someone in the Pasture), so someone must watch it. Only Alistair can still see it, so Alistair must stand on r7c6.",
+   "focus": [
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      4,
+      5
+     ],
+     [
+      7,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      6,
+      7
+     ],
+     "ban": {
+      "templateKey": "BAN_SAID_IN",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ALONE_WITH_PPL",
+          "subject": "F",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       },
+       "room": "PASTURE"
+      }
+     },
+     "suspect": "A",
+     "coords": [
+      [
+       6,
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 21,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Alistair “was in the Stable or in the Pasture. He was not on the same side as Cyril: one of them was inside, the other outside”: every tile that fits is ruled out except r7c6. Place Alistair there.",
+   "focus": [
+    [
+     6,
+     5
+    ]
+   ],
+   "elims": {},
+   "suspect": "A",
+   "cell": [
+    6,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      6,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 22,
+   "tier": 2,
+   "rule": "Sides of the water",
+   "kind": "eliminate",
+   "text": "Gerald was on the same side of the stream as Horace. Gerald and Horace can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "elims": {
+    "H": [
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_WATER_BANK",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "G",
+       "atom": {
+        "kind": "SAME_BANK",
+        "subject": "G",
+        "params": {
+         "water": "STREAM",
+         "other": "H"
+        }
+       }
+      }
+     },
+     "owner": "G",
+     "other": "H"
+    }
+   }
+  },
+  {
+   "n": 23,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Horace “was exactly one column east of Flora”: every tile that fits is ruled out except r2c8. Place Horace there.",
+   "focus": [
+    [
+     1,
+     7
+    ]
+   ],
+   "elims": {},
+   "suspect": "H",
+   "cell": [
+    1,
+    7
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "H",
+     "clueOf": "H",
+     "coord": [
+      1,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "n": 24,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: for Blanche, r4c3 is too exposed (S. H. Adow would have nowhere to hide), so Blanche cannot stand there.",
+   "focus": [
+    [
+     3,
+     2
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      3,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "suspect": "B",
+     "coords": [
+      [
+       3,
+       2
+      ]
+     ],
+     "reason": {
+      "templateKey": "REASON_TOO_EXPOSED",
+      "params": {
+       "who": "S"
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 25,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Blanche “was exactly two columns east of someone who was beside the crate”: of the 6 tiles that fit, only r5c3 is still open. Place Blanche there.",
+   "focus": [
+    [
+     4,
+     2
+    ]
+   ],
+   "elims": {},
+   "suspect": "B",
+   "cell": [
+    4,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 6,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 26,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r4c2. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     3,
+     1
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    3,
+    1
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      3,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "E",
+   "cell": [
+    2,
+    3
+   ],
+   "needs": [],
+   "tier": 2,
+   "fits": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "key": [
+    0,
+    1
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Blanche can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Blanche takes, she watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "C": [
+       [
+        3,
+        2
+       ]
+      ],
+      "E": [
+       [
+        2,
+        2
+       ]
+      ],
+      "H": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "B",
+       "options": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         5,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         5,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Estelle was northeast of Blanche. Blanche is in column 3, so Estelle must be east of that column.",
+     "focus": [
+      [
+       2,
+       1
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COMPASS_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "E",
+         "atom": {
+          "kind": "OCT_OF",
+          "subject": "E",
+          "params": {
+           "other": "B",
+           "dir": "NE"
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_COMPASS_GT_AT.COL",
+         "params": {
+          "x": "B",
+          "y": "E",
+          "line": 2
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 3,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Estelle “was sitting on a straw mat and was northeast of Blanche”: of the 3 tiles that fit, only r3c4 is still open. Place Estelle there.",
+    "focus": [
+     [
+      2,
+      3
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ]
+     ],
+     "D": [
+      [
+       7,
+       3
+      ]
+     ],
+     "H": [
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     2,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       2,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    5,
+    6
+   ],
+   "needs": [
+    "E"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "key": [
+    3,
+    4
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Blanche can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Blanche takes, she watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "C": [
+       [
+        3,
+        2
+       ]
+      ],
+      "H": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "B",
+       "options": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         5,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         5,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Monopoly mask",
+     "kind": "eliminate",
+     "text": "Delphine was the only person on a horse, so no other person (S. H. Adow included) can be on any horse.",
+     "focus": [
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        1
+       ]
+      ],
+      "C": [
+       [
+        6,
+        1
+       ]
+      ],
+      "H": [
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_MONOPOLY_ON",
+      "ruleKey": "RULE_MONOPOLY",
+      "params": {
+       "owner": "D",
+       "prop": "HORSE"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Estelle was northeast of Blanche. Estelle is in row 3, so Blanche must be south of that row.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COMPASS_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "E",
+         "atom": {
+          "kind": "OCT_OF",
+          "subject": "E",
+          "params": {
+           "other": "B",
+           "dir": "NE"
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_COMPASS_GT_AT.ROW",
+         "params": {
+          "x": "E",
+          "y": "B",
+          "line": 2
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Flora was alone with someone, but the Stable must already hold Blanche and Estelle, so Flora cannot be there.",
+     "focus": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        5,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COUNT_ZONE_HELD",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ALONE_WITH_PPL",
+          "subject": "F",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       },
+       "rooms": [
+        "STABLE"
+       ],
+       "suspects": [
+        "B",
+        "E"
+       ],
+       "suspect": "F"
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Horace was exactly one column east of Flora. Flora can only be in columns 7–8, which leaves Horace column 8; Horace can only be in column 8, which leaves Flora column 7.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        4,
+        7
+       ],
+       [
+        6,
+        7
+       ]
+      ],
+      "H": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_OFFSET_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "H",
+         "atom": {
+          "kind": "EXACT_OFFSET",
+          "subject": "H",
+          "params": {
+           "other": "F",
+           "dir": "E",
+           "dist": 1
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "F",
+          "src": {
+           "templateKey": "FRAG_LINES_RANGE.COL",
+           "params": {
+            "from": 6,
+            "to": 7
+           }
+          },
+          "x": "H",
+          "left": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 7
+           }
+          }
+         }
+        },
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "H",
+          "src": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 7
+           }
+          },
+          "x": "F",
+          "left": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 6
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 6,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Flora “was beside a horse. She was alone with someone”: of the 5 tiles that fit, only r6c7 is still open. Place Flora there.",
+    "focus": [
+     [
+      5,
+      6
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "B": [
+      [
+       5,
+       2
+      ]
+     ],
+     "C": [
+      [
+       3,
+       6
+      ]
+     ],
+     "D": [
+      [
+       5,
+       7
+      ]
+     ],
+     "G": [
+      [
+       0,
+       6
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    "suspect": "F",
+    "cell": [
+     5,
+     6
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       5,
+       6
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    6,
+    1
+   ],
+   "needs": [
+    "E",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Delphine “was the only person on a horse”: of the 3 tiles that fit, only r7c2 is still open. Place Delphine there.",
+    "focus": [
+     [
+      6,
+      1
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       6,
+       1
+      ]
+     ],
+     "C": [
+      [
+       6,
+       1
+      ]
+     ],
+     "H": [
+      [
+       6,
+       1
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     6,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       6,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    7,
+    0
+   ],
+   "needs": [
+    "D",
+    "E",
+    "F"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "key": [
+    0,
+    1,
+    3
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Blanche can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Blanche takes, she watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "C": [
+       [
+        3,
+        2
+       ]
+      ],
+      "H": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "B",
+       "options": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Cyril was alone in the area, but Delphine and Estelle must be in the Stable and Flora must be in the Pasture, so Cyril cannot be in any of them.",
+     "focus": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        3,
+        1
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_ALONE_BLOCKED_MANY",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "owner": "C",
+       "bits": [
+        {
+         "templateKey": "FRAG_MUST_BE_IN",
+         "params": {
+          "suspects": [
+           "D",
+           "E"
+          ],
+          "room": "STABLE"
+         }
+        },
+        {
+         "templateKey": "FRAG_MUST_BE_IN",
+         "params": {
+          "suspects": [
+           "F"
+          ],
+          "room": "PASTURE"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Horace was exactly one column east of Flora. Flora can only be in column 7, which leaves Horace column 8.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_OFFSET_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "H",
+         "atom": {
+          "kind": "EXACT_OFFSET",
+          "subject": "H",
+          "params": {
+           "other": "F",
+           "dir": "E",
+           "dist": 1
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "F",
+          "src": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 6
+           }
+          },
+          "x": "H",
+          "left": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 7
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "No empty area",
+     "kind": "eliminate",
+     "text": "Every area holds at least one scapegoat. Only Cyril can still reach the Greenhouse, so Cyril must be in it.",
+     "focus": [
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       7,
+       0
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_EVERY_ROOM",
+      "ruleKey": "RULE_EVERY_ROOM",
+      "params": {
+       "rule": {
+        "templateKey": "GLOBAL.EVERY_ROOM",
+        "params": {}
+       },
+       "suspect": "C",
+       "room": "GREENHOUSE"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 5,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Cyril “was alone and was in the same row as a barrel”: every tile that fits is ruled out except r8c1. Place Cyril there.",
+    "focus": [
+     [
+      7,
+      0
+     ]
+    ],
+    "elims": {},
+    "suspect": "C",
+    "cell": [
+     7,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       7,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    0,
+    4
+   ],
+   "needs": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "key": [
+    2
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Blanche can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Blanche takes, she watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "H": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "B",
+       "options": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Inside or outside",
+     "kind": "eliminate",
+     "text": "Alistair was not on the same side as Cyril: one of them was inside, the other outside. Alistair and Cyril can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       3,
+       1
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_INSIDE_OUT",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "A",
+         "atom": {
+          "kind": "IN_OUT",
+          "subject": "A",
+          "params": {
+           "other": "C"
+          }
+         }
+        }
+       },
+       "owner": "A",
+       "other": "C"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Flora was alone with someone and can only be in the Pasture, which must hold Alistair, so nobody else can be there.",
+     "focus": [
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "G": [
+       [
+        7,
+        5
+       ]
+      ],
+      "H": [
+       [
+        4,
+        7
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COUNT_FULL",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ALONE_WITH_PPL",
+          "subject": "F",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       },
+       "room": "PASTURE",
+       "suspects": [
+        "A"
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 4,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Gerald “was beside a stone well. He was on the same side of the stream as Horace”: of the 4 tiles that fit, only r1c5 is still open. Place Gerald there.",
+    "focus": [
+     [
+      0,
+      4
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       4,
+       4
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       4
+      ]
+     ]
+    },
+    "suspect": "G",
+    "cell": [
+     0,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       0,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    6,
+    5
+   ],
+   "needs": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "key": [
+    0,
+    2,
+    4,
+    5,
+    6
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Blanche can only be at r2c3, r4c3 or r5c3, and those tiles all lie on one line of sight. Whichever one Blanche takes, she watches all of it, so nobody else can stand on r2c3, r4c3 or r5c3.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "H": [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "B",
+       "options": [
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Horace was exactly one column east of Flora. Flora can only be in column 7, which leaves Horace column 8.",
+     "focus": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        7,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_OFFSET_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "H",
+         "atom": {
+          "kind": "EXACT_OFFSET",
+          "subject": "H",
+          "params": {
+           "other": "F",
+           "dir": "E",
+           "dist": 1
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "F",
+          "src": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 6
+           }
+          },
+          "x": "H",
+          "left": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 7
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Inside or outside",
+     "kind": "eliminate",
+     "text": "Alistair was not on the same side as Cyril: one of them was inside, the other outside. Alistair and Cyril can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       3,
+       1
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_INSIDE_OUT",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "A",
+         "atom": {
+          "kind": "IN_OUT",
+          "subject": "A",
+          "params": {
+           "other": "C"
+          }
+         }
+        }
+       },
+       "owner": "A",
+       "other": "C"
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Flora was alone with someone and can only be in the Pasture, which must hold Alistair, so nobody else can be there.",
+     "focus": [
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        4,
+        7
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COUNT_FULL",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ALONE_WITH_PPL",
+          "subject": "F",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       },
+       "room": "PASTURE",
+       "suspects": [
+        "A"
+       ]
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Horace can only be at r2c8, r3c8 or r4c8, and those tiles all lie on one line of sight. Whichever one Horace takes, he watches all of it, so nobody else can stand on r5c8.",
+     "focus": [
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        4,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "H",
+       "options": [
+        [
+         1,
+         7
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         3,
+         7
+        ]
+       ],
+       "coords": [
+        [
+         4,
+         7
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 6,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r5c6 cannot be a hiding spot (Flora was alone with someone in the Pasture), so someone must watch it. Only Alistair can still see it, so Alistair must stand on r5c6, r7c6 or r8c6.",
+     "focus": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        6,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        4,
+        5
+       ],
+       "ban": {
+        "templateKey": "BAN_SAID_IN",
+        "params": {
+         "said": {
+          "templateKey": "FRAG_SAID",
+          "params": {
+           "subject": "F",
+           "atom": {
+            "kind": "ALONE_WITH_PPL",
+            "subject": "F",
+            "params": {
+             "count": 1
+            }
+           }
+          }
+         },
+         "room": "PASTURE"
+        }
+       },
+       "suspect": "A",
+       "coords": [
+        [
+         4,
+         5
+        ],
+        [
+         6,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 7,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r7c8 cannot be a hiding spot (Flora was alone with someone in the Pasture), so someone must watch it. Only Alistair can still see it, so Alistair must stand on r7c6.",
+     "focus": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        4,
+        5
+       ],
+       [
+        7,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        6,
+        7
+       ],
+       "ban": {
+        "templateKey": "BAN_SAID_IN",
+        "params": {
+         "said": {
+          "templateKey": "FRAG_SAID",
+          "params": {
+           "subject": "F",
+           "atom": {
+            "kind": "ALONE_WITH_PPL",
+            "subject": "F",
+            "params": {
+             "count": 1
+            }
+           }
+          }
+         },
+         "room": "PASTURE"
+        }
+       },
+       "suspect": "A",
+       "coords": [
+        [
+         6,
+         5
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 8,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Alistair “was in the Stable or in the Pasture. He was not on the same side as Cyril: one of them was inside, the other outside”: every tile that fits is ruled out except r7c6. Place Alistair there.",
+    "focus": [
+     [
+      6,
+      5
+     ]
+    ],
+    "elims": {},
+    "suspect": "A",
+    "cell": [
+     6,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       6,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "H",
+   "cell": [
+    1,
+    7
+   ],
+   "needs": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "key": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Blanche can only be at r2c3, r4c3 or r5c3, and those tiles all lie on one line of sight. Whichever one Blanche takes, she watches all of it, so nobody else can stand on r2c3, r4c3 or r5c3.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "B",
+       "options": [
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Flora was alone with someone and can only be in the Pasture, which must hold Alistair, so nobody else can be there.",
+     "focus": [
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        4,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COUNT_FULL",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ALONE_WITH_PPL",
+          "subject": "F",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       },
+       "room": "PASTURE",
+       "suspects": [
+        "A"
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Horace was exactly one column east of Flora. Flora can only be in column 7, which leaves Horace column 8.",
+     "focus": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_OFFSET_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "H",
+         "atom": {
+          "kind": "EXACT_OFFSET",
+          "subject": "H",
+          "params": {
+           "other": "F",
+           "dir": "E",
+           "dist": 1
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "F",
+          "src": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 6
+           }
+          },
+          "x": "H",
+          "left": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 7
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "Sides of the water",
+     "kind": "eliminate",
+     "text": "Gerald was on the same side of the stream as Horace. Gerald and Horace can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_WATER_BANK",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "G",
+         "atom": {
+          "kind": "SAME_BANK",
+          "subject": "G",
+          "params": {
+           "water": "STREAM",
+           "other": "H"
+          }
+         }
+        }
+       },
+       "owner": "G",
+       "other": "H"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 5,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Horace “was exactly one column east of Flora”: every tile that fits is ruled out except r2c8. Place Horace there.",
+    "focus": [
+     [
+      1,
+      7
+     ]
+    ],
+    "elims": {},
+    "suspect": "H",
+    "cell": [
+     1,
+     7
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "H",
+      "clueOf": "H",
+      "coord": [
+       1,
+       7
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    4,
+    2
+   ],
+   "needs": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: for Blanche, r4c3 is too exposed (S. H. Adow would have nowhere to hide), so Blanche cannot stand there.",
+     "focus": [
+      [
+       3,
+       2
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "suspect": "B",
+       "coords": [
+        [
+         3,
+         2
+        ]
+       ],
+       "reason": {
+        "templateKey": "REASON_TOO_EXPOSED",
+        "params": {
+         "who": "S"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Blanche “was exactly two columns east of someone who was beside the crate”: of the 6 tiles that fit, only r5c3 is still open. Place Blanche there.",
+    "focus": [
+     [
+      4,
+      2
+     ]
+    ],
+    "elims": {},
+    "suspect": "B",
+    "cell": [
+     4,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 6,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       4,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    3,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r4c2. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      3,
+      1
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     3,
+     1
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       3,
+       1
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 0,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.333,
+   "elims_before_first_place": 8,
+   "last_fifth_t1_share": 0.6,
+   "hardest_last_pos": 0.958,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.0,
+   "late_elim_gap": 3,
+   "place_push": 2.62,
+   "global_uses": 1,
+   "global_first_t2": false,
+   "unlock_by_place": 0.143,
+   "star_opener": false
+  },
+  "flow_arc_ok": false,
+  "clue_fits": [
+   3,
+   3,
+   4,
+   5,
+   6,
+   16,
+   27,
+   52
+  ],
+  "blank_clues": 1,
+  "G19_clue_range": true,
+  "G20_investigation": true,
+  "shadow_candidates_before_last": 2,
+  "shadow_candidates_before_last_two": 9,
+  "dark_known_at": 8,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "CHICKEN_FEED",
+   "HAYBALE",
+   "HORSE",
+   "MUD",
+   "PLANT",
+   "STRAW_MAT",
+   "TRACTOR",
+   "TROUGH",
+   "WELL"
+  ],
+  "biome_props_in_clues": [
+   "HORSE",
+   "STRAW_MAT",
+   "WELL"
+  ],
+  "biome_props_load_bearing": [
+   "HORSE",
+   "STRAW_MAT",
+   "WELL"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": false,
+  "bruteforce_nodes": 386,
+  "rules_used": [
+   "alone",
+   "compass",
+   "every_room",
+   "inside_out",
+   "monopoly",
+   "ray_block",
+   "shadow_law",
+   "water_bank"
+  ],
+  "steps": 25,
+  "difficulty_score": 53,
+  "hardest_step_tier": 2,
+  "tall_scale": 0.85,
+  "model": "m-20261205-1008"
+ },
+ "daily": "2026-12-18"
+}
