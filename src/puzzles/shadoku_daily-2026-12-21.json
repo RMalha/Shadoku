@@ -1,0 +1,1760 @@
+{
+ "id": "daily-2026-12-21",
+ "title": "Daily Contract, Monday 21 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Very Easy · Street",
+ "theme": "STREET",
+ "difficulty": "Very Easy",
+ "tier": "easy",
+ "shape": "lwing",
+ "seed": 261221,
+ "attempt": 672,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "STV0606LAR1-261221",
+ "puzzleId": "STV0606LAR1-261221",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 7,
+ "zoneWord": "area",
+ "size": 6,
+ "rooms": [
+  [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  [
+   0,
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  [
+   0,
+   2,
+   2,
+   2,
+   -1,
+   -1
+  ],
+  [
+   0,
+   2,
+   2,
+   2,
+   -1,
+   -1
+  ]
+ ],
+ "roomNames": [
+  "Plaza",
+  "Jazz Club",
+  "Pool Hall",
+  "Alleyway"
+ ],
+ "roomIds": [
+  "PLAZA",
+  "JAZZ_CLUB",
+  "POOL_HALL",
+  "ALLEYWAY"
+ ],
+ "doors": [
+  [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "besideOther": true,
+ "windows": [
+  [
+   0,
+   3,
+   "N"
+  ]
+ ],
+ "contents": [
+  [
+   "NEWSSTAND",
+   "JUKEBOX",
+   "STOOL",
+   "STOOL",
+   "TABLE",
+   "TABLE"
+  ],
+  [
+   "BENCH",
+   "TRAPDOOR",
+   "STOOL",
+   "",
+   "CORPSE",
+   "PIANO"
+  ],
+  [
+   "BENCH",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "BENCH",
+   "JUKEBOX",
+   "BILLIARD_TABLE",
+   "",
+   "STREETLIGHT",
+   ""
+  ],
+  [
+   "FOUNTAIN",
+   "STOOL",
+   "BILLIARD_TABLE",
+   "",
+   "VOID",
+   "VOID"
+  ],
+  [
+   "",
+   "STOOL",
+   "STOOL",
+   "",
+   "VOID",
+   "VOID"
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "BILLIARD_TABLE",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  1,
+  4
+ ],
+ "biomeProps": [
+  "BENCH",
+  "BILLIARD_TABLE",
+  "FOUNTAIN",
+  "JUKEBOX",
+  "NEWSSTAND",
+  "PIANO",
+  "STREETLIGHT"
+ ],
+ "propClasses": {
+  "BENCH": "LOW",
+  "BILLIARD_TABLE": "SHORT",
+  "FOUNTAIN": "TALL",
+  "JUKEBOX": "SHORT",
+  "NEWSSTAND": "TALL",
+  "PIANO": "PERCH",
+  "STOOL": "LOW",
+  "STREETLIGHT": "TALL",
+  "TABLE": "SHORT",
+  "TRAPDOOR": "LOW"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.455,
+  "lowTiles": 10,
+  "openTiles": 22,
+  "lowKinds": [
+   "BENCH",
+   "STOOL",
+   "TRAPDOOR"
+  ],
+  "roomProps": {
+   "PLAZA": [
+    "BENCH",
+    "FOUNTAIN",
+    "NEWSSTAND"
+   ],
+   "JAZZ_CLUB": [
+    "JUKEBOX",
+    "PIANO",
+    "STOOL",
+    "TABLE",
+    "TRAPDOOR"
+   ],
+   "POOL_HALL": [
+    "BILLIARD_TABLE",
+    "JUKEBOX",
+    "STOOL"
+   ],
+   "ALLEYWAY": [
+    "STREETLIGHT"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Astrid",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "long",
+    "hairLength": "long",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 0,
+    "cloth": 1
+   },
+   "look": "red long hair, fedora",
+   "clue": "Astrid was beside a jukebox and could see into another area.",
+   "text": "Astrid was beside a jukebox and could see into another area.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "A",
+     "params": {
+      "prop": "JUKEBOX"
+     }
+    },
+    {
+     "kind": "SEE_OTHER_ROOM",
+     "subject": "A",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Blanche",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 3
+   },
+   "look": "blonde curly hair, round glasses",
+   "clue": "Blanche was sitting on a bench.",
+   "text": "Blanche was sitting on a bench.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "B",
+     "params": {
+      "prop": "BENCH"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Cornelius",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "grey",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "mustache",
+    "tie": "necktie",
+    "skin": 1,
+    "cloth": 2
+   },
+   "look": "grey crop hair, round glasses, mustache, necktie",
+   "clue": "Cornelius was sitting at a piano.",
+   "text": "Cornelius was sitting at a piano.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "C",
+     "params": {
+      "prop": "PIANO"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Duncan",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "necktie",
+    "skin": 2,
+    "cloth": 0
+   },
+   "look": "red crop hair, goatee, necktie",
+   "clue": "Duncan stood against the wall of an area that held a scapegoat with grey hair, but was not in it.",
+   "text": "Duncan stood against the wall of an area that held a scapegoat with grey hair, but was not in it.",
+   "atoms": [
+    {
+     "kind": "WALL_ZONE_P",
+     "subject": "D",
+     "params": {
+      "trait": "HAIR_GREY",
+      "selfMatch": false
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Eloise",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "long",
+    "hairLength": "long",
+    "hairColor": "blonde",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "cloche",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 7
+   },
+   "look": "blonde long hair, horn-rimmed glasses, cloche",
+   "clue": "Eloise was in the Pool Hall and was not beside the billiard table.",
+   "text": "Eloise was in the Pool Hall and was not beside the billiard table.",
+   "atoms": [
+    {
+     "kind": "NOT_BESIDE",
+     "subject": "E",
+     "params": {
+      "prop": "BILLIARD_TABLE"
+     }
+    },
+    {
+     "kind": "ROOM",
+     "subject": "E",
+     "params": {
+      "room": "POOL_HALL"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Felix",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "beret",
+    "facialHair": "mustache",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 3
+   },
+   "look": "blonde curly hair, beret, mustache",
+   "clue": "Felix was in row 6.",
+   "text": "Felix was in row 6.",
+   "atoms": [
+    {
+     "kind": "ROW",
+     "subject": "F",
+     "params": {
+      "index": 5
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    0
+   ]
+  }
+ ],
+ "shadow": [
+  0,
+  2
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Only one tile fits",
+   "kind": "place",
+   "text": "Cornelius “was sitting at a piano”: only r2c6 fits. Place Cornelius there.",
+   "focus": [
+    [
+     1,
+     5
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      1,
+      1
+     ]
+    ],
+    "B": [
+     [
+      1,
+      0
+     ]
+    ],
+    "D": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   "suspect": "C",
+   "cell": [
+    1,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_ONE_FIT",
+    "ruleKey": "RULE_SINGLE_FIT",
+    "params": {
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      1,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Astrid “was beside a jukebox and could see into another area”: of the 2 tiles that fit, only r3c2 is still open. Place Astrid there.",
+   "focus": [
+    [
+     2,
+     1
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      2,
+      0
+     ]
+    ],
+    "D": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "E": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "F": [
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    2,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Blanche “was sitting on a bench”: of the 3 tiles that fit, only r4c1 is still open. Place Blanche there.",
+   "focus": [
+    [
+     3,
+     0
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    3,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      3,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Eloise “was in the Pool Hall and was not beside the billiard table”: of the 4 tiles that fit, only r6c4 is still open. Place Eloise there.",
+   "focus": [
+    [
+     5,
+     3
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "F": [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    5,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      5,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Felix “was in row 6”: of the 4 tiles that fit, only r6c1 is still open. Place Felix there.",
+   "focus": [
+    [
+     5,
+     0
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "suspect": "F",
+   "cell": [
+    5,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      5,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 1,
+   "rule": "Polaroid check",
+   "kind": "eliminate",
+   "text": "Duncan stood against the wall of an area that held a scapegoat with grey hair, but was not in it. Polaroid check — scapegoats with grey hair: Cornelius. None of them can still make that true with Duncan on r1c3, r3c5 or r4c6, so Duncan cannot be there.",
+   "focus": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_TRAIT_NO_WALL",
+    "ruleKey": "RULE_TRAIT_FILTER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "WALL_ZONE_P",
+        "subject": "D",
+        "params": {
+         "trait": "HAIR_GREY",
+         "selfMatch": false
+        }
+       }
+      }
+     },
+     "poll": {
+      "templateKey": "FRAG_POLL",
+      "params": {
+       "trait": "HAIR_GREY",
+       "holders": [
+        "C"
+       ]
+      }
+     },
+     "coords": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "suspect": "D"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Duncan “stood against the wall of an area that held a scapegoat with grey hair, but was not in it”: every tile that fits is ruled out except r3c6. Place Duncan there.",
+   "focus": [
+    [
+     2,
+     5
+    ]
+   ],
+   "elims": {},
+   "suspect": "D",
+   "cell": [
+    2,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r1c3. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     0,
+     2
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    0,
+    2
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      0,
+      2
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "C",
+   "cell": [
+    1,
+    5
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     5
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Only one tile fits",
+    "kind": "place",
+    "text": "Cornelius “was sitting at a piano”: only r2c6 fits. Place Cornelius there.",
+    "focus": [
+     [
+      1,
+      5
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       1,
+       1
+      ]
+     ],
+     "B": [
+      [
+       1,
+       0
+      ]
+     ],
+     "D": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     1,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_ONE_FIT",
+     "ruleKey": "RULE_SINGLE_FIT",
+     "params": {
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       1,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    2,
+    1
+   ],
+   "needs": [
+    "C"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Astrid “was beside a jukebox and could see into another area”: of the 2 tiles that fit, only r3c2 is still open. Place Astrid there.",
+    "focus": [
+     [
+      2,
+      1
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       2,
+       0
+      ]
+     ],
+     "D": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "E": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "F": [
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     2,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       2,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    3,
+    0
+   ],
+   "needs": [
+    "A",
+    "C"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Blanche “was sitting on a bench”: of the 3 tiles that fit, only r4c1 is still open. Place Blanche there.",
+    "focus": [
+     [
+      3,
+      0
+     ]
+    ],
+    "elims": {
+     "D": [
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     3,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       3,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    5,
+    3
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Eloise “was in the Pool Hall and was not beside the billiard table”: of the 4 tiles that fit, only r6c4 is still open. Place Eloise there.",
+    "focus": [
+     [
+      5,
+      3
+     ]
+    ],
+    "elims": {
+     "D": [
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "F": [
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     5,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       5,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    5,
+    0
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Felix “was in row 6”: of the 4 tiles that fit, only r6c1 is still open. Place Felix there.",
+    "focus": [
+     [
+      5,
+      0
+     ]
+    ],
+    "elims": {
+     "D": [
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    "suspect": "F",
+    "cell": [
+     5,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       5,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    2,
+    5
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Polaroid check",
+     "kind": "eliminate",
+     "text": "Duncan stood against the wall of an area that held a scapegoat with grey hair, but was not in it. Polaroid check — scapegoats with grey hair: Cornelius. None of them can still make that true with Duncan on r1c3, r3c5 or r4c6, so Duncan cannot be there.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_TRAIT_NO_WALL",
+      "ruleKey": "RULE_TRAIT_FILTER",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "WALL_ZONE_P",
+          "subject": "D",
+          "params": {
+           "trait": "HAIR_GREY",
+           "selfMatch": false
+          }
+         }
+        }
+       },
+       "poll": {
+        "templateKey": "FRAG_POLL",
+        "params": {
+         "trait": "HAIR_GREY",
+         "holders": [
+          "C"
+         ]
+        }
+       },
+       "coords": [
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "suspect": "D"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Duncan “stood against the wall of an area that held a scapegoat with grey hair, but was not in it”: every tile that fits is ruled out except r3c6. Place Duncan there.",
+    "focus": [
+     [
+      2,
+      5
+     ]
+    ],
+    "elims": {},
+    "suspect": "D",
+    "cell": [
+     2,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       2,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    0,
+    2
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r1c3. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      0,
+      2
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     0,
+     2
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       0,
+       2
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 1,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.0,
+   "elims_before_first_place": 0,
+   "last_fifth_t1_share": 1.0,
+   "hardest_last_pos": 1.0,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.667,
+   "late_elim_gap": 1,
+   "place_push": 4.5,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.8,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   1,
+   2,
+   3,
+   4,
+   4,
+   22
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 3,
+  "shadow_candidates_before_last_two": 3,
+  "dark_known_at": 6,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 1,
+  "trait_atoms": [
+   "WALL_ZONE_P"
+  ],
+  "trait_rules_used": [
+   "trait_filter"
+  ],
+  "trait_load_bearing": true,
+  "biome_props_on_board": [
+   "BENCH",
+   "BILLIARD_TABLE",
+   "FOUNTAIN",
+   "JUKEBOX",
+   "NEWSSTAND",
+   "PIANO",
+   "STREETLIGHT"
+  ],
+  "biome_props_in_clues": [
+   "BENCH",
+   "JUKEBOX",
+   "PIANO"
+  ],
+  "biome_props_load_bearing": [
+   "BENCH",
+   "JUKEBOX",
+   "PIANO"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 20,
+  "rules_used": [
+   "trait_filter"
+  ],
+  "steps": 7,
+  "difficulty_score": 7,
+  "hardest_step_tier": 1,
+  "tall_scale": 1.6,
+  "model": "m-20261212-1004"
+ },
+ "daily": "2026-12-21"
+}
