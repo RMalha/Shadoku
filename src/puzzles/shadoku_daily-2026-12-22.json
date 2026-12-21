@@ -1,0 +1,2226 @@
+{
+ "id": "daily-2026-12-22",
+ "title": "Daily Contract, Tuesday 22 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Easy · Mansion",
+ "theme": "MANSION",
+ "difficulty": "Easy",
+ "tier": "easy",
+ "shape": "rect",
+ "seed": 261222,
+ "attempt": 1465,
+ "traitMode": "off",
+ "propMode": "require",
+ "castKey": "MAE0707ROR1-261222",
+ "puzzleId": "MAE0707ROR1-261222",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 11,
+ "zoneWord": "room",
+ "size": 7,
+ "rooms": [
+  [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   2,
+   2,
+   4,
+   4,
+   4,
+   4
+  ]
+ ],
+ "roomNames": [
+  "Kitchen",
+  "Bedroom",
+  "Cloakroom",
+  "Foyer",
+  "Cellar"
+ ],
+ "roomIds": [
+  "KITCHEN",
+  "BEDROOM",
+  "CLOAKROOM",
+  "FOYER",
+  "CELLAR"
+ ],
+ "doors": [
+  [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    3
+   ]
+  ]
+ ],
+ "wording": 6,
+ "rules": 3,
+ "besideOther": true,
+ "windows": [
+  [
+   6,
+   2,
+   "S"
+  ],
+  [
+   6,
+   0,
+   "S"
+  ]
+ ],
+ "contents": [
+  [
+   "",
+   "CHAIR",
+   "CHAIR",
+   "RUG",
+   "RUG",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "CHAIR",
+   "RUG",
+   "RUG",
+   "BED",
+   ""
+  ],
+  [
+   "",
+   "",
+   "TABLE",
+   "DESK",
+   "",
+   "BED",
+   ""
+  ],
+  [
+   "",
+   "",
+   "TABLE",
+   "",
+   "",
+   "CORPSE",
+   "RUG"
+  ],
+  [
+   "STOVE",
+   "TEA_TROLLEY",
+   "CHAIR",
+   "",
+   "",
+   "",
+   "RUG"
+  ],
+  [
+   "",
+   "WARDROBE",
+   "",
+   "CARPET_RUNNER",
+   "CARPET_RUNNER",
+   "CARPET_RUNNER",
+   "CARPET_RUNNER"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "WINE_RACK"
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "RUG",
+   "cells": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "kind": "BED",
+   "cells": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  {
+   "kind": "RUG",
+   "cells": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "kind": "CARPET_RUNNER",
+   "cells": [
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  3,
+  5
+ ],
+ "biomeProps": [
+  "BED",
+  "CARPET_RUNNER",
+  "DESK",
+  "RUG",
+  "STOVE",
+  "TEA_TROLLEY",
+  "WARDROBE",
+  "WINE_RACK"
+ ],
+ "propClasses": {
+  "BED": "LOW",
+  "CARPET_RUNNER": "LOW",
+  "CHAIR": "LOW",
+  "DESK": "SHORT",
+  "RUG": "LOW",
+  "STOVE": "SHORT",
+  "TABLE": "SHORT",
+  "TEA_TROLLEY": "SHORT",
+  "WARDROBE": "TALL",
+  "WINE_RACK": "TALL"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.39,
+  "lowTiles": 16,
+  "openTiles": 41,
+  "lowKinds": [
+   "BED",
+   "CARPET_RUNNER",
+   "CHAIR",
+   "RUG"
+  ],
+  "roomProps": {
+   "KITCHEN": [
+    "CHAIR",
+    "STOVE",
+    "TABLE",
+    "TEA_TROLLEY"
+   ],
+   "BEDROOM": [
+    "BED",
+    "DESK",
+    "RUG"
+   ],
+   "FOYER": [
+    "CARPET_RUNNER",
+    "RUG"
+   ],
+   "CLOAKROOM": [
+    "WARDROBE"
+   ],
+   "CELLAR": [
+    "WINE_RACK"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Annabel",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 0,
+    "cloth": 6
+   },
+   "look": "black short hair, round glasses, bowtie",
+   "clue": "Annabel was standing on a rug and was not in a corner.",
+   "text": "Annabel was standing on a rug and was not in a corner.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "A",
+     "params": {
+      "prop": "RUG"
+     }
+    },
+    {
+     "kind": "NOT_CORNER",
+     "subject": "A",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Beatrice",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bun",
+    "hairLength": "long",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 6
+   },
+   "look": "brown bun hair",
+   "clue": "Beatrice was in the Cloakroom and was not beside the wardrobe.",
+   "text": "Beatrice was in the Cloakroom and was not beside the wardrobe.",
+   "atoms": [
+    {
+     "kind": "ROOM",
+     "subject": "B",
+     "params": {
+      "room": "CLOAKROOM"
+     }
+    },
+    {
+     "kind": "NOT_BESIDE",
+     "subject": "B",
+     "params": {
+      "prop": "WARDROBE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    0
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Cedric",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "mustache",
+    "tie": "bowtie",
+    "skin": 1,
+    "cloth": 1
+   },
+   "look": "black wavy hair, mustache, bowtie",
+   "clue": "Cedric was beside the stove.",
+   "text": "Cedric was beside the stove.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "C",
+     "params": {
+      "prop": "STOVE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Dorothy",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "scarf",
+    "skin": 2,
+    "cloth": 6
+   },
+   "look": "black curly hair, scarf",
+   "clue": "Dorothy was beside the tea trolley.",
+   "text": "Dorothy was beside the tea trolley.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "D",
+     "params": {
+      "prop": "TEA_TROLLEY"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Eugene",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 4,
+    "cloth": 5
+   },
+   "look": "black crop hair",
+   "clue": "Eugene could see into another room. He was alone with at least two other scapegoats.",
+   "text": "Eugene could see into another room. He was alone with at least two other scapegoats.",
+   "atoms": [
+    {
+     "kind": "SEE_OTHER_ROOM",
+     "subject": "E",
+     "params": {}
+    },
+    {
+     "kind": "ALONE_WITH_TWO",
+     "subject": "E",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0
+    ],
+    "people": [
+     1
+    ]
+   },
+   "solution": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Floyd",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 6
+   },
+   "look": "bald, goatee",
+   "clue": "Floyd could see the Corpse.",
+   "text": "Floyd could see the Corpse.",
+   "atoms": [
+    {
+     "kind": "SEE_CORPSE",
+     "subject": "F",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gideon",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 0,
+    "cloth": 1
+   },
+   "look": "black crop hair, fedora, bowtie",
+   "clue": "Gideon was in the Foyer and was standing on a rug.",
+   "text": "Gideon was in the Foyer and was standing on a rug.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "G",
+     "params": {
+      "prop": "RUG"
+     }
+    },
+    {
+     "kind": "ROOM",
+     "subject": "G",
+     "params": {
+      "room": "FOYER"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    6
+   ]
+  }
+ ],
+ "shadow": [
+  2,
+  5
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Only one tile fits",
+   "kind": "place",
+   "text": "Cedric “was beside the stove”: only r4c1 fits. Place Cedric there.",
+   "focus": [
+    [
+     3,
+     0
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      3,
+      1
+     ]
+    ],
+    "E": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "suspect": "C",
+   "cell": [
+    3,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_ONE_FIT",
+    "ruleKey": "RULE_SINGLE_FIT",
+    "params": {
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      3,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Dorothy “was beside the tea trolley”: of the 2 tiles that fit, only r5c3 is still open. Place Dorothy there.",
+   "focus": [
+    [
+     4,
+     2
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      4,
+      6
+     ]
+    ],
+    "B": [
+     [
+      6,
+      2
+     ]
+    ],
+    "E": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    "F": [
+     [
+      4,
+      5
+     ]
+    ],
+    "G": [
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    4,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Beatrice “was in the Cloakroom and was not beside the wardrobe”: of the 2 tiles that fit, only r7c1 is still open. Place Beatrice there.",
+   "focus": [
+    [
+     6,
+     0
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    6,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      6,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Gideon “was in the Foyer and was standing on a rug”: of the 2 tiles that fit, only r4c7 is still open. Place Gideon there.",
+   "focus": [
+    [
+     3,
+     6
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      3,
+      6
+     ]
+    ],
+    "E": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "F": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "suspect": "G",
+   "cell": [
+    3,
+    6
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      3,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Floyd “could see the Corpse”: of the 5 tiles that fit, only r6c6 is still open. Place Floyd there.",
+   "focus": [
+    [
+     5,
+     5
+    ]
+   ],
+   "elims": {},
+   "suspect": "F",
+   "cell": [
+    5,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Eugene can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Eugene takes, he watches all of it, so nobody else can stand on r2c4 or r2c5.",
+   "focus": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "E",
+     "options": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "coords": [
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Annabel “was standing on a rug and was not in a corner”: of the 5 tiles that fit, only r1c5 is still open. Place Annabel there.",
+   "focus": [
+    [
+     0,
+     4
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    0,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      0,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 2,
+   "rule": "Alone in a room",
+   "kind": "eliminate",
+   "text": "Eugene was alone with at least two other scapegoats, but fewer than two other scapegoats can still reach the Bedroom, so Eugene cannot be there.",
+   "focus": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_TWO_FEW",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "E",
+       "atom": {
+        "kind": "ALONE_WITH_TWO",
+        "subject": "E",
+        "params": {}
+       }
+      }
+     },
+     "rooms": [
+      "BEDROOM"
+     ],
+     "suspect": "E"
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Eugene “could see into another room. He was alone with at least two other scapegoats”: every tile that fits is ruled out except r2c2. Place Eugene there.",
+   "focus": [
+    [
+     1,
+     1
+    ]
+   ],
+   "elims": {},
+   "suspect": "E",
+   "cell": [
+    1,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r3c6. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     2,
+     5
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    2,
+    5
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      2,
+      5
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "C",
+   "cell": [
+    3,
+    0
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     3,
+     0
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Only one tile fits",
+    "kind": "place",
+    "text": "Cedric “was beside the stove”: only r4c1 fits. Place Cedric there.",
+    "focus": [
+     [
+      3,
+      0
+     ]
+    ],
+    "elims": {
+     "D": [
+      [
+       3,
+       1
+      ]
+     ],
+     "E": [
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     3,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_ONE_FIT",
+     "ruleKey": "RULE_SINGLE_FIT",
+     "params": {
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       3,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    4,
+    2
+   ],
+   "needs": [
+    "C"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Dorothy “was beside the tea trolley”: of the 2 tiles that fit, only r5c3 is still open. Place Dorothy there.",
+    "focus": [
+     [
+      4,
+      2
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       4,
+       6
+      ]
+     ],
+     "B": [
+      [
+       6,
+       2
+      ]
+     ],
+     "E": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "F": [
+      [
+       4,
+       5
+      ]
+     ],
+     "G": [
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     4,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       4,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    6,
+    0
+   ],
+   "needs": [
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Beatrice “was in the Cloakroom and was not beside the wardrobe”: of the 2 tiles that fit, only r7c1 is still open. Place Beatrice there.",
+    "focus": [
+     [
+      6,
+      0
+     ]
+    ],
+    "elims": {
+     "E": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     6,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       6,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    3,
+    6
+   ],
+   "needs": [
+    "B",
+    "C",
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Gideon “was in the Foyer and was standing on a rug”: of the 2 tiles that fit, only r4c7 is still open. Place Gideon there.",
+    "focus": [
+     [
+      3,
+      6
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       3,
+       6
+      ]
+     ],
+     "E": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "F": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ]
+     ]
+    },
+    "suspect": "G",
+    "cell": [
+     3,
+     6
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       3,
+       6
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    5,
+    5
+   ],
+   "needs": [
+    "B",
+    "C",
+    "D",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Floyd “could see the Corpse”: of the 5 tiles that fit, only r6c6 is still open. Place Floyd there.",
+    "focus": [
+     [
+      5,
+      5
+     ]
+    ],
+    "elims": {},
+    "suspect": "F",
+    "cell": [
+     5,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       5,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    0,
+    4
+   ],
+   "needs": [
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Eugene can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Eugene takes, he watches all of it, so nobody else can stand on r2c4 or r2c5.",
+     "focus": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "E",
+       "options": [
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         5
+        ]
+       ],
+       "coords": [
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Annabel “was standing on a rug and was not in a corner”: of the 5 tiles that fit, only r1c5 is still open. Place Annabel there.",
+    "focus": [
+     [
+      0,
+      4
+     ]
+    ],
+    "elims": {
+     "E": [
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     0,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       0,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    1,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Alone in a room",
+     "kind": "eliminate",
+     "text": "Eugene was alone with at least two other scapegoats, but fewer than two other scapegoats can still reach the Bedroom, so Eugene cannot be there.",
+     "focus": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_ALONE_TWO_FEW",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "E",
+         "atom": {
+          "kind": "ALONE_WITH_TWO",
+          "subject": "E",
+          "params": {}
+         }
+        }
+       },
+       "rooms": [
+        "BEDROOM"
+       ],
+       "suspect": "E"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Eugene “could see into another room. He was alone with at least two other scapegoats”: every tile that fits is ruled out except r2c2. Place Eugene there.",
+    "focus": [
+     [
+      1,
+      1
+     ]
+    ],
+    "elims": {},
+    "suspect": "E",
+    "cell": [
+     1,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       1,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    2,
+    5
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r3c6. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      2,
+      5
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     2,
+     5
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       2,
+       5
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 1,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.0,
+   "elims_before_first_place": 0,
+   "last_fifth_t1_share": 0.5,
+   "hardest_last_pos": 0.875,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.333,
+   "late_elim_gap": 1,
+   "place_push": 4.29,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.667,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   1,
+   2,
+   2,
+   2,
+   5,
+   5,
+   24
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 5,
+  "shadow_candidates_before_last_two": 9,
+  "dark_known_at": 7,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "BED",
+   "CARPET_RUNNER",
+   "DESK",
+   "RUG",
+   "STOVE",
+   "TEA_TROLLEY",
+   "WARDROBE",
+   "WINE_RACK"
+  ],
+  "biome_props_in_clues": [
+   "RUG",
+   "STOVE",
+   "TEA_TROLLEY"
+  ],
+  "biome_props_load_bearing": [
+   "RUG",
+   "STOVE",
+   "TEA_TROLLEY"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 20,
+  "rules_used": [
+   "alone",
+   "ray_block"
+  ],
+  "steps": 9,
+  "difficulty_score": 11,
+  "hardest_step_tier": 2,
+  "tall_scale": 0.55
+ },
+ "daily": "2026-12-22"
+}
