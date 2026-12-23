@@ -1,0 +1,4746 @@
+{
+ "id": "daily-2026-12-24",
+ "title": "Daily Contract, Thursday 24 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Medium · Yacht",
+ "theme": "YACHT",
+ "difficulty": "Medium",
+ "tier": "medium",
+ "shape": "rect",
+ "seed": 261224,
+ "attempt": 17,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "G7M0808RAR1-261224",
+ "puzzleId": "G7M0808RAR1-261224",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 44,
+ "zoneWord": "area",
+ "size": 8,
+ "rooms": [
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1
+  ],
+  [
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1
+  ],
+  [
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1
+  ],
+  [
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1
+  ],
+  [
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "roomNames": [
+  "Stateroom",
+  "Galley",
+  "Aft Deck",
+  "Foredeck"
+ ],
+ "roomIds": [
+  "STATEROOM",
+  "GALLEY",
+  "AFT_DECK",
+  "FOREDECK"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    5,
+    0
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  [
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "besideOther": true,
+ "windows": [
+  [
+   7,
+   6,
+   "S"
+  ],
+  [
+   5,
+   2,
+   "S"
+  ]
+ ],
+ "contents": [
+  [
+   "",
+   "",
+   "TABLE",
+   "STOVE",
+   "",
+   "BROKEN_GLASS",
+   "",
+   ""
+  ],
+  [
+   "BROKEN_GLASS",
+   "CHAIR",
+   "CHAIR",
+   "VENTILATOR",
+   "CAPSTAN",
+   "CAPSTAN",
+   "VENTILATOR",
+   "TABLE"
+  ],
+  [
+   "",
+   "ROPE_COIL",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "TABLE"
+  ],
+  [
+   "",
+   "ROPE_COIL",
+   "",
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "ANCHOR",
+   "FOOTPRINTS"
+  ],
+  [
+   "CHAIR",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "LIFEBOAT",
+   "FOOTPRINTS"
+  ],
+  [
+   "",
+   "",
+   "",
+   "LIFEBOAT",
+   "ROPE_COIL",
+   "VENTILATOR",
+   "",
+   "FOOTPRINTS"
+  ],
+  [
+   "",
+   "",
+   "SOFA",
+   "SOFA",
+   "SOFA",
+   "",
+   "BED",
+   ""
+  ],
+  [
+   "CORPSE",
+   "",
+   "BED",
+   "BED",
+   "SOFA",
+   "",
+   "BED",
+   ""
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ]
+   ]
+  },
+  {
+   "kind": "SOFA",
+   "cells": [
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ]
+   ]
+  },
+  {
+   "kind": "SOFA",
+   "cells": [
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ]
+   ]
+  },
+  {
+   "kind": "BED",
+   "cells": [
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "kind": "BED",
+   "cells": [
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  7,
+  0
+ ],
+ "biomeProps": [
+  "ANCHOR",
+  "BED",
+  "CAPSTAN",
+  "LIFEBOAT",
+  "ROPE_COIL",
+  "SOFA",
+  "STOVE",
+  "VENTILATOR"
+ ],
+ "propClasses": {
+  "ANCHOR": "SHORT",
+  "BED": "LOW",
+  "BROKEN_GLASS": "LOW",
+  "CAPSTAN": "SHORT",
+  "CHAIR": "LOW",
+  "FOOTPRINTS": "LOW",
+  "LIFEBOAT": "TALL",
+  "ROPE_COIL": "LOW",
+  "SOFA": "LOW",
+  "STOVE": "SHORT",
+  "TABLE": "SHORT",
+  "VENTILATOR": "TALL"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.431,
+  "lowTiles": 22,
+  "openTiles": 51,
+  "lowKinds": [
+   "BED",
+   "BROKEN_GLASS",
+   "CHAIR",
+   "FOOTPRINTS",
+   "ROPE_COIL",
+   "SOFA"
+  ],
+  "roomProps": {
+   "GALLEY": [
+    "BROKEN_GLASS",
+    "FOOTPRINTS",
+    "STOVE",
+    "TABLE"
+   ],
+   "AFT_DECK": [
+    "BROKEN_GLASS",
+    "CHAIR"
+   ],
+   "FOREDECK": [
+    "ANCHOR",
+    "CAPSTAN",
+    "CHAIR",
+    "FOOTPRINTS",
+    "LIFEBOAT",
+    "ROPE_COIL",
+    "VENTILATOR"
+   ],
+   "STATEROOM": [
+    "BED",
+    "SOFA"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Albert",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "necktie",
+    "skin": 2,
+    "cloth": 7
+   },
+   "look": "bald, goatee, necktie",
+   "clue": "Albert was beside a deck ventilator.",
+   "text": "Albert was beside a deck ventilator.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "A",
+     "params": {
+      "prop": "VENTILATOR"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Bridget",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 6
+   },
+   "look": "red wavy hair, fedora",
+   "clue": "Bridget was in the same row as a table and was on the same diagonal as Enid or as Flora.",
+   "text": "Bridget was in the same row as a table and was on the same diagonal as Enid or as Flora.",
+   "atoms": [
+    {
+     "kind": "ROW_HAS",
+     "subject": "B",
+     "params": {
+      "prop": "TABLE"
+     }
+    },
+    {
+     "kind": "SAME_DIAG_OR",
+     "subject": "B",
+     "params": {
+      "other": "E",
+      "other2": "F"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Celeste",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "blonde",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "cloche",
+    "facialHair": "none",
+    "tie": "scarf",
+    "skin": 2,
+    "cloth": 0
+   },
+   "look": "blonde ponytail hair, round glasses, cloche, scarf",
+   "clue": "Celeste was lying on the bed and was in the same column as Albert.",
+   "text": "Celeste was lying on the bed and was in the same column as Albert.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "C",
+     "params": {
+      "prop": "BED"
+     }
+    },
+    {
+     "kind": "SAME_COL",
+     "subject": "C",
+     "params": {
+      "other": "A"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Dorian",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 2,
+    "cloth": 5
+   },
+   "look": "brown curly hair, horn-rimmed glasses, necktie",
+   "clue": "Dorian was beside a table and was on the same diagonal as Bridget.",
+   "text": "Dorian was beside a table and was on the same diagonal as Bridget.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "D",
+     "params": {
+      "prop": "TABLE"
+     }
+    },
+    {
+     "kind": "SAME_DIAG",
+     "subject": "D",
+     "params": {
+      "other": "B"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Enid",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "grey",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "cloche",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 6
+   },
+   "look": "grey bob hair, round glasses, cloche",
+   "clue": "Enid was not beside any lifeboat and was in the same column as a table.",
+   "text": "Enid was not beside any lifeboat and was in the same column as a table.",
+   "atoms": [
+    {
+     "kind": "NOT_BESIDE",
+     "subject": "E",
+     "params": {
+      "prop": "LIFEBOAT"
+     }
+    },
+    {
+     "kind": "COL_HAS",
+     "subject": "E",
+     "params": {
+      "prop": "TABLE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Flora",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "long",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 4,
+    "cloth": 0
+   },
+   "look": "black long hair, necktie",
+   "clue": "Flora was not in the Galley and was the only person on a trail of footprints.",
+   "text": "Flora was not in the Galley and was the only person on a trail of footprints.",
+   "atoms": [
+    {
+     "kind": "ONLY_ON",
+     "subject": "F",
+     "params": {
+      "prop": "FOOTPRINTS"
+     }
+    },
+    {
+     "kind": "NOT_ROOM",
+     "subject": "F",
+     "params": {
+      "room": "GALLEY"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     1,
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gerald",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 3,
+    "cloth": 7
+   },
+   "look": "brown wavy hair, necktie",
+   "clue": "Gerald was outside and was exactly two columns west of a lifeboat.",
+   "text": "Gerald was outside and was exactly two columns west of a lifeboat.",
+   "atoms": [
+    {
+     "kind": "OUTSIDE",
+     "subject": "G",
+     "params": {}
+    },
+    {
+     "kind": "OFF_PROP",
+     "subject": "G",
+     "params": {
+      "prop": "LIFEBOAT",
+      "dir": "W",
+      "dist": 2
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Horace",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 7
+   },
+   "look": "brown curly hair, goatee",
+   "clue": "Horace was in the first column.",
+   "text": "Horace was in the first column.",
+   "atoms": [
+    {
+     "kind": "EDGE",
+     "subject": "H",
+     "params": {
+      "dir": "W"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "H",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    0
+   ]
+  }
+ ],
+ "shadow": [
+  4,
+  3
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [
+  {
+   "id": "DIFF_COUNTS",
+   "text": "Every area held a different number of people.",
+   "kind": "DIFF_COUNTS",
+   "params": {}
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Flora can only be at r4c4, r4c5 or r4c6, and those tiles all lie on one line of sight. Whichever one Flora takes, she watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      3,
+      2
+     ]
+    ],
+    "G": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "H": [
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "F",
+     "options": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "coords": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Horace can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Horace takes, he watches all of it, so nobody else can stand on r1c1, r2c1 or r3c1.",
+   "focus": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "H",
+     "options": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "coords": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 2,
+   "rule": "Monopoly mask",
+   "kind": "eliminate",
+   "text": "Flora was the only person on a trail of footprints, so no other person (S. H. Adow included) can be on any trail of footprints.",
+   "focus": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      3,
+      7
+     ]
+    ],
+    "E": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_MONOPOLY_ON",
+    "ruleKey": "RULE_MONOPOLY",
+    "params": {
+     "owner": "F",
+     "prop": "FOOTPRINTS"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Dorian can only be at r1c2 or r1c8, and those tiles all lie on one line of sight. Whichever one Dorian takes, he watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ]
+    ],
+    "E": [
+     [
+      0,
+      7
+     ]
+    ],
+    "H": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "D",
+     "options": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "coords": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Celeste was in the same column as Albert. Celeste and Albert can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "C",
+       "atom": {
+        "kind": "SAME_COL",
+        "subject": "C",
+        "params": {
+         "other": "A"
+        }
+       }
+      }
+     },
+     "owner": "C",
+     "other": "A"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Dorian was on the same diagonal as Bridget. Dorian and Bridget can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "D",
+        "params": {
+         "other": "B"
+        }
+       }
+      }
+     },
+     "owner": "D",
+     "other": "B"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 2,
+   "rule": "Counting areas",
+   "kind": "eliminate",
+   "text": "Every area held a different number of people. Counting who can still be in each area, the Aft Deck must be the empty one, so nobody can be there.",
+   "focus": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "elims": {
+    "H": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_R6_EMPTY",
+    "ruleKey": "RULE_ROOM_COUNT",
+    "params": {
+     "rule": {
+      "templateKey": "GLOBAL.DIFF_COUNTS",
+      "params": {}
+     },
+     "room": "AFT_DECK"
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Horace “was in the first column”: of the 7 tiles that fit, only r7c1 is still open. Place Horace there.",
+   "focus": [
+    [
+     6,
+     0
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      6,
+      6
+     ]
+    ],
+    "E": [
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   "suspect": "H",
+   "cell": [
+    6,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 7,
+     "suspect": "H",
+     "clueOf": "H",
+     "coord": [
+      6,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Celeste can only be at r8c3, r8c4 or r8c7, and those tiles all lie on one line of sight. Whichever one Celeste takes, she watches all of it, so nobody else can stand on r8c3 or r8c8.",
+   "focus": [
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "C",
+     "options": [
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "coords": [
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Enid can only be at r2c3, r3c3 or r5c3, and those tiles all lie on one line of sight. Whichever one Enid takes, she watches all of it, so nobody else can stand on r2c3 or r8c3.",
+   "focus": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      1,
+      2
+     ]
+    ],
+    "B": [
+     [
+      1,
+      2
+     ]
+    ],
+    "C": [
+     [
+      7,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "E",
+     "options": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "coords": [
+      [
+       1,
+       2
+      ],
+      [
+       7,
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Bridget can only be at r3c4 or r3c6, and those tiles all lie on one line of sight. Whichever one Bridget takes, she watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      6
+     ]
+    ],
+    "E": [
+     [
+      2,
+      2
+     ]
+    ],
+    "G": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "B",
+     "options": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "coords": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 12,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Albert “was beside a deck ventilator”: of the 6 tiles that fit, only r6c7 is still open. Place Albert there.",
+   "focus": [
+    [
+     5,
+     6
+    ]
+   ],
+   "elims": {},
+   "suspect": "A",
+   "cell": [
+    5,
+    6
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 6,
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      5,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "n": 13,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Celeste was in the same column as Albert. Celeste and Albert can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "C",
+       "atom": {
+        "kind": "SAME_COL",
+        "subject": "C",
+        "params": {
+         "other": "A"
+        }
+       }
+      }
+     },
+     "owner": "C",
+     "other": "A"
+    }
+   }
+  },
+  {
+   "n": 14,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Celeste “was lying on the bed and was in the same column as Albert”: of the 4 tiles that fit, only r8c7 is still open. Place Celeste there.",
+   "focus": [
+    [
+     7,
+     6
+    ]
+   ],
+   "elims": {},
+   "suspect": "C",
+   "cell": [
+    7,
+    6
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      7,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "n": 15,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r4c8 cannot be a hiding spot (Flora was the only person on a trail of footprints), so someone must watch it. Only Dorian can still see it, so Dorian must stand on r1c8.",
+   "focus": [
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      3,
+      7
+     ],
+     "ban": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "F",
+       "atom": {
+        "kind": "ONLY_ON",
+        "subject": "F",
+        "params": {
+         "prop": "FOOTPRINTS"
+        }
+       }
+      }
+     },
+     "suspect": "D",
+     "coords": [
+      [
+       0,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 16,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Dorian “was beside a table and was on the same diagonal as Bridget”: of the 3 tiles that fit, only r1c8 is still open. Place Dorian there.",
+   "focus": [
+    [
+     0,
+     7
+    ]
+   ],
+   "elims": {},
+   "suspect": "D",
+   "cell": [
+    0,
+    7
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      0,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "n": 17,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Dorian was on the same diagonal as Bridget. Dorian and Bridget can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     2,
+     3
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "D",
+        "params": {
+         "other": "B"
+        }
+       }
+      }
+     },
+     "owner": "D",
+     "other": "B"
+    }
+   }
+  },
+  {
+   "n": 18,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Bridget “was in the same row as a table and was on the same diagonal as Enid or as Flora”: every tile that fits is ruled out except r3c6. Place Bridget there.",
+   "focus": [
+    [
+     2,
+     5
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    2,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 19,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Bridget was on the same diagonal as Enid or as Flora. Enid can no longer make that true, so Flora must be on r4c5.",
+   "focus": [
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_P2_EITHER",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "B",
+       "atom": {
+        "kind": "SAME_DIAG_OR",
+        "subject": "B",
+        "params": {
+         "other": "E",
+         "other2": "F"
+        }
+       }
+      }
+     },
+     "other": "E",
+     "other2": "F",
+     "coords": [
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 20,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Flora “was not in the Galley and was the only person on a trail of footprints”: of the 3 tiles that fit, only r4c5 is still open. Place Flora there.",
+   "focus": [
+    [
+     3,
+     4
+    ]
+   ],
+   "elims": {
+    "G": [
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "suspect": "F",
+   "cell": [
+    3,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 21,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: for Enid, r5c3 is too exposed (S. H. Adow would have nowhere to hide), so Enid cannot stand there.",
+   "focus": [
+    [
+     4,
+     2
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "suspect": "E",
+     "coords": [
+      [
+       4,
+       2
+      ]
+     ],
+     "reason": {
+      "templateKey": "REASON_TOO_EXPOSED",
+      "params": {
+       "who": "S"
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 22,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Enid “was not beside any lifeboat and was in the same column as a table”: every tile that fits is ruled out except r2c3. Place Enid there.",
+   "focus": [
+    [
+     1,
+     2
+    ]
+   ],
+   "elims": {
+    "G": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    1,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 23,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: for Gerald, r5c2 is too exposed (S. H. Adow would have nowhere to hide), so Gerald cannot stand there.",
+   "focus": [
+    [
+     4,
+     1
+    ]
+   ],
+   "elims": {
+    "G": [
+     [
+      4,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "suspect": "G",
+     "coords": [
+      [
+       4,
+       1
+      ]
+     ],
+     "reason": {
+      "templateKey": "REASON_TOO_EXPOSED",
+      "params": {
+       "who": "S"
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 24,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Gerald “was outside and was exactly two columns west of a lifeboat”: every tile that fits is ruled out except r6c2. Place Gerald there.",
+   "focus": [
+    [
+     5,
+     1
+    ]
+   ],
+   "elims": {},
+   "suspect": "G",
+   "cell": [
+    5,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      5,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 25,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r5c4. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     4,
+     3
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    4,
+    3
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      4,
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "H",
+   "cell": [
+    6,
+    0
+   ],
+   "needs": [],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "key": [
+    0,
+    2,
+    3
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Flora can only be at r4c4, r4c5 or r4c6, and those tiles all lie on one line of sight. Whichever one Flora takes, she watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        3,
+        2
+       ]
+      ],
+      "G": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "H": [
+       [
+        3,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "F",
+       "options": [
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "coords": [
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         3,
+         4
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Monopoly mask",
+     "kind": "eliminate",
+     "text": "Flora was the only person on a trail of footprints, so no other person (S. H. Adow included) can be on any trail of footprints.",
+     "focus": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        3,
+        7
+       ]
+      ],
+      "E": [
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_MONOPOLY_ON",
+      "ruleKey": "RULE_MONOPOLY",
+      "params": {
+       "owner": "F",
+       "prop": "FOOTPRINTS"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Dorian can only be at r1c2 or r1c8, and those tiles all lie on one line of sight. Whichever one Dorian takes, he watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ]
+      ],
+      "E": [
+       [
+        0,
+        7
+       ]
+      ],
+      "H": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "D",
+       "options": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         7
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         7
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "Counting areas",
+     "kind": "eliminate",
+     "text": "Every area held a different number of people. Counting who can still be in each area, the Aft Deck must be the empty one, so nobody can be there.",
+     "focus": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_R6_EMPTY",
+      "ruleKey": "RULE_ROOM_COUNT",
+      "params": {
+       "rule": {
+        "templateKey": "GLOBAL.DIFF_COUNTS",
+        "params": {}
+       },
+       "room": "AFT_DECK"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 5,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Horace “was in the first column”: of the 7 tiles that fit, only r7c1 is still open. Place Horace there.",
+    "focus": [
+     [
+      6,
+      0
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       6,
+       6
+      ]
+     ],
+     "E": [
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    },
+    "suspect": "H",
+    "cell": [
+     6,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 7,
+      "suspect": "H",
+      "clueOf": "H",
+      "coord": [
+       6,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    5,
+    6
+   ],
+   "needs": [
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "key": [
+    4,
+    5,
+    7
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Celeste can only be at r8c3, r8c4 or r8c7, and those tiles all lie on one line of sight. Whichever one Celeste takes, she watches all of it, so nobody else can stand on r8c3 or r8c8.",
+     "focus": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "C",
+       "options": [
+        [
+         7,
+         2
+        ],
+        [
+         7,
+         3
+        ],
+        [
+         7,
+         6
+        ]
+       ],
+       "coords": [
+        [
+         7,
+         2
+        ],
+        [
+         7,
+         7
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Flora can only be at r4c4, r4c5 or r4c6, and those tiles all lie on one line of sight. Whichever one Flora takes, she watches all of it, so nobody else can stand on r4c2, r4c3 or r4c5.",
+     "focus": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        3,
+        2
+       ]
+      ],
+      "G": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "F",
+       "options": [
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "coords": [
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         3,
+         4
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Monopoly mask",
+     "kind": "eliminate",
+     "text": "Flora was the only person on a trail of footprints, so no other person (S. H. Adow included) can be on any trail of footprints.",
+     "focus": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        3,
+        7
+       ]
+      ],
+      "E": [
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_MONOPOLY_ON",
+      "ruleKey": "RULE_MONOPOLY",
+      "params": {
+       "owner": "F",
+       "prop": "FOOTPRINTS"
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Dorian can only be at r1c2 or r1c8, and those tiles all lie on one line of sight. Whichever one Dorian takes, he watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ]
+      ],
+      "E": [
+       [
+        0,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "D",
+       "options": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         7
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         7
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Enid can only be at r2c3, r3c3 or r5c3, and those tiles all lie on one line of sight. Whichever one Enid takes, she watches all of it, so nobody else can stand on r2c3, r3c3 or r8c3.",
+     "focus": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        1,
+        2
+       ]
+      ],
+      "B": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "C": [
+       [
+        7,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "E",
+       "options": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         7,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 6,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Celeste was in the same column as Albert. Celeste and Albert can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "SAME_COL",
+          "subject": "C",
+          "params": {
+           "other": "A"
+          }
+         }
+        }
+       },
+       "owner": "C",
+       "other": "A"
+      }
+     }
+    },
+    {
+     "n": 7,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Dorian was on the same diagonal as Bridget. Dorian and Bridget can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "D",
+          "params": {
+           "other": "B"
+          }
+         }
+        }
+       },
+       "owner": "D",
+       "other": "B"
+      }
+     }
+    },
+    {
+     "n": 8,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Bridget can only be at r3c4 or r3c6, and those tiles all lie on one line of sight. Whichever one Bridget takes, she watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        6
+       ]
+      ],
+      "E": [
+       [
+        2,
+        2
+       ]
+      ],
+      "G": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "B",
+       "options": [
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       "coords": [
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         6
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 9,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Albert “was beside a deck ventilator”: of the 6 tiles that fit, only r6c7 is still open. Place Albert there.",
+    "focus": [
+     [
+      5,
+      6
+     ]
+    ],
+    "elims": {},
+    "suspect": "A",
+    "cell": [
+     5,
+     6
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 6,
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       5,
+       6
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    7,
+    6
+   ],
+   "needs": [
+    "A",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Celeste was in the same column as Albert. Celeste and Albert can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "SAME_COL",
+          "subject": "C",
+          "params": {
+           "other": "A"
+          }
+         }
+        }
+       },
+       "owner": "C",
+       "other": "A"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Celeste “was lying on the bed and was in the same column as Albert”: of the 4 tiles that fit, only r8c7 is still open. Place Celeste there.",
+    "focus": [
+     [
+      7,
+      6
+     ]
+    ],
+    "elims": {},
+    "suspect": "C",
+    "cell": [
+     7,
+     6
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       7,
+       6
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    0,
+    7
+   ],
+   "needs": [
+    "A",
+    "C",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "key": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Monopoly mask",
+     "kind": "eliminate",
+     "text": "Flora was the only person on a trail of footprints, so no other person (S. H. Adow included) can be on any trail of footprints.",
+     "focus": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        3,
+        7
+       ]
+      ],
+      "E": [
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_MONOPOLY_ON",
+      "ruleKey": "RULE_MONOPOLY",
+      "params": {
+       "owner": "F",
+       "prop": "FOOTPRINTS"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Dorian can only be at r1c2 or r1c8, and those tiles all lie on one line of sight. Whichever one Dorian takes, he watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ]
+      ],
+      "E": [
+       [
+        0,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "D",
+       "options": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         7
+        ]
+       ],
+       "coords": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         7
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r4c8 cannot be a hiding spot (Flora was the only person on a trail of footprints), so someone must watch it. Only Dorian can still see it, so Dorian must stand on r1c8.",
+     "focus": [
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        3,
+        7
+       ],
+       "ban": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ONLY_ON",
+          "subject": "F",
+          "params": {
+           "prop": "FOOTPRINTS"
+          }
+         }
+        }
+       },
+       "suspect": "D",
+       "coords": [
+        [
+         0,
+         7
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 4,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Dorian “was beside a table and was on the same diagonal as Bridget”: of the 3 tiles that fit, only r1c8 is still open. Place Dorian there.",
+    "focus": [
+     [
+      0,
+      7
+     ]
+    ],
+    "elims": {},
+    "suspect": "D",
+    "cell": [
+     0,
+     7
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       0,
+       7
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    2,
+    5
+   ],
+   "needs": [
+    "A",
+    "C",
+    "D",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "key": [
+    1,
+    2
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Flora can only be at r4c4, r4c5 or r4c6, and those tiles all lie on one line of sight. Whichever one Flora takes, she watches all of it, so nobody else can stand on r4c2, r4c3 or r4c5.",
+     "focus": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        3,
+        2
+       ]
+      ],
+      "G": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "F",
+       "options": [
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "coords": [
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         3,
+         4
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Enid can only be at r2c3, r3c3 or r5c3, and those tiles all lie on one line of sight. Whichever one Enid takes, she watches all of it, so nobody else can stand on r2c3 or r3c3.",
+     "focus": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "E",
+       "options": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         4,
+         2
+        ]
+       ],
+       "coords": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Dorian was on the same diagonal as Bridget. Dorian and Bridget can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "D",
+          "params": {
+           "other": "B"
+          }
+         }
+        }
+       },
+       "owner": "D",
+       "other": "B"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 4,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Bridget “was in the same row as a table and was on the same diagonal as Enid or as Flora”: every tile that fits is ruled out except r3c6. Place Bridget there.",
+    "focus": [
+     [
+      2,
+      5
+     ]
+    ],
+    "elims": {
+     "E": [
+      [
+       2,
+       2
+      ]
+     ],
+     "F": [
+      [
+       3,
+       5
+      ]
+     ],
+     "G": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     2,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       2,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    3,
+    4
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Bridget was on the same diagonal as Enid or as Flora. Enid can no longer make that true, so Flora must be on r4c5.",
+     "focus": [
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_P2_EITHER",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "B",
+         "atom": {
+          "kind": "SAME_DIAG_OR",
+          "subject": "B",
+          "params": {
+           "other": "E",
+           "other2": "F"
+          }
+         }
+        }
+       },
+       "other": "E",
+       "other2": "F",
+       "coords": [
+        [
+         3,
+         4
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Flora “was not in the Galley and was the only person on a trail of footprints”: of the 3 tiles that fit, only r4c5 is still open. Place Flora there.",
+    "focus": [
+     [
+      3,
+      4
+     ]
+    ],
+    "elims": {
+     "G": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    "suspect": "F",
+    "cell": [
+     3,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       3,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    1,
+    2
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: for Enid, r5c3 is too exposed (S. H. Adow would have nowhere to hide), so Enid cannot stand there.",
+     "focus": [
+      [
+       4,
+       2
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "suspect": "E",
+       "coords": [
+        [
+         4,
+         2
+        ]
+       ],
+       "reason": {
+        "templateKey": "REASON_TOO_EXPOSED",
+        "params": {
+         "who": "S"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Enid “was not beside any lifeboat and was in the same column as a table”: every tile that fits is ruled out except r2c3. Place Enid there.",
+    "focus": [
+     [
+      1,
+      2
+     ]
+    ],
+    "elims": {
+     "G": [
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     1,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       1,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    5,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: for Gerald, r5c2 is too exposed (S. H. Adow would have nowhere to hide), so Gerald cannot stand there.",
+     "focus": [
+      [
+       4,
+       1
+      ]
+     ],
+     "elims": {
+      "G": [
+       [
+        4,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "suspect": "G",
+       "coords": [
+        [
+         4,
+         1
+        ]
+       ],
+       "reason": {
+        "templateKey": "REASON_TOO_EXPOSED",
+        "params": {
+         "who": "S"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Gerald “was outside and was exactly two columns west of a lifeboat”: every tile that fits is ruled out except r6c2. Place Gerald there.",
+    "focus": [
+     [
+      5,
+      1
+     ]
+    ],
+    "elims": {},
+    "suspect": "G",
+    "cell": [
+     5,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       5,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    4,
+    3
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r5c4. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      4,
+      3
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     4,
+     3
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       4,
+       3
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 0,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.304,
+   "elims_before_first_place": 7,
+   "last_fifth_t1_share": 0.6,
+   "hardest_last_pos": 0.957,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.0,
+   "late_elim_gap": 1,
+   "place_push": 0.88,
+   "global_uses": 1,
+   "global_first_t2": false,
+   "unlock_by_place": 0.0,
+   "star_opener": false
+  },
+  "flow_arc_ok": false,
+  "clue_fits": [
+   3,
+   3,
+   4,
+   6,
+   7,
+   9,
+   12,
+   16
+  ],
+  "blank_clues": 0,
+  "G19_clue_range": true,
+  "G20_investigation": true,
+  "shadow_candidates_before_last": 2,
+  "shadow_candidates_before_last_two": 5,
+  "dark_known_at": 8,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "ANCHOR",
+   "BED",
+   "CAPSTAN",
+   "LIFEBOAT",
+   "ROPE_COIL",
+   "SOFA",
+   "STOVE",
+   "VENTILATOR"
+  ],
+  "biome_props_in_clues": [
+   "BED",
+   "VENTILATOR"
+  ],
+  "biome_props_load_bearing": [
+   "BED",
+   "VENTILATOR"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": false,
+  "bruteforce_nodes": 253,
+  "rules_used": [
+   "compass",
+   "monopoly",
+   "ray_block",
+   "room_count",
+   "shadow_law"
+  ],
+  "steps": 24,
+  "difficulty_score": 44,
+  "hardest_step_tier": 2,
+  "tall_scale": 0.85,
+  "model": "m-20261212-1004"
+ },
+ "daily": "2026-12-24"
+}
