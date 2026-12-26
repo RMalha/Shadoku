@@ -9,7 +9,7 @@
  *   4 points per person to place (the case's suspects + S. H. Adow)
  *   - 4 per hint used, never below 0 for the contract (a hint's three rungs cost 4 on the site; the app counts hints, not rungs)
  *   + up to 5 for speed: round(5 x par / (par + seconds)), par by difficulty (PAR_SECONDS in src/ranking.js)
- * Ties: more contracts, then fewer seconds in all, then the account id (so the order is the same on every call).
+ * Ties: fewer contracts (more points per contract; since 2026-12-26, more contracts before), then fewer seconds in all, then the account id (so the order is the same on every call).
  *
  * COMMUNITY: the Workshop's authors (the `puzzles` table, shared with the site), by the stars their puzzles received; ties by plays.
  *
@@ -29,7 +29,7 @@ const parCase = `CASE s.difficulty ${Object.entries(PAR_SECONDS).map(([name, sec
 // one row per account: its score, contracts and seconds, with its place
 const STORY_ROWS = `
   SELECT account_id, SUM(points) AS score, COUNT(*) AS solved, SUM(secs) AS seconds,
-         ROW_NUMBER() OVER (ORDER BY SUM(points) DESC, COUNT(*) DESC, SUM(secs) ASC, account_id ASC) AS rank
+         ROW_NUMBER() OVER (ORDER BY SUM(points) DESC, COUNT(*) ASC, SUM(secs) ASC, account_id ASC) AS rank
   FROM (
     SELECT s.account_id, s.seconds AS secs,
            4 * (c.people + 1) - MIN(4 * s.hints, 4 * (c.people + 1))

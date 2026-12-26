@@ -126,6 +126,11 @@ for (const [id, name] of [["google:a", "Alice"], ["google:b", "Bob"], ["google:c
   full("google:low"); solve("google:low", "S2", 5000, 30);
   const low = await hit("GET", "/api/app/ranking/story", { as: "google:low" });
   eq("the top 20 and, past it, the caller's own row with its true place", [low.body.players.length, low.body.me.rank, low.body.me.me, low.body.total, low.body.players.some((p) => p.me)], [20, 29, true, 29, false]);
+  // the same points: the player who needed fewer contracts comes first
+  full("google:tie2"); solve("google:tie2", "S1", 480, 4); solve("google:tie2", "S2", 100, 6); // (28 - 16 + 3) + (28 - 24 + 4) = 23
+  full("google:tie1"); solve("google:tie1", "S1", 300, 2); // 28 - 8 + round(3.08) = 23
+  const two = (await hit("GET", "/api/app/ranking/story", { as: "google:tie2" })).body.me, single = (await hit("GET", "/api/app/ranking/story", { as: "google:tie1" })).body.me;
+  eq("a tie on points: fewer contracts first", [single.score, two.score, single.solved, two.solved, two.rank - single.rank], [23, 23, 1, 2, 1]);
 }
 // community: authors by stars
 {
