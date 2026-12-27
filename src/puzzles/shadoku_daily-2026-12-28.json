@@ -1,0 +1,1932 @@
+{
+ "id": "daily-2026-12-28",
+ "title": "Daily Contract, Monday 28 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Very Easy · Botanic Garden",
+ "theme": "BOTANIC",
+ "difficulty": "Very Easy",
+ "tier": "easy",
+ "shape": "rect",
+ "seed": 261228,
+ "attempt": 1220,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "D3V0606RAR1-261228",
+ "puzzleId": "D3V0606RAR1-261228",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 9,
+ "zoneWord": "area",
+ "size": 6,
+ "rooms": [
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   4,
+   4,
+   4,
+   3
+  ],
+  [
+   1,
+   1,
+   4,
+   4,
+   4,
+   3
+  ],
+  [
+   1,
+   1,
+   4,
+   4,
+   4,
+   3
+  ],
+  [
+   2,
+   2,
+   2,
+   2,
+   2,
+   3
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "roomNames": [
+  "Bandstand",
+  "Avenue",
+  "Nursery",
+  "Pond",
+  "Grove"
+ ],
+ "roomIds": [
+  "BANDSTAND",
+  "AVENUE",
+  "NURSERY",
+  "POND",
+  "GROVE"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  [
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ],
+  [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  [
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    5
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "besideOther": true,
+ "windows": [
+  [
+   4,
+   0,
+   "W"
+  ]
+ ],
+ "contents": [
+  [
+   "WHEELBARROW",
+   "",
+   "BENCH",
+   "",
+   "",
+   ""
+  ],
+  [
+   "TREE",
+   "",
+   "BROKEN_GLASS",
+   "",
+   "",
+   ""
+  ],
+  [
+   "BENCH",
+   "BENCH",
+   "",
+   "FERN",
+   "FOOTPRINTS",
+   "PUDDLE"
+  ],
+  [
+   "PLANT",
+   "",
+   "",
+   "TREE",
+   "",
+   ""
+  ],
+  [
+   "",
+   "TABLE",
+   "PLANT",
+   "",
+   "CORPSE",
+   "PUDDLE"
+  ],
+  [
+   "BENCH",
+   "FOOTPRINTS",
+   "",
+   "BROKEN_GLASS",
+   "STATUE",
+   ""
+  ]
+ ],
+ "multiTile": [],
+ "corpse": [
+  4,
+  4
+ ],
+ "biomeProps": [
+  "BENCH",
+  "FERN",
+  "PLANT",
+  "STATUE",
+  "TREE",
+  "WHEELBARROW"
+ ],
+ "propClasses": {
+  "BENCH": "LOW",
+  "BROKEN_GLASS": "LOW",
+  "FERN": "SHORT",
+  "FOOTPRINTS": "LOW",
+  "PLANT": "TALL",
+  "PUDDLE": "LOW",
+  "STATUE": "TALL",
+  "TABLE": "SHORT",
+  "TREE": "TALL",
+  "WHEELBARROW": "SHORT"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.37,
+  "lowTiles": 10,
+  "openTiles": 27,
+  "lowKinds": [
+   "BENCH",
+   "BROKEN_GLASS",
+   "FOOTPRINTS",
+   "PUDDLE"
+  ],
+  "roomProps": {
+   "AVENUE": [
+    "BENCH",
+    "PLANT",
+    "TREE",
+    "WHEELBARROW"
+   ],
+   "GROVE": [
+    "BROKEN_GLASS",
+    "FERN",
+    "FOOTPRINTS",
+    "TREE"
+   ],
+   "POND": [
+    "PUDDLE"
+   ],
+   "NURSERY": [
+    "PLANT",
+    "TABLE"
+   ],
+   "BANDSTAND": [
+    "BENCH",
+    "BROKEN_GLASS",
+    "FOOTPRINTS",
+    "STATUE"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Adelaide",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "scarf",
+    "skin": 1,
+    "cloth": 0
+   },
+   "look": "blonde short hair, scarf",
+   "clue": "Adelaide was sitting on a bench. She was the only woman on the Bandstand.",
+   "text": "Adelaide was sitting on a bench. She was the only woman on the Bandstand.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "A",
+     "params": {
+      "prop": "BENCH"
+     }
+    },
+    {
+     "kind": "ONLY_G_ROOM",
+     "subject": "A",
+     "params": {
+      "trait": "FEMALE",
+      "room": "BANDSTAND"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0
+    ],
+    "people": [
+     1
+    ]
+   },
+   "solution": [
+    5,
+    0
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Bernadette",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 4,
+    "cloth": 6
+   },
+   "look": "red bob hair, bowtie",
+   "clue": "Bernadette was sitting on a bench and was not beside any potted palm.",
+   "text": "Bernadette was sitting on a bench and was not beside any potted palm.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "B",
+     "params": {
+      "prop": "BENCH"
+     }
+    },
+    {
+     "kind": "NOT_BESIDE",
+     "subject": "B",
+     "params": {
+      "prop": "PLANT"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Camille",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "cloche",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 0,
+    "cloth": 3
+   },
+   "look": "blonde wavy hair, cloche, necktie",
+   "clue": "Camille was beside a potted palm.",
+   "text": "Camille was beside a potted palm.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "C",
+     "params": {
+      "prop": "PLANT"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Dmitri",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "red",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 4,
+    "cloth": 2
+   },
+   "look": "red short hair, bowtie",
+   "clue": "Dmitri was standing on broken glass.",
+   "text": "Dmitri was standing on broken glass.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "D",
+     "params": {
+      "prop": "BROKEN_GLASS"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Ezra",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "scarf",
+    "skin": 2,
+    "cloth": 2
+   },
+   "look": "brown short hair, round glasses, scarf",
+   "clue": "Ezra was beside an apple tree.",
+   "text": "Ezra was beside an apple tree.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "E",
+     "params": {
+      "prop": "TREE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Florian",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "fedora",
+    "facialHair": "beard",
+    "tie": "necktie",
+    "skin": 4,
+    "cloth": 7
+   },
+   "look": "brown short hair, round glasses, fedora, beard, necktie",
+   "clue": "Florian was alone.",
+   "text": "Florian was alone.",
+   "atoms": [
+    {
+     "kind": "ALONE",
+     "subject": "F",
+     "params": {}
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    5
+   ]
+  }
+ ],
+ "shadow": [
+  0,
+  3
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Only one tile fits",
+   "kind": "place",
+   "text": "Adelaide “was sitting on a bench. She was the only woman on the Bandstand”: only r6c1 fits. Place Adelaide there.",
+   "focus": [
+    [
+     5,
+     0
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      5,
+      0
+     ]
+    ],
+    "D": [
+     [
+      5,
+      3
+     ]
+    ],
+    "F": [
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    5,
+    0
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_ONE_FIT",
+    "ruleKey": "RULE_SINGLE_FIT",
+    "params": {
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      5,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Dmitri “was standing on broken glass”: of the 2 tiles that fit, only r2c3 is still open. Place Dmitri there.",
+   "focus": [
+    [
+     1,
+     2
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      0,
+      2
+     ]
+    ],
+    "E": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "F": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    1,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 2,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Bernadette “was sitting on a bench and was not beside any potted palm”: of the 3 tiles that fit, only r3c2 is still open. Place Bernadette there.",
+   "focus": [
+    [
+     2,
+     1
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "E": [
+     [
+      2,
+      0
+     ]
+    ],
+    "F": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "suspect": "B",
+   "cell": [
+    2,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Camille “was beside a potted palm”: of the 3 tiles that fit, only r5c4 is still open. Place Camille there.",
+   "focus": [
+    [
+     4,
+     3
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "suspect": "C",
+   "cell": [
+    4,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      4,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Ezra “was beside an apple tree”: of the 4 tiles that fit, only r4c5 is still open. Place Ezra there.",
+   "focus": [
+    [
+     3,
+     4
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      0,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    3,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 4,
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 2,
+   "rule": "Alone in an area",
+   "kind": "eliminate",
+   "text": "Florian was alone in the area, but Adelaide must be on the Bandstand and Bernadette must be on the Avenue, so Florian cannot be in any of them.",
+   "focus": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_ALONE_BLOCKED_MANY",
+    "ruleKey": "RULE_ALONE",
+    "params": {
+     "owner": "F",
+     "bits": [
+      {
+       "templateKey": "FRAG_MUST_BE_IN",
+       "params": {
+        "suspects": [
+         "A"
+        ],
+        "room": "BANDSTAND"
+       }
+      },
+      {
+       "templateKey": "FRAG_MUST_BE_IN",
+       "params": {
+        "suspects": [
+         "B"
+        ],
+        "room": "AVENUE"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Florian “was alone”: every tile that fits is ruled out except r5c6. Place Florian there.",
+   "focus": [
+    [
+     4,
+     5
+    ]
+   ],
+   "elims": {},
+   "suspect": "F",
+   "cell": [
+    4,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      4,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r1c4. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     0,
+     3
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    0,
+    3
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      0,
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "A",
+   "cell": [
+    5,
+    0
+   ],
+   "needs": [],
+   "tier": 1,
+   "fits": [
+    [
+     5,
+     0
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Only one tile fits",
+    "kind": "place",
+    "text": "Adelaide “was sitting on a bench. She was the only woman on the Bandstand”: only r6c1 fits. Place Adelaide there.",
+    "focus": [
+     [
+      5,
+      0
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       5,
+       0
+      ]
+     ],
+     "D": [
+      [
+       5,
+       3
+      ]
+     ],
+     "F": [
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     5,
+     0
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_ONE_FIT",
+     "ruleKey": "RULE_SINGLE_FIT",
+     "params": {
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       5,
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    1,
+    2
+   ],
+   "needs": [
+    "A"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Dmitri “was standing on broken glass”: of the 2 tiles that fit, only r2c3 is still open. Place Dmitri there.",
+    "focus": [
+     [
+      1,
+      2
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       0,
+       2
+      ]
+     ],
+     "E": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "F": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     1,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 2,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       1,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    2,
+    1
+   ],
+   "needs": [
+    "A",
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Bernadette “was sitting on a bench and was not beside any potted palm”: of the 3 tiles that fit, only r3c2 is still open. Place Bernadette there.",
+    "focus": [
+     [
+      2,
+      1
+     ]
+    ],
+    "elims": {
+     "C": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "E": [
+      [
+       2,
+       0
+      ]
+     ],
+     "F": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "suspect": "B",
+    "cell": [
+     2,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       2,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    4,
+    3
+   ],
+   "needs": [
+    "A",
+    "B"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Camille “was beside a potted palm”: of the 3 tiles that fit, only r5c4 is still open. Place Camille there.",
+    "focus": [
+     [
+      4,
+      3
+     ]
+    ],
+    "elims": {
+     "F": [
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     4,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       4,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    3,
+    4
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Ezra “was beside an apple tree”: of the 4 tiles that fit, only r4c5 is still open. Place Ezra there.",
+    "focus": [
+     [
+      3,
+      4
+     ]
+    ],
+    "elims": {
+     "F": [
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     3,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 4,
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       3,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    4,
+    5
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Alone in an area",
+     "kind": "eliminate",
+     "text": "Florian was alone in the area, but Adelaide must be on the Bandstand and Bernadette must be on the Avenue, so Florian cannot be in any of them.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_ALONE_BLOCKED_MANY",
+      "ruleKey": "RULE_ALONE",
+      "params": {
+       "owner": "F",
+       "bits": [
+        {
+         "templateKey": "FRAG_MUST_BE_IN",
+         "params": {
+          "suspects": [
+           "A"
+          ],
+          "room": "BANDSTAND"
+         }
+        },
+        {
+         "templateKey": "FRAG_MUST_BE_IN",
+         "params": {
+          "suspects": [
+           "B"
+          ],
+          "room": "AVENUE"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Florian “was alone”: every tile that fits is ruled out except r5c6. Place Florian there.",
+    "focus": [
+     [
+      4,
+      5
+     ]
+    ],
+    "elims": {},
+    "suspect": "F",
+    "cell": [
+     4,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       4,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    0,
+    3
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r1c4. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      0,
+      3
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     0,
+     3
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       0,
+       3
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 1,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.0,
+   "elims_before_first_place": 0,
+   "last_fifth_t1_share": 0.5,
+   "hardest_last_pos": 0.833,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.667,
+   "late_elim_gap": 1,
+   "place_push": 5.17,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.8,
+   "star_opener": false
+  },
+  "flow_arc_ok": true,
+  "clue_fits": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   27
+  ],
+  "entry": 1,
+  "G18_one_entry": true,
+  "shadow_candidates_before_last": 3,
+  "shadow_candidates_before_last_two": 5,
+  "dark_known_at": 6,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 1,
+  "trait_atoms": [
+   "ONLY_G_ROOM"
+  ],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "BENCH",
+   "FERN",
+   "PLANT",
+   "STATUE",
+   "TREE",
+   "WHEELBARROW"
+  ],
+  "biome_props_in_clues": [
+   "BENCH",
+   "PLANT",
+   "TREE"
+  ],
+  "biome_props_load_bearing": [
+   "BENCH",
+   "PLANT",
+   "TREE"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": true,
+  "bruteforce_nodes": 14,
+  "rules_used": [
+   "alone"
+  ],
+  "steps": 7,
+  "difficulty_score": 9,
+  "hardest_step_tier": 2,
+  "tall_scale": 1.6,
+  "model": "m-20261219-1342"
+ },
+ "daily": "2026-12-28"
+}
