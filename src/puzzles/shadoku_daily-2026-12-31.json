@@ -1,0 +1,5549 @@
+{
+ "id": "daily-2026-12-31",
+ "title": "Daily Contract, Thursday 31 December 2026",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Medium · Mountains",
+ "theme": "MOUNTAINS",
+ "difficulty": "Medium",
+ "tier": "medium",
+ "shape": "lwing",
+ "seed": 261231,
+ "attempt": 8,
+ "traitMode": "any",
+ "propMode": "require",
+ "castKey": "MOM0808LAR1-261231",
+ "puzzleId": "MOM0808LAR1-261231",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 49,
+ "zoneWord": "area",
+ "size": 8,
+ "rooms": [
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   1
+  ],
+  [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   1,
+   1
+  ],
+  [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   -1,
+   -1
+  ],
+  [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   -1,
+   -1
+  ]
+ ],
+ "roomNames": [
+  "Hot Spring",
+  "Ski Lodge",
+  "Ridge",
+  "Shelter",
+  "Summit",
+  "Glacier"
+ ],
+ "roomIds": [
+  "HOT_SPRING",
+  "SKI_LODGE",
+  "RIDGE",
+  "SHELTER",
+  "SUMMIT",
+  "GLACIER"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ]
+  ],
+  [
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ]
+  ],
+  [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  [
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    3
+   ]
+  ],
+  [
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    4
+   ]
+  ],
+  [
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ]
+  ],
+  [
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  [
+   [
+    5,
+    2
+   ],
+   [
+    6,
+    2
+   ]
+  ],
+  [
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    3
+   ]
+  ],
+  [
+   [
+    5,
+    4
+   ],
+   [
+    6,
+    4
+   ]
+  ],
+  [
+   [
+    5,
+    5
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "besideOther": true,
+ "water": [
+  {
+   "kind": "LAKE",
+   "cells": [
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  }
+ ],
+ "windows": [
+  [
+   4,
+   7,
+   "E"
+  ],
+  [
+   2,
+   3,
+   "E"
+  ],
+  [
+   5,
+   5,
+   "E"
+  ]
+ ],
+ "contents": [
+  [
+   "",
+   "HOT_POOL",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "BEARSKIN"
+  ],
+  [
+   "",
+   "",
+   "ICE",
+   "ICE",
+   "FIREPLACE",
+   "",
+   "SHELF",
+   ""
+  ],
+  [
+   "CAIRN",
+   "",
+   "ICE",
+   "SNOWDRIFT",
+   "BEARSKIN",
+   "",
+   "",
+   "SHELF"
+  ],
+  [
+   "CAIRN",
+   "",
+   "SNOWDRIFT",
+   "SNOWDRIFT",
+   "STOOL",
+   "LANTERN",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "CORPSE",
+   "STOOL",
+   "LANTERN",
+   "SHELF",
+   ""
+  ],
+  [
+   "SNOWDRIFT",
+   "SNOWDRIFT",
+   "SNOWDRIFT",
+   "",
+   "",
+   "",
+   "STOOL",
+   "FIREPLACE"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "ICE",
+   "ICE",
+   "VOID",
+   "VOID"
+  ],
+  [
+   "",
+   "",
+   "CAIRN",
+   "",
+   "CAIRN",
+   "CAIRN",
+   "VOID",
+   "VOID"
+  ]
+ ],
+ "multiTile": [],
+ "corpse": [
+  4,
+  3
+ ],
+ "biomeProps": [
+  "BEARSKIN",
+  "CAIRN",
+  "FIREPLACE",
+  "HOT_POOL",
+  "ICE",
+  "LANTERN",
+  "SHELF",
+  "SNOWDRIFT"
+ ],
+ "propClasses": {
+  "BEARSKIN": "LOW",
+  "CAIRN": "SHORT",
+  "FIREPLACE": "TALL",
+  "HOT_POOL": "LOW",
+  "ICE": "LOW",
+  "LANTERN": "SHORT",
+  "SHELF": "TALL",
+  "SNOWDRIFT": "LOW",
+  "STOOL": "LOW"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.362,
+  "lowTiles": 17,
+  "openTiles": 47,
+  "lowKinds": [
+   "BEARSKIN",
+   "HOT_POOL",
+   "ICE",
+   "SNOWDRIFT",
+   "STOOL"
+  ],
+  "roomProps": {
+   "HOT_SPRING": [
+    "HOT_POOL"
+   ],
+   "SKI_LODGE": [
+    "BEARSKIN",
+    "FIREPLACE",
+    "SHELF",
+    "STOOL"
+   ],
+   "RIDGE": [
+    "CAIRN",
+    "ICE",
+    "SNOWDRIFT"
+   ],
+   "SHELTER": [
+    "BEARSKIN",
+    "FIREPLACE",
+    "LANTERN",
+    "STOOL"
+   ],
+   "SUMMIT": [
+    "SNOWDRIFT"
+   ],
+   "GLACIER": [
+    "CAIRN",
+    "ICE"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Alma",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "red",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 2,
+    "cloth": 4
+   },
+   "look": "red ponytail hair, round glasses",
+   "clue": "Alma was two rows north and two columns west of a scapegoat with brown hair.",
+   "text": "Alma was two rows north and two columns west of a scapegoat with brown hair.",
+   "atoms": [
+    {
+     "kind": "OFF2_P",
+     "subject": "A",
+     "params": {
+      "trait": "HAIR_BROWN",
+      "selfMatch": false,
+      "dir": "NW",
+      "dist": 2,
+      "dist2": 2
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Benedict",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "beard",
+    "tie": "necktie",
+    "skin": 2,
+    "cloth": 6
+   },
+   "look": "black wavy hair, round glasses, beard, necktie",
+   "clue": "Benedict was outside, and so was Horace.",
+   "text": "Benedict was outside, and so was Horace.",
+   "atoms": [
+    {
+     "kind": "BOTH_OUT",
+     "subject": "B",
+     "params": {
+      "other": "H"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Conrad",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 4,
+    "cloth": 6
+   },
+   "look": "black wavy hair, necktie",
+   "clue": "Conrad was standing on an ice patch.",
+   "text": "Conrad was standing on an ice patch.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "C",
+     "params": {
+      "prop": "ICE"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Diana",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 1,
+    "cloth": 4
+   },
+   "look": "brown bob hair, fedora",
+   "clue": "Diana was standing on an ice patch and was southwest of Gwendolyn.",
+   "text": "Diana was standing on an ice patch and was southwest of Gwendolyn.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "D",
+     "params": {
+      "prop": "ICE"
+     }
+    },
+    {
+     "kind": "OCT_OF",
+     "subject": "D",
+     "params": {
+      "other": "G",
+      "dir": "SW"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Estelle",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "wavy",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 2,
+    "cloth": 4
+   },
+   "look": "black wavy hair, round glasses, bowtie",
+   "clue": "Estelle was alone with another scapegoat wearing glasses.",
+   "text": "Estelle was alone with another scapegoat wearing glasses.",
+   "atoms": [
+    {
+     "kind": "ALONE_WITH_P",
+     "subject": "E",
+     "params": {
+      "trait": "GLASSES",
+      "selfMatch": true
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Franklin",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "short",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "scarf",
+    "skin": 4,
+    "cloth": 1
+   },
+   "look": "black short hair, horn-rimmed glasses, goatee, scarf",
+   "clue": "Franklin was the only person beside a bookshelf.",
+   "text": "Franklin was the only person beside a bookshelf.",
+   "atoms": [
+    {
+     "kind": "ONLY_BESIDE",
+     "subject": "F",
+     "params": {
+      "prop": "SHELF"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gwendolyn",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 4,
+    "cloth": 7
+   },
+   "look": "brown bob hair, necktie",
+   "clue": "Gwendolyn was beside a lantern.",
+   "text": "Gwendolyn was beside a lantern.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "G",
+     "params": {
+      "prop": "LANTERN"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Horace",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "beard",
+    "tie": "scarf",
+    "skin": 2,
+    "cloth": 2
+   },
+   "look": "black crop hair, fedora, beard, scarf",
+   "clue": "Horace was beside a stone cairn.",
+   "text": "Horace was beside a stone cairn.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "H",
+     "params": {
+      "prop": "CAIRN"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "H",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    1
+   ]
+  }
+ ],
+ "shadow": [
+  7,
+  0
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 1,
+   "rule": "Polaroid check",
+   "kind": "eliminate",
+   "text": "Alma was two rows north and two columns west of a scapegoat with brown hair. Polaroid check — scapegoats with brown hair: Diana and Gwendolyn. None of them can still make that true with Alma on the marked tiles, so Alma cannot be there.",
+   "focus": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_TRAIT_NO_WALL",
+    "ruleKey": "RULE_TRAIT_FILTER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "A",
+       "atom": {
+        "kind": "OFF2_P",
+        "subject": "A",
+        "params": {
+         "trait": "HAIR_BROWN",
+         "selfMatch": false,
+         "dir": "NW",
+         "dist": 2,
+         "dist2": 2
+        }
+       }
+      }
+     },
+     "poll": {
+      "templateKey": "FRAG_POLL",
+      "params": {
+       "trait": "HAIR_BROWN",
+       "holders": [
+        "D",
+        "G"
+       ]
+      }
+     },
+     "coords": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "suspect": "A"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 1,
+   "rule": "Polaroid check",
+   "kind": "eliminate",
+   "text": "Estelle was alone with another scapegoat wearing glasses. Polaroid check — other scapegoats wearing glasses: Alma, Benedict and Franklin. None of them can still reach the Shelter, so Estelle cannot be there.",
+   "focus": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_TRAIT_NONE_REACH",
+    "ruleKey": "RULE_TRAIT_FILTER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "E",
+       "atom": {
+        "kind": "ALONE_WITH_P",
+        "subject": "E",
+        "params": {
+         "trait": "GLASSES",
+         "selfMatch": true
+        }
+       }
+      }
+     },
+     "poll": {
+      "templateKey": "FRAG_POLL.SELF",
+      "params": {
+       "trait": "GLASSES",
+       "holders": [
+        "A",
+        "B",
+        "F"
+       ]
+      }
+     },
+     "rooms": [
+      "SHELTER"
+     ],
+     "suspect": "E"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 2,
+   "rule": "Monopoly mask",
+   "kind": "eliminate",
+   "text": "Franklin was the only person beside a bookshelf, so no other person (S. H. Adow included) can be beside any bookshelf.",
+   "focus": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_MONOPOLY_BESIDE",
+    "ruleKey": "RULE_MONOPOLY",
+    "params": {
+     "owner": "F",
+     "prop": "SHELF"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Diana was southwest of Gwendolyn. Gwendolyn is in row 3 at the earliest, so Diana must be south of row 3.",
+   "focus": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COMPASS_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "OCT_OF",
+        "subject": "D",
+        "params": {
+         "other": "G",
+         "dir": "SW"
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_COMPASS_GT.ROW",
+       "params": {
+        "x": "G",
+        "y": "D",
+        "line": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 1,
+   "rule": "Polaroid check",
+   "kind": "eliminate",
+   "text": "Alma was two rows north and two columns west of a scapegoat with brown hair. Polaroid check — scapegoats with brown hair: Diana and Gwendolyn. None of them can still make that true with Alma on r1c1, so Alma cannot be there.",
+   "focus": [
+    [
+     0,
+     0
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_TRAIT_NO_WALL",
+    "ruleKey": "RULE_TRAIT_FILTER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "A",
+       "atom": {
+        "kind": "OFF2_P",
+        "subject": "A",
+        "params": {
+         "trait": "HAIR_BROWN",
+         "selfMatch": false,
+         "dir": "NW",
+         "dist": 2,
+         "dist2": 2
+        }
+       }
+      }
+     },
+     "poll": {
+      "templateKey": "FRAG_POLL",
+      "params": {
+       "trait": "HAIR_BROWN",
+       "holders": [
+        "D",
+        "G"
+       ]
+      }
+     },
+     "coords": [
+      [
+       0,
+       0
+      ]
+     ],
+     "suspect": "A"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Diana can only be at r7c5 or r7c6, and those tiles all lie on one line of sight. Whichever one Diana takes, she watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ]
+    ],
+    "C": [
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ]
+    ],
+    "E": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ]
+    ],
+    "H": [
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "D",
+     "options": [
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "coords": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Diana was southwest of Gwendolyn. Gwendolyn can reach column 6 at most, so Diana must be west of column 6; Diana is in column 5, so Gwendolyn must be east of that column.",
+   "focus": [
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      6,
+      5
+     ]
+    ],
+    "G": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COMPASS_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "OCT_OF",
+        "subject": "D",
+        "params": {
+         "other": "G",
+         "dir": "SW"
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_COMPASS_LT.COL",
+       "params": {
+        "x": "D",
+        "y": "G",
+        "line": 5
+       }
+      },
+      {
+       "templateKey": "FRAG_COMPASS_GT_AT.COL",
+       "params": {
+        "x": "D",
+        "y": "G",
+        "line": 4
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Diana “was standing on an ice patch and was southwest of Gwendolyn”: of the 5 tiles that fit, only r7c5 is still open. Place Diana there.",
+   "focus": [
+    [
+     6,
+     4
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      5,
+      4
+     ]
+    ],
+    "E": [
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "suspect": "D",
+   "cell": [
+    6,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      6,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Gwendolyn “was beside a lantern”: of the 3 tiles that fit, only r3c6 is still open. Place Gwendolyn there.",
+   "focus": [
+    [
+     2,
+     5
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      2,
+      2
+     ]
+    ],
+    "B": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "C": [
+     [
+      2,
+      2
+     ]
+    ],
+    "E": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "F": [
+     [
+      2,
+      6
+     ]
+    ],
+    "H": [
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "suspect": "G",
+   "cell": [
+    2,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 3,
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      2,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "tier": 1,
+   "rule": "Polaroid check",
+   "kind": "eliminate",
+   "text": "Estelle was alone with another scapegoat wearing glasses, but the Glacier already holds Diana, so Estelle cannot be there.",
+   "focus": [
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_TRAIT_ROOM_OCCUPIED",
+    "ruleKey": "RULE_TRAIT_FILTER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "E",
+       "atom": {
+        "kind": "ALONE_WITH_P",
+        "subject": "E",
+        "params": {
+         "trait": "GLASSES",
+         "selfMatch": true
+        }
+       }
+      }
+     },
+     "room": "GLACIER",
+     "suspects": [
+      "D"
+     ],
+     "suspect": "E"
+    }
+   }
+  },
+  {
+   "n": 11,
+   "tier": 1,
+   "rule": "Polaroid check",
+   "kind": "eliminate",
+   "text": "Alma was two rows north and two columns west of a scapegoat with brown hair. Polaroid check — scapegoats with brown hair: Diana and Gwendolyn. None of them can still make that true with Alma on r2c3, so Alma cannot be there.",
+   "focus": [
+    [
+     1,
+     2
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_TRAIT_NO_WALL",
+    "ruleKey": "RULE_TRAIT_FILTER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "A",
+       "atom": {
+        "kind": "OFF2_P",
+        "subject": "A",
+        "params": {
+         "trait": "HAIR_BROWN",
+         "selfMatch": false,
+         "dir": "NW",
+         "dist": 2,
+         "dist2": 2
+        }
+       }
+      }
+     },
+     "poll": {
+      "templateKey": "FRAG_POLL",
+      "params": {
+       "trait": "HAIR_BROWN",
+       "holders": [
+        "D",
+        "G"
+       ]
+      }
+     },
+     "coords": [
+      [
+       1,
+       2
+      ]
+     ],
+     "suspect": "A"
+    }
+   }
+  },
+  {
+   "n": 12,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Conrad can only be at r2c3 or r2c4, and those tiles all lie on one line of sight. Whichever one Conrad takes, he watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "E": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "H": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "C",
+     "options": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "coords": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 13,
+   "tier": 2,
+   "rule": "Polaroid partner logic",
+   "kind": "eliminate",
+   "text": "Estelle was alone with another scapegoat wearing glasses. Conrad must be on the Ridge, so Estelle cannot be there.",
+   "focus": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_PARTNER_BLOCKED",
+    "ruleKey": "RULE_TRAIT_PARTNER",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "E",
+       "atom": {
+        "kind": "ALONE_WITH_P",
+        "subject": "E",
+        "params": {
+         "trait": "GLASSES",
+         "selfMatch": true
+        }
+       }
+      }
+     },
+     "suspects": [
+      "C"
+     ],
+     "room": "RIDGE",
+     "owner": "E"
+    }
+   }
+  },
+  {
+   "n": 14,
+   "tier": 2,
+   "rule": "Ray pair",
+   "kind": "eliminate",
+   "text": "Ray pair: every tile left for Alma and Conrad lies on the same two lines of sight. Two people on one line of sight would see each other, so one stands on each and watches all of it: nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    "E": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "H": [
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_PAIR",
+    "ruleKey": "RULE_RAY_PAIR",
+    "params": {
+     "x": "A",
+     "y": "C",
+     "coords": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 15,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r4c7 cannot be a hiding spot (Franklin was the only person beside a bookshelf), so someone must watch it. Only Franklin can still see it, so Franklin must stand on r4c7 or r4c8.",
+   "focus": [
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      3,
+      6
+     ],
+     "ban": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "F",
+       "atom": {
+        "kind": "ONLY_BESIDE",
+        "subject": "F",
+        "params": {
+         "prop": "SHELF"
+        }
+       }
+      }
+     },
+     "suspect": "F",
+     "coords": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 16,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r2c8 cannot be a hiding spot (Franklin was the only person beside a bookshelf), so someone must watch it. Only Estelle can still see it, so Estelle must stand on r1c8.",
+   "focus": [
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      1,
+      7
+     ],
+     "ban": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "F",
+       "atom": {
+        "kind": "ONLY_BESIDE",
+        "subject": "F",
+        "params": {
+         "prop": "SHELF"
+        }
+       }
+      }
+     },
+     "suspect": "E",
+     "coords": [
+      [
+       0,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 17,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Estelle “was alone with another scapegoat wearing glasses”: every tile that fits is ruled out except r1c8. Place Estelle there.",
+   "focus": [
+    [
+     0,
+     7
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      0,
+      3
+     ]
+    ],
+    "B": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ]
+    ]
+   },
+   "suspect": "E",
+   "cell": [
+    0,
+    7
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      0,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "n": 18,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Alma “was two rows north and two columns west of a scapegoat with brown hair”: every tile that fits is ruled out except r5c3. Place Alma there.",
+   "focus": [
+    [
+     4,
+     2
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "C": [
+     [
+      1,
+      2
+     ]
+    ],
+    "H": [
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    4,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 19,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Conrad “was standing on an ice patch”: of the 5 tiles that fit, only r2c4 is still open. Place Conrad there.",
+   "focus": [
+    [
+     1,
+     3
+    ]
+   ],
+   "elims": {},
+   "suspect": "C",
+   "cell": [
+    1,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      1,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 20,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Horace can only be at r4c2 or r8c2, and those tiles all lie on one line of sight. Whichever one Horace takes, he watches all of it, so nobody else can stand on r4c2, r6c2 or r8c2.",
+   "focus": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      3,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      7,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "H",
+     "options": [
+      [
+       3,
+       1
+      ],
+      [
+       7,
+       1
+      ]
+     ],
+     "coords": [
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 21,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: for Benedict, r6c1 is too exposed (S. H. Adow would have nowhere to hide), so Benedict cannot stand there.",
+   "focus": [
+    [
+     5,
+     0
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "suspect": "B",
+     "coords": [
+      [
+       5,
+       0
+      ]
+     ],
+     "reason": {
+      "templateKey": "REASON_TOO_EXPOSED",
+      "params": {
+       "who": "S"
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 22,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r5c8 cannot be a hiding spot (Estelle was alone with another scapegoat wearing glasses in the Ski Lodge), so someone must watch it. Only Franklin can still see it, so Franklin must stand on r4c8.",
+   "focus": [
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      4,
+      7
+     ],
+     "ban": {
+      "templateKey": "BAN_SAID_IN",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "E",
+         "atom": {
+          "kind": "ALONE_WITH_P",
+          "subject": "E",
+          "params": {
+           "trait": "GLASSES",
+           "selfMatch": true
+          }
+         }
+        }
+       },
+       "room": "SKI_LODGE"
+      }
+     },
+     "suspect": "F",
+     "coords": [
+      [
+       3,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 23,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Franklin “was the only person beside a bookshelf”: of the 7 tiles that fit, only r4c8 is still open. Place Franklin there.",
+   "focus": [
+    [
+     3,
+     7
+    ]
+   ],
+   "elims": {},
+   "suspect": "F",
+   "cell": [
+    3,
+    7
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 7,
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      3,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "n": 24,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r6c7 cannot be a hiding spot (Estelle was alone with another scapegoat wearing glasses in the Ski Lodge), so someone must watch it. Only Benedict can still see it, so Benedict must stand on r6c6.",
+   "focus": [
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      7,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      5,
+      6
+     ],
+     "ban": {
+      "templateKey": "BAN_SAID_IN",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "E",
+         "atom": {
+          "kind": "ALONE_WITH_P",
+          "subject": "E",
+          "params": {
+           "trait": "GLASSES",
+           "selfMatch": true
+          }
+         }
+        }
+       },
+       "room": "SKI_LODGE"
+      }
+     },
+     "suspect": "B",
+     "coords": [
+      [
+       5,
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 25,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Benedict “was outside, and so was Horace”: every tile that fits is ruled out except r6c6. Place Benedict there.",
+   "focus": [
+    [
+     5,
+     5
+    ]
+   ],
+   "elims": {},
+   "suspect": "B",
+   "cell": [
+    5,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 26,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: for Horace, r8c2 is too exposed (S. H. Adow would have nowhere to hide), so Horace cannot stand there.",
+   "focus": [
+    [
+     7,
+     1
+    ]
+   ],
+   "elims": {
+    "H": [
+     [
+      7,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "suspect": "H",
+     "coords": [
+      [
+       7,
+       1
+      ]
+     ],
+     "reason": {
+      "templateKey": "REASON_TOO_EXPOSED",
+      "params": {
+       "who": "S"
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 27,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Horace “was beside a stone cairn”: every tile that fits is ruled out except r4c2. Place Horace there.",
+   "focus": [
+    [
+     3,
+     1
+    ]
+   ],
+   "elims": {},
+   "suspect": "H",
+   "cell": [
+    3,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "H",
+     "clueOf": "H",
+     "coord": [
+      3,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 28,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r8c1. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     7,
+     0
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    7,
+    0
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      7,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "D",
+   "cell": [
+    6,
+    4
+   ],
+   "needs": [],
+   "tier": 2,
+   "fits": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "key": [
+    0,
+    1
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Diana was southwest of Gwendolyn. Gwendolyn is in row 3 at the earliest, so Diana must be south of row 3.",
+     "focus": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COMPASS_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "OCT_OF",
+          "subject": "D",
+          "params": {
+           "other": "G",
+           "dir": "SW"
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_COMPASS_GT.ROW",
+         "params": {
+          "x": "G",
+          "y": "D",
+          "line": 2
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Diana was southwest of Gwendolyn. Gwendolyn can reach column 6 at most, so Diana must be west of column 6; Diana is in column 5, so Gwendolyn must be east of that column.",
+     "focus": [
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        6,
+        5
+       ]
+      ],
+      "G": [
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COMPASS_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "OCT_OF",
+          "subject": "D",
+          "params": {
+           "other": "G",
+           "dir": "SW"
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_COMPASS_LT.COL",
+         "params": {
+          "x": "D",
+          "y": "G",
+          "line": 5
+         }
+        },
+        {
+         "templateKey": "FRAG_COMPASS_GT_AT.COL",
+         "params": {
+          "x": "D",
+          "y": "G",
+          "line": 4
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 3,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Diana “was standing on an ice patch and was southwest of Gwendolyn”: of the 5 tiles that fit, only r7c5 is still open. Place Diana there.",
+    "focus": [
+     [
+      6,
+      4
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       5,
+       4
+      ]
+     ],
+     "E": [
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    "suspect": "D",
+    "cell": [
+     6,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       6,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    2,
+    5
+   ],
+   "needs": [
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Gwendolyn “was beside a lantern”: of the 3 tiles that fit, only r3c6 is still open. Place Gwendolyn there.",
+    "focus": [
+     [
+      2,
+      5
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "B": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "C": [
+      [
+       2,
+       2
+      ]
+     ],
+     "E": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "F": [
+      [
+       2,
+       6
+      ]
+     ],
+     "H": [
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "suspect": "G",
+    "cell": [
+     2,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 3,
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       2,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    0,
+    7
+   ],
+   "needs": [
+    "D",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "key": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Polaroid check",
+     "kind": "eliminate",
+     "text": "Estelle was alone with another scapegoat wearing glasses, but the Glacier already holds Diana, so Estelle cannot be there.",
+     "focus": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_TRAIT_ROOM_OCCUPIED",
+      "ruleKey": "RULE_TRAIT_FILTER",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "E",
+         "atom": {
+          "kind": "ALONE_WITH_P",
+          "subject": "E",
+          "params": {
+           "trait": "GLASSES",
+           "selfMatch": true
+          }
+         }
+        }
+       },
+       "room": "GLACIER",
+       "suspects": [
+        "D"
+       ],
+       "suspect": "E"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Conrad can only be at r2c3 or r2c4, and those tiles all lie on one line of sight. Whichever one Conrad takes, he watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "E": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "H": [
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "C",
+       "options": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "coords": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Monopoly mask",
+     "kind": "eliminate",
+     "text": "Franklin was the only person beside a bookshelf, so no other person (S. H. Adow included) can be beside any bookshelf.",
+     "focus": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_MONOPOLY_BESIDE",
+      "ruleKey": "RULE_MONOPOLY",
+      "params": {
+       "owner": "F",
+       "prop": "SHELF"
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "Polaroid partner logic",
+     "kind": "eliminate",
+     "text": "Estelle was alone with another scapegoat wearing glasses. Conrad must be on the Ridge, so Estelle cannot be there.",
+     "focus": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_PARTNER_BLOCKED",
+      "ruleKey": "RULE_TRAIT_PARTNER",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "E",
+         "atom": {
+          "kind": "ALONE_WITH_P",
+          "subject": "E",
+          "params": {
+           "trait": "GLASSES",
+           "selfMatch": true
+          }
+         }
+        }
+       },
+       "suspects": [
+        "C"
+       ],
+       "room": "RIDGE",
+       "owner": "E"
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r4c7 cannot be a hiding spot (Franklin was the only person beside a bookshelf), so someone must watch it. Only Franklin can still see it, so Franklin must stand on r4c7 or r4c8.",
+     "focus": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        3,
+        6
+       ],
+       "ban": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ONLY_BESIDE",
+          "subject": "F",
+          "params": {
+           "prop": "SHELF"
+          }
+         }
+        }
+       },
+       "suspect": "F",
+       "coords": [
+        [
+         3,
+         6
+        ],
+        [
+         3,
+         7
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 6,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r2c8 cannot be a hiding spot (Franklin was the only person beside a bookshelf), so someone must watch it. Only Estelle can still see it, so Estelle must stand on r1c8.",
+     "focus": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        1,
+        7
+       ],
+       "ban": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "F",
+         "atom": {
+          "kind": "ONLY_BESIDE",
+          "subject": "F",
+          "params": {
+           "prop": "SHELF"
+          }
+         }
+        }
+       },
+       "suspect": "E",
+       "coords": [
+        [
+         0,
+         7
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 7,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Estelle “was alone with another scapegoat wearing glasses”: every tile that fits is ruled out except r1c8. Place Estelle there.",
+    "focus": [
+     [
+      0,
+      7
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       0,
+       3
+      ]
+     ],
+     "B": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    "suspect": "E",
+    "cell": [
+     0,
+     7
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       0,
+       7
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    4,
+    2
+   ],
+   "needs": [
+    "E",
+    "G"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Polaroid check",
+     "kind": "eliminate",
+     "text": "Alma was two rows north and two columns west of a scapegoat with brown hair. Polaroid check — scapegoats with brown hair: Diana and Gwendolyn. None of them can still make that true with Alma on the marked tiles, so Alma cannot be there.",
+     "focus": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_TRAIT_NO_WALL",
+      "ruleKey": "RULE_TRAIT_FILTER",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "A",
+         "atom": {
+          "kind": "OFF2_P",
+          "subject": "A",
+          "params": {
+           "trait": "HAIR_BROWN",
+           "selfMatch": false,
+           "dir": "NW",
+           "dist": 2,
+           "dist2": 2
+          }
+         }
+        }
+       },
+       "poll": {
+        "templateKey": "FRAG_POLL",
+        "params": {
+         "trait": "HAIR_BROWN",
+         "holders": [
+          "D",
+          "G"
+         ]
+        }
+       },
+       "coords": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         5,
+         1
+        ]
+       ],
+       "suspect": "A"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Alma “was two rows north and two columns west of a scapegoat with brown hair”: every tile that fits is ruled out except r5c3. Place Alma there.",
+    "focus": [
+     [
+      4,
+      2
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "C": [
+      [
+       1,
+       2
+      ]
+     ],
+     "D": [
+      [
+       1,
+       2
+      ]
+     ],
+     "H": [
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       2
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     4,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       4,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    1,
+    3
+   ],
+   "needs": [
+    "A",
+    "D"
+   ],
+   "tier": 1,
+   "fits": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Conrad “was standing on an ice patch”: of the 5 tiles that fit, only r2c4 is still open. Place Conrad there.",
+    "focus": [
+     [
+      1,
+      3
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "E": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "H": [
+      [
+       1,
+       0
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     1,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       1,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    3,
+    7
+   ],
+   "needs": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "key": [
+    1,
+    2
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: for Benedict, r6c1 is too exposed (S. H. Adow would have nowhere to hide), so Benedict cannot stand there.",
+     "focus": [
+      [
+       5,
+       0
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "suspect": "B",
+       "coords": [
+        [
+         5,
+         0
+        ]
+       ],
+       "reason": {
+        "templateKey": "REASON_TOO_EXPOSED",
+        "params": {
+         "who": "S"
+        }
+       }
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r4c7 cannot be a hiding spot (Estelle was alone with another scapegoat wearing glasses in the Ski Lodge), so someone must watch it. Only Franklin can still see it, so Franklin must stand on r4c7 or r4c8.",
+     "focus": [
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        3,
+        6
+       ],
+       "ban": {
+        "templateKey": "BAN_SAID_IN",
+        "params": {
+         "said": {
+          "templateKey": "FRAG_SAID",
+          "params": {
+           "subject": "E",
+           "atom": {
+            "kind": "ALONE_WITH_P",
+            "subject": "E",
+            "params": {
+             "trait": "GLASSES",
+             "selfMatch": true
+            }
+           }
+          }
+         },
+         "room": "SKI_LODGE"
+        }
+       },
+       "suspect": "F",
+       "coords": [
+        [
+         3,
+         6
+        ],
+        [
+         3,
+         7
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r5c8 cannot be a hiding spot (Estelle was alone with another scapegoat wearing glasses in the Ski Lodge), so someone must watch it. Only Franklin can still see it, so Franklin must stand on r4c8.",
+     "focus": [
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        3,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        4,
+        7
+       ],
+       "ban": {
+        "templateKey": "BAN_SAID_IN",
+        "params": {
+         "said": {
+          "templateKey": "FRAG_SAID",
+          "params": {
+           "subject": "E",
+           "atom": {
+            "kind": "ALONE_WITH_P",
+            "subject": "E",
+            "params": {
+             "trait": "GLASSES",
+             "selfMatch": true
+            }
+           }
+          }
+         },
+         "room": "SKI_LODGE"
+        }
+       },
+       "suspect": "F",
+       "coords": [
+        [
+         3,
+         7
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 4,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Franklin “was the only person beside a bookshelf”: of the 7 tiles that fit, only r4c8 is still open. Place Franklin there.",
+    "focus": [
+     [
+      3,
+      7
+     ]
+    ],
+    "elims": {},
+    "suspect": "F",
+    "cell": [
+     3,
+     7
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 7,
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       3,
+       7
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    5,
+    5
+   ],
+   "needs": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "key": [
+    0,
+    1,
+    2
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Horace can only be at r4c2 or r8c2, and those tiles all lie on one line of sight. Whichever one Horace takes, he watches all of it, so nobody else can stand on r4c2, r6c2 or r8c2.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        3,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        7,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "H",
+       "options": [
+        [
+         3,
+         1
+        ],
+        [
+         7,
+         1
+        ]
+       ],
+       "coords": [
+        [
+         3,
+         1
+        ],
+        [
+         5,
+         1
+        ],
+        [
+         7,
+         1
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: for Benedict, r6c1 is too exposed (S. H. Adow would have nowhere to hide), so Benedict cannot stand there.",
+     "focus": [
+      [
+       5,
+       0
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "suspect": "B",
+       "coords": [
+        [
+         5,
+         0
+        ]
+       ],
+       "reason": {
+        "templateKey": "REASON_TOO_EXPOSED",
+        "params": {
+         "who": "S"
+        }
+       }
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r6c7 cannot be a hiding spot (Estelle was alone with another scapegoat wearing glasses in the Ski Lodge), so someone must watch it. Only Benedict can still see it, so Benedict must stand on r6c6.",
+     "focus": [
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        7,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        5,
+        6
+       ],
+       "ban": {
+        "templateKey": "BAN_SAID_IN",
+        "params": {
+         "said": {
+          "templateKey": "FRAG_SAID",
+          "params": {
+           "subject": "E",
+           "atom": {
+            "kind": "ALONE_WITH_P",
+            "subject": "E",
+            "params": {
+             "trait": "GLASSES",
+             "selfMatch": true
+            }
+           }
+          }
+         },
+         "room": "SKI_LODGE"
+        }
+       },
+       "suspect": "B",
+       "coords": [
+        [
+         5,
+         5
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 4,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Benedict “was outside, and so was Horace”: every tile that fits is ruled out except r6c6. Place Benedict there.",
+    "focus": [
+     [
+      5,
+      5
+     ]
+    ],
+    "elims": {},
+    "suspect": "B",
+    "cell": [
+     5,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       5,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "H",
+   "cell": [
+    3,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: for Horace, r8c2 is too exposed (S. H. Adow would have nowhere to hide), so Horace cannot stand there.",
+     "focus": [
+      [
+       7,
+       1
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        7,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "suspect": "H",
+       "coords": [
+        [
+         7,
+         1
+        ]
+       ],
+       "reason": {
+        "templateKey": "REASON_TOO_EXPOSED",
+        "params": {
+         "who": "S"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Horace “was beside a stone cairn”: every tile that fits is ruled out except r4c2. Place Horace there.",
+    "focus": [
+     [
+      3,
+      1
+     ]
+    ],
+    "elims": {},
+    "suspect": "H",
+    "cell": [
+     3,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "H",
+      "clueOf": "H",
+      "coord": [
+       3,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    7,
+    0
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r8c1. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      7,
+      0
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     7,
+     0
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       7,
+       0
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 0,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.269,
+   "elims_before_first_place": 7,
+   "last_fifth_t1_share": 0.5,
+   "hardest_last_pos": 0.962,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.333,
+   "late_elim_gap": 3,
+   "place_push": 2.62,
+   "global_uses": 0,
+   "global_first_t2": false,
+   "unlock_by_place": 0.286,
+   "star_opener": false
+  },
+  "flow_arc_ok": false,
+  "clue_fits": [
+   3,
+   5,
+   5,
+   7,
+   9,
+   19,
+   34,
+   47
+  ],
+  "blank_clues": 2,
+  "G19_clue_range": true,
+  "G20_investigation": true,
+  "shadow_candidates_before_last": 2,
+  "shadow_candidates_before_last_two": 5,
+  "dark_known_at": 8,
+  "G5_late_shadow": true,
+  "reveal_leaks": [],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 2,
+  "trait_atoms": [
+   "ALONE_WITH_P",
+   "OFF2_P"
+  ],
+  "trait_rules_used": [
+   "trait_filter",
+   "trait_partner"
+  ],
+  "trait_load_bearing": true,
+  "biome_props_on_board": [
+   "BEARSKIN",
+   "CAIRN",
+   "FIREPLACE",
+   "HOT_POOL",
+   "ICE",
+   "LANTERN",
+   "SHELF",
+   "SNOWDRIFT"
+  ],
+  "biome_props_in_clues": [
+   "CAIRN",
+   "ICE",
+   "LANTERN",
+   "SHELF"
+  ],
+  "biome_props_load_bearing": [
+   "CAIRN",
+   "ICE",
+   "LANTERN",
+   "SHELF"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": false,
+  "bruteforce_nodes": 315,
+  "rules_used": [
+   "compass",
+   "monopoly",
+   "ray_block",
+   "ray_pair",
+   "shadow_law",
+   "trait_filter",
+   "trait_partner"
+  ],
+  "steps": 27,
+  "difficulty_score": 49,
+  "hardest_step_tier": 2,
+  "tall_scale": 0.85,
+  "model": "m-20261219-1342"
+ },
+ "daily": "2026-12-31"
+}
