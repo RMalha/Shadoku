@@ -1,0 +1,9645 @@
+{
+ "id": "daily-2027-01-02",
+ "title": "Daily Contract, Saturday 2 January 2027",
+ "titleKey": "ui.daily.title",
+ "subtitleKey": "ui.daily.subtitle",
+ "subtitle": "Hard · Street",
+ "theme": "STREET",
+ "difficulty": "Hard",
+ "tier": "hard",
+ "shape": "courtyard",
+ "seed": 270102,
+ "attempt": 68,
+ "traitMode": "off",
+ "propMode": "require",
+ "castKey": "STH0909COR1-270102",
+ "puzzleId": "STH0909COR1-270102",
+ "engine": "V10.7",
+ "i18nSchema": "shadoku-i18n/1",
+ "difficultyScore": 173,
+ "zoneWord": "area",
+ "size": 9,
+ "rooms": [
+  [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   4
+  ],
+  [
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   3,
+   3,
+   4
+  ],
+  [
+   5,
+   5,
+   5,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4
+  ],
+  [
+   5,
+   5,
+   5,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4
+  ],
+  [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ]
+ ],
+ "roomNames": [
+  "Diner",
+  "Crosswalk",
+  "Pool Hall",
+  "Alleyway",
+  "Laundromat",
+  "Plaza"
+ ],
+ "roomIds": [
+  "DINER",
+  "CROSSWALK",
+  "POOL_HALL",
+  "ALLEYWAY",
+  "LAUNDROMAT",
+  "PLAZA"
+ ],
+ "doors": [
+  [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  [
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ]
+  ],
+  [
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    3
+   ]
+  ],
+  [
+   [
+    6,
+    3
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  [
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    4
+   ]
+  ],
+  [
+   [
+    6,
+    5
+   ],
+   [
+    7,
+    5
+   ]
+  ],
+  [
+   [
+    6,
+    6
+   ],
+   [
+    7,
+    6
+   ]
+  ],
+  [
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  [
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    7
+   ]
+  ]
+ ],
+ "openGround": true,
+ "wording": 6,
+ "rules": 3,
+ "besideOther": true,
+ "windows": [
+  [
+   1,
+   8,
+   "E"
+  ],
+  [
+   6,
+   8,
+   "E"
+  ],
+  [
+   3,
+   3,
+   "E"
+  ],
+  [
+   4,
+   7,
+   "E"
+  ],
+  [
+   2,
+   6,
+   "S"
+  ],
+  [
+   1,
+   2,
+   "E"
+  ],
+  [
+   0,
+   3,
+   "S"
+  ],
+  [
+   0,
+   4,
+   "S"
+  ]
+ ],
+ "contents": [
+  [
+   "TABLE",
+   "",
+   "BROKEN_GLASS",
+   "BROKEN_GLASS",
+   "",
+   "PHONE_BOOTH",
+   "",
+   "MANHOLE",
+   "STREETLIGHT"
+  ],
+  [
+   "TABLE",
+   "FOOTPRINTS",
+   "FOOTPRINTS",
+   "",
+   "",
+   "BILLIARD_TABLE",
+   "CHAIR",
+   "JUKEBOX",
+   "CORPSE"
+  ],
+  [
+   "TABLE",
+   "",
+   "JUKEBOX",
+   "",
+   "",
+   "BILLIARD_TABLE",
+   "CHAIR",
+   "CHAIR",
+   "CHAIR"
+  ],
+  [
+   "CHAIR",
+   "CHAIR",
+   "PHONE_BOOTH",
+   "",
+   "",
+   "TRASH_CAN",
+   "",
+   "",
+   "CHAIR"
+  ],
+  [
+   "CHAIR",
+   "CHAIR",
+   "VOID",
+   "VOID",
+   "VOID",
+   "VOID",
+   "STREETLIGHT",
+   "TRASH_BAG",
+   "CHAIR"
+  ],
+  [
+   "",
+   "",
+   "",
+   "GRATE",
+   "STREETLIGHT",
+   "",
+   "",
+   "TRASH_BAG",
+   "WASHER"
+  ],
+  [
+   "FOUNTAIN",
+   "",
+   "FOOTPRINTS",
+   "GRATE",
+   "GRATE",
+   "MANHOLE",
+   "",
+   "",
+   ""
+  ],
+  [
+   "TRASH_CAN",
+   "",
+   "FOOTPRINTS",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "POSTER_COLUMN"
+  ],
+  [
+   "TRASH_CAN",
+   "PHONE_BOOTH",
+   "FOOTPRINTS",
+   "",
+   "",
+   "STREETLIGHT",
+   "TRASH_CAN",
+   "",
+   ""
+  ]
+ ],
+ "multiTile": [
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "kind": "BILLIARD_TABLE",
+   "cells": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  {
+   "kind": "FOOTPRINTS",
+   "cells": [
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ]
+  }
+ ],
+ "corpse": [
+  1,
+  8
+ ],
+ "biomeProps": [
+  "BILLIARD_TABLE",
+  "FOUNTAIN",
+  "GRATE",
+  "JUKEBOX",
+  "MANHOLE",
+  "PHONE_BOOTH",
+  "POSTER_COLUMN",
+  "STREETLIGHT",
+  "TRASH_BAG",
+  "TRASH_CAN",
+  "WASHER"
+ ],
+ "propClasses": {
+  "BILLIARD_TABLE": "SHORT",
+  "BROKEN_GLASS": "LOW",
+  "CHAIR": "LOW",
+  "FOOTPRINTS": "LOW",
+  "FOUNTAIN": "TALL",
+  "GRATE": "LOW",
+  "JUKEBOX": "SHORT",
+  "MANHOLE": "LOW",
+  "PHONE_BOOTH": "TALL",
+  "POSTER_COLUMN": "TALL",
+  "STREETLIGHT": "TALL",
+  "TABLE": "SHORT",
+  "TRASH_BAG": "LOW",
+  "TRASH_CAN": "SHORT",
+  "WASHER": "SHORT"
+ },
+ "dress": "integrated",
+ "dressing": {
+  "lowShare": 0.436,
+  "lowTiles": 24,
+  "openTiles": 55,
+  "lowKinds": [
+   "BROKEN_GLASS",
+   "CHAIR",
+   "FOOTPRINTS",
+   "GRATE",
+   "MANHOLE",
+   "TRASH_BAG"
+  ],
+  "roomProps": {
+   "DINER": [
+    "BROKEN_GLASS",
+    "CHAIR",
+    "FOOTPRINTS",
+    "JUKEBOX",
+    "PHONE_BOOTH",
+    "TABLE"
+   ],
+   "CROSSWALK": [
+    "BROKEN_GLASS",
+    "MANHOLE",
+    "PHONE_BOOTH",
+    "STREETLIGHT"
+   ],
+   "POOL_HALL": [
+    "BILLIARD_TABLE",
+    "CHAIR",
+    "JUKEBOX"
+   ],
+   "ALLEYWAY": [
+    "GRATE",
+    "MANHOLE",
+    "STREETLIGHT",
+    "TRASH_BAG",
+    "TRASH_CAN"
+   ],
+   "LAUNDROMAT": [
+    "CHAIR",
+    "WASHER"
+   ],
+   "PLAZA": [
+    "FOOTPRINTS",
+    "FOUNTAIN",
+    "PHONE_BOOTH",
+    "POSTER_COLUMN",
+    "STREETLIGHT",
+    "TRASH_CAN"
+   ]
+  }
+ },
+ "suspects": [
+  {
+   "id": "A",
+   "name": "Ambrose",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "crop",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 1,
+    "cloth": 3
+   },
+   "look": "blonde crop hair, necktie",
+   "clue": "Ambrose was beside a trash can.",
+   "text": "Ambrose was beside a trash can.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "A",
+     "params": {
+      "prop": "TRASH_CAN"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "A",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Boris",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "goatee",
+    "tie": "bowtie",
+    "skin": 2,
+    "cloth": 3
+   },
+   "look": "bald, goatee, bowtie",
+   "clue": "Boris was beside a lamppost and was exactly four columns east of Kiko.",
+   "text": "Boris was beside a lamppost and was exactly four columns east of Kiko.",
+   "atoms": [
+    {
+     "kind": "BESIDE",
+     "subject": "B",
+     "params": {
+      "prop": "STREETLIGHT"
+     }
+    },
+    {
+     "kind": "EXACT_OFFSET",
+     "subject": "B",
+     "params": {
+      "other": "K",
+      "dir": "E",
+      "dist": 4
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "B",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Cedric",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 2,
+    "cloth": 1
+   },
+   "look": "bald, horn-rimmed glasses, bowtie",
+   "clue": "Cedric was standing on a trail of footprints and was in the same column as Harold.",
+   "text": "Cedric was standing on a trail of footprints and was in the same column as Harold.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "C",
+     "params": {
+      "prop": "FOOTPRINTS"
+     }
+    },
+    {
+     "kind": "SAME_COL",
+     "subject": "C",
+     "params": {
+      "other": "H"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "C",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Duncan",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "beret",
+    "facialHair": "none",
+    "tie": "scarf",
+    "skin": 4,
+    "cloth": 7
+   },
+   "look": "bald, beret, scarf",
+   "clue": "Duncan was on the same diagonal as Harold.",
+   "text": "Duncan was on the same diagonal as Harold.",
+   "atoms": [
+    {
+     "kind": "SAME_DIAG",
+     "subject": "D",
+     "params": {
+      "other": "H"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "D",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Edith",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 0,
+    "cloth": 7
+   },
+   "look": "black ponytail hair, horn-rimmed glasses, bowtie",
+   "clue": "Edith was sitting on a chair and was not beside any phone booth or trash can.",
+   "text": "Edith was sitting on a chair and was not beside any phone booth or trash can.",
+   "atoms": [
+    {
+     "kind": "ON",
+     "subject": "E",
+     "params": {
+      "prop": "CHAIR"
+     }
+    },
+    {
+     "kind": "NOT_BESIDE_ANY",
+     "subject": "E",
+     "params": {
+      "props": [
+       "PHONE_BOOTH",
+       "TRASH_CAN"
+      ]
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "E",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Fiona",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "blonde",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 2,
+    "cloth": 6
+   },
+   "look": "blonde curly hair, necktie",
+   "clue": "Fiona was in the Plaza.",
+   "text": "Fiona was in the Plaza.",
+   "atoms": [
+    {
+     "kind": "ROOM",
+     "subject": "F",
+     "params": {
+      "room": "PLAZA"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "F",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Gerald",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "bald",
+    "hairLength": "bald",
+    "hairColor": "none",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 3,
+    "cloth": 3
+   },
+   "look": "bald",
+   "clue": "Gerald was in the Pool Hall and was on the same diagonal as Ida.",
+   "text": "Gerald was in the Pool Hall and was on the same diagonal as Ida.",
+   "atoms": [
+    {
+     "kind": "ROOM",
+     "subject": "G",
+     "params": {
+      "room": "POOL_HALL"
+     }
+    },
+    {
+     "kind": "SAME_DIAG",
+     "subject": "G",
+     "params": {
+      "other": "I"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "G",
+    "place": [
+     0,
+     1
+    ],
+    "people": []
+   },
+   "solution": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Harold",
+   "gender": "m",
+   "pronoun": "he",
+   "traits": {
+    "hairStyle": "curly",
+    "hairLength": "short",
+    "hairColor": "brown",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 1,
+    "cloth": 1
+   },
+   "look": "brown curly hair, fedora, necktie",
+   "clue": "Harold was in the same row as Ambrose.",
+   "text": "Harold was in the same row as Ambrose.",
+   "atoms": [
+    {
+     "kind": "SAME_ROW",
+     "subject": "H",
+     "params": {
+      "other": "A"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "H",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    8,
+    2
+   ]
+  },
+  {
+   "id": "I",
+   "name": "Ida",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "long",
+    "hairLength": "long",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "round",
+    "hat": "none",
+    "facialHair": "none",
+    "tie": "bowtie",
+    "skin": 0,
+    "cloth": 3
+   },
+   "look": "black long hair, round glasses, bowtie",
+   "clue": "Ida was in the Alleyway or in the Laundromat.",
+   "text": "Ida was in the Alleyway or in the Laundromat.",
+   "atoms": [
+    {
+     "kind": "ROOM_PAIR",
+     "subject": "I",
+     "params": {
+      "room": "ALLEYWAY",
+      "room2": "LAUNDROMAT"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "I",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "J",
+   "name": "Jemima",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "bob",
+    "hairLength": "short",
+    "hairColor": "black",
+    "glasses": true,
+    "glassesStyle": "horn-rimmed",
+    "hat": "fedora",
+    "facialHair": "none",
+    "tie": "none",
+    "skin": 3,
+    "cloth": 4
+   },
+   "look": "black bob hair, horn-rimmed glasses, fedora",
+   "clue": "Jemima was in the Pool Hall.",
+   "text": "Jemima was in the Pool Hall.",
+   "atoms": [
+    {
+     "kind": "ROOM",
+     "subject": "J",
+     "params": {
+      "room": "POOL_HALL"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "J",
+    "place": [
+     0
+    ],
+    "people": []
+   },
+   "solution": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Kiko",
+   "gender": "f",
+   "pronoun": "she",
+   "traits": {
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "hairColor": "grey",
+    "glasses": false,
+    "glassesStyle": "none",
+    "hat": "cloche",
+    "facialHair": "none",
+    "tie": "necktie",
+    "skin": 0,
+    "cloth": 6
+   },
+   "look": "grey ponytail hair, cloche, necktie",
+   "clue": "Kiko was directly south of an area that held someone.",
+   "text": "Kiko was directly south of an area that held someone.",
+   "atoms": [
+    {
+     "kind": "ZONE_DIR_OCC",
+     "subject": "K",
+     "params": {
+      "dir": "S"
+     }
+    }
+   ],
+   "clueTokens": {
+    "subject": "K",
+    "place": [],
+    "people": [
+     0
+    ]
+   },
+   "solution": [
+    7,
+    3
+   ]
+  }
+ ],
+ "shadow": [
+  3,
+  0
+ ],
+ "shadowSuspect": {
+  "id": "S",
+  "name": "S. H. Adow",
+  "gender": null,
+  "traits": null,
+  "note": "Silhouette: unknown gender and traits. Trait and gender clues never count S."
+ },
+ "globalRules": [
+  {
+   "id": "EXACTLY_ONE_BESIDE:MANHOLE",
+   "text": "Exactly one person was beside a manhole cover.",
+   "kind": "EXACTLY_ONE_BESIDE",
+   "params": {
+    "prop": "MANHOLE"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Boris was exactly four columns east of Kiko. Kiko can only be in columns 1, 2, 4, 5, 6, 7, 8 or 9, which leaves Boris columns 5, 6 or 8; Boris can only be in columns 5, 6 or 8, which leaves Kiko columns 1, 2 or 4.",
+   "focus": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      3,
+      6
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "K": [
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      7,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_OFFSET_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "B",
+       "atom": {
+        "kind": "EXACT_OFFSET",
+        "subject": "B",
+        "params": {
+         "other": "K",
+         "dir": "E",
+         "dist": 4
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_OFFSET_BIT",
+       "params": {
+        "y": "K",
+        "src": {
+         "templateKey": "FRAG_LINES_LIST.COL",
+         "params": {
+          "lines": [
+           0,
+           1,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ]
+         }
+        },
+        "x": "B",
+        "left": {
+         "templateKey": "FRAG_LINES_LIST.COL",
+         "params": {
+          "lines": [
+           4,
+           5,
+           7
+          ]
+         }
+        }
+       }
+      },
+      {
+       "templateKey": "FRAG_OFFSET_BIT",
+       "params": {
+        "y": "B",
+        "src": {
+         "templateKey": "FRAG_LINES_LIST.COL",
+         "params": {
+          "lines": [
+           4,
+           5,
+           7
+          ]
+         }
+        },
+        "x": "K",
+        "left": {
+         "templateKey": "FRAG_LINES_LIST.COL",
+         "params": {
+          "lines": [
+           0,
+           1,
+           3
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Cedric was in the same column as Harold. Cedric and Harold can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "elims": {
+    "H": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "C",
+       "atom": {
+        "kind": "SAME_COL",
+        "subject": "C",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "owner": "C",
+     "other": "H"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "D",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "owner": "D",
+     "other": "H"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     6,
+     5
+    ]
+   ],
+   "elims": {
+    "I": [
+     [
+      6,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "G",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "G",
+        "params": {
+         "other": "I"
+        }
+       }
+      }
+     },
+     "owner": "G",
+     "other": "I"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Harold was in the same row as Ambrose. Harold and Ambrose can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "elims": {
+    "H": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "H",
+       "atom": {
+        "kind": "SAME_ROW",
+        "subject": "H",
+        "params": {
+         "other": "A"
+        }
+       }
+      }
+     },
+     "owner": "H",
+     "other": "A"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "D",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "owner": "D",
+     "other": "H"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "tier": 3,
+   "rule": "Unseen partner (lookahead)",
+   "kind": "eliminate",
+   "text": "Lookahead: Cedric was in the same column as Harold. From r7c3, r8c3 or r9c3, Cedric would see every tile where Harold could still stand to make that true, and no two scapegoats may see each other. So Cedric cannot be there.",
+   "focus": [
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_PARTNER_SIGHT",
+    "ruleKey": "RULE_PARTNER_SIGHT",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "C",
+       "atom": {
+        "kind": "SAME_COL",
+        "subject": "C",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "coords": [
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       2
+      ]
+     ],
+     "x": "C",
+     "y": "H"
+    }
+   }
+  },
+  {
+   "n": 8,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Cedric can only be at r2c2 or r2c3, and those tiles all lie on one line of sight. Whichever one Cedric takes, he watches all of it, so nobody else can stand on r2c4, r2c5 or r2c7.",
+   "focus": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      1,
+      3
+     ]
+    ],
+    "E": [
+     [
+      1,
+      6
+     ]
+    ],
+    "G": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "J": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "K": [
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "C",
+     "options": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "coords": [
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     4,
+     7
+    ]
+   ],
+   "elims": {
+    "I": [
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "G",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "G",
+        "params": {
+         "other": "I"
+        }
+       }
+      }
+     },
+     "owner": "G",
+     "other": "I"
+    }
+   }
+  },
+  {
+   "n": 10,
+   "tier": 3,
+   "rule": "Common watched tiles (lookahead)",
+   "kind": "eliminate",
+   "text": "Lookahead: Kiko can only be at r6c1, r6c2 or r8c4. Each of those tiles watches r6c4, so whichever one Kiko takes, nobody else can stand there.",
+   "focus": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      5,
+      3
+     ]
+    ],
+    "I": [
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_LOOKAHEAD_COMMON",
+    "ruleKey": "RULE_PAIR_WATCH",
+    "params": {
+     "suspect": "K",
+     "options": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "coords": [
+      [
+       5,
+       3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "tier": 3,
+   "rule": "Unseen partner (lookahead)",
+   "kind": "eliminate",
+   "text": "Lookahead: Cedric was in the same column as Harold. From r4c2, Harold would see every tile where Cedric could still stand to make that true, and no two scapegoats may see each other. So Harold cannot be there.",
+   "focus": [
+    [
+     3,
+     1
+    ]
+   ],
+   "elims": {
+    "H": [
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_PARTNER_SIGHT",
+    "ruleKey": "RULE_PARTNER_SIGHT",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "C",
+       "atom": {
+        "kind": "SAME_COL",
+        "subject": "C",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "coords": [
+      [
+       3,
+       1
+      ]
+     ],
+     "x": "H",
+     "y": "C"
+    }
+   }
+  },
+  {
+   "n": 12,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      0,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      7,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "D",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "owner": "D",
+     "other": "H"
+    }
+   }
+  },
+  {
+   "n": 13,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Harold was in the same row as Ambrose. Harold and Ambrose can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "H",
+       "atom": {
+        "kind": "SAME_ROW",
+        "subject": "H",
+        "params": {
+         "other": "A"
+        }
+       }
+      }
+     },
+     "owner": "H",
+     "other": "A"
+    }
+   }
+  },
+  {
+   "n": 14,
+   "tier": 3,
+   "rule": "Common watched tiles (lookahead)",
+   "kind": "eliminate",
+   "text": "Lookahead: Ambrose can only be at r8c2, r8c7 or r9c8. Each of those tiles watches r8c8, so whichever one Ambrose takes, nobody else can stand there.",
+   "focus": [
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      7,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_LOOKAHEAD_COMMON",
+    "ruleKey": "RULE_PAIR_WATCH",
+    "params": {
+     "suspect": "A",
+     "options": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       8,
+       7
+      ]
+     ],
+     "coords": [
+      [
+       7,
+       7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 15,
+   "tier": 3,
+   "rule": "Common watched tiles (lookahead)",
+   "kind": "eliminate",
+   "text": "Lookahead: Harold can only be at r8c2, r8c3 or r9c3. Each of those tiles watches r8c3, so whichever one Harold takes, nobody else can stand there.",
+   "focus": [
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      7,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_LOOKAHEAD_COMMON",
+    "ruleKey": "RULE_PAIR_WATCH",
+    "params": {
+     "suspect": "H",
+     "options": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       2
+      ]
+     ],
+     "coords": [
+      [
+       7,
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 16,
+   "tier": 3,
+   "rule": "Unseen partner (lookahead)",
+   "kind": "eliminate",
+   "text": "Lookahead: Harold was in the same row as Ambrose. From r8c2 or r8c3, Harold would see every tile where Ambrose could still stand to make that true, and no two scapegoats may see each other. So Harold cannot be there.",
+   "focus": [
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "elims": {
+    "H": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_PARTNER_SIGHT",
+    "ruleKey": "RULE_PARTNER_SIGHT",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "H",
+       "atom": {
+        "kind": "SAME_ROW",
+        "subject": "H",
+        "params": {
+         "other": "A"
+        }
+       }
+      }
+     },
+     "coords": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "x": "H",
+     "y": "A"
+    }
+   }
+  },
+  {
+   "n": 17,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Harold “was in the same row as Ambrose”: every tile that fits is ruled out except r9c3. Place Harold there.",
+   "focus": [
+    [
+     8,
+     2
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      8,
+      4
+     ]
+    ],
+    "D": [
+     [
+      6,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "F": [
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      8,
+      4
+     ]
+    ]
+   },
+   "suspect": "H",
+   "cell": [
+    8,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "H",
+     "clueOf": "H",
+     "coord": [
+      8,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 18,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Cedric was in the same column as Harold. Cedric and Harold can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     1,
+     1
+    ]
+   ],
+   "elims": {
+    "C": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "C",
+       "atom": {
+        "kind": "SAME_COL",
+        "subject": "C",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "owner": "C",
+     "other": "H"
+    }
+   }
+  },
+  {
+   "n": 19,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Cedric “was standing on a trail of footprints and was in the same column as Harold”: of the 5 tiles that fit, only r2c3 is still open. Place Cedric there.",
+   "focus": [
+    [
+     1,
+     2
+    ]
+   ],
+   "elims": {},
+   "suspect": "C",
+   "cell": [
+    1,
+    2
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "C",
+     "clueOf": "C",
+     "coord": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "n": 20,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "D",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "D",
+        "params": {
+         "other": "H"
+        }
+       }
+      }
+     },
+     "owner": "D",
+     "other": "H"
+    }
+   }
+  },
+  {
+   "n": 21,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Harold was in the same row as Ambrose. Harold and Ambrose can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "elims": {
+    "A": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "H",
+       "atom": {
+        "kind": "SAME_ROW",
+        "subject": "H",
+        "params": {
+         "other": "A"
+        }
+       }
+      }
+     },
+     "owner": "H",
+     "other": "A"
+    }
+   }
+  },
+  {
+   "n": 22,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Ambrose “was beside a trash can”: of the 5 tiles that fit, only r9c8 is still open. Place Ambrose there.",
+   "focus": [
+    [
+     8,
+     7
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      4,
+      7
+     ]
+    ],
+    "D": [
+     [
+      3,
+      7
+     ]
+    ],
+    "F": [
+     [
+      8,
+      7
+     ],
+     [
+      8,
+      8
+     ]
+    ],
+    "I": [
+     [
+      3,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   "suspect": "A",
+   "cell": [
+    8,
+    7
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_LAST_LEFT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "fits": 5,
+     "suspect": "A",
+     "clueOf": "A",
+     "coord": [
+      8,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "n": 23,
+   "tier": 3,
+   "rule": "Nowhere left (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Gerald stood on r3c4? From there Gerald would see every tile left for Jemima. So Gerald cannot be on r3c4.",
+   "focus": [
+    [
+     2,
+     3
+    ]
+   ],
+   "elims": {
+    "G": [
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_STARVE",
+    "ruleKey": "RULE_STARVE",
+    "params": {
+     "suspect": "G",
+     "coord": [
+      2,
+      3
+     ],
+     "other": "J"
+    }
+   }
+  },
+  {
+   "n": 24,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "elims": {
+    "I": [
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "G",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "G",
+        "params": {
+         "other": "I"
+        }
+       }
+      }
+     },
+     "owner": "G",
+     "other": "I"
+    }
+   }
+  },
+  {
+   "n": 25,
+   "tier": 3,
+   "rule": "Nowhere left (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Jemima stood on r3c4? From there Jemima would see every tile left for Gerald. So Jemima cannot be on r3c4.",
+   "focus": [
+    [
+     2,
+     3
+    ]
+   ],
+   "elims": {
+    "J": [
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_STARVE",
+    "ruleKey": "RULE_STARVE",
+    "params": {
+     "suspect": "J",
+     "coord": [
+      2,
+      3
+     ],
+     "other": "G"
+    }
+   }
+  },
+  {
+   "n": 26,
+   "tier": 3,
+   "rule": "Coverage check (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Boris stood on r6c6? Without following any clue further, r1c7 and r1c8 could never be watched, but only one tile may stay dark. So Boris cannot be on r6c6.",
+   "focus": [
+    [
+     5,
+     5
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COVER_CHECK",
+    "ruleKey": "RULE_COVER_CHECK",
+    "params": {
+     "suspect": "B",
+     "coord": [
+      5,
+      5
+     ],
+     "contra": {
+      "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+      "params": {
+       "coords": [
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         7
+        ]
+       ],
+       "count": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 27,
+   "tier": 3,
+   "rule": "Coverage check (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Boris stood on r7c5? Without following any clue further, r1c7 and r1c8 could never be watched, but only one tile may stay dark. So Boris cannot be on r7c5.",
+   "focus": [
+    [
+     6,
+     4
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COVER_CHECK",
+    "ruleKey": "RULE_COVER_CHECK",
+    "params": {
+     "suspect": "B",
+     "coord": [
+      6,
+      4
+     ],
+     "contra": {
+      "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+      "params": {
+       "coords": [
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         7
+        ]
+       ],
+       "count": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 28,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Boris was exactly four columns east of Kiko. Boris can only be in columns 6 or 8, which leaves Kiko columns 2 or 4.",
+   "focus": [
+    [
+     5,
+     0
+    ]
+   ],
+   "elims": {
+    "K": [
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_OFFSET_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "B",
+       "atom": {
+        "kind": "EXACT_OFFSET",
+        "subject": "B",
+        "params": {
+         "other": "K",
+         "dir": "E",
+         "dist": 4
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_OFFSET_BIT",
+       "params": {
+        "y": "B",
+        "src": {
+         "templateKey": "FRAG_LINES_LIST.COL",
+         "params": {
+          "lines": [
+           5,
+           7
+          ]
+         }
+        },
+        "x": "K",
+        "left": {
+         "templateKey": "FRAG_LINES_LIST.COL",
+         "params": {
+          "lines": [
+           1,
+           3
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 29,
+   "tier": 3,
+   "rule": "Common watched tiles (lookahead)",
+   "kind": "eliminate",
+   "text": "Lookahead: Kiko can only be at r6c2 or r8c4. The lines of sight from those two tiles cross, so r6c4 and r8c2 are watched either way — nobody else can stand on r8c2.",
+   "focus": [
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      7,
+      1
+     ]
+    ],
+    "F": [
+     [
+      7,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_LOOKAHEAD_CROSSING",
+    "ruleKey": "RULE_PAIR_WATCH",
+    "params": {
+     "suspect": "K",
+     "options": [
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "common": [
+      [
+       5,
+       3
+      ],
+      [
+       7,
+       1
+      ]
+     ],
+     "coords": [
+      [
+       7,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 30,
+   "tier": 3,
+   "rule": "Coverage check (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Boris stood on r8c6? Without following any clue further, r1c7 and r1c8 could never be watched, but only one tile may stay dark. So Boris cannot be on r8c6.",
+   "focus": [
+    [
+     7,
+     5
+    ]
+   ],
+   "elims": {
+    "B": [
+     [
+      7,
+      5
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COVER_CHECK",
+    "ruleKey": "RULE_COVER_CHECK",
+    "params": {
+     "suspect": "B",
+     "coord": [
+      7,
+      5
+     ],
+     "contra": {
+      "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+      "params": {
+       "coords": [
+        [
+         0,
+         6
+        ],
+        [
+         0,
+         7
+        ]
+       ],
+       "count": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 31,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Boris “was beside a lamppost and was exactly four columns east of Kiko”: every tile that fits is ruled out except r1c8. Place Boris there.",
+   "focus": [
+    [
+     0,
+     7
+    ]
+   ],
+   "elims": {},
+   "suspect": "B",
+   "cell": [
+    0,
+    7
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "B",
+     "clueOf": "B",
+     "coord": [
+      0,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "n": 32,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Boris was exactly four columns east of Kiko. Boris can only be in column 8, which leaves Kiko column 4.",
+   "focus": [
+    [
+     5,
+     1
+    ]
+   ],
+   "elims": {
+    "K": [
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_OFFSET_SQUEEZE",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "B",
+       "atom": {
+        "kind": "EXACT_OFFSET",
+        "subject": "B",
+        "params": {
+         "other": "K",
+         "dir": "E",
+         "dist": 4
+        }
+       }
+      }
+     },
+     "bits": [
+      {
+       "templateKey": "FRAG_OFFSET_BIT",
+       "params": {
+        "y": "B",
+        "src": {
+         "templateKey": "FRAG_LINES_ONE.COL",
+         "params": {
+          "line": 7
+         }
+        },
+        "x": "K",
+        "left": {
+         "templateKey": "FRAG_LINES_ONE.COL",
+         "params": {
+          "line": 3
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": 33,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Kiko “was directly south of an area that held someone”: every tile that fits is ruled out except r8c4. Place Kiko there.",
+   "focus": [
+    [
+     7,
+     3
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      7,
+      3
+     ]
+    ],
+    "F": [
+     [
+      7,
+      3
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "I": [
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "suspect": "K",
+   "cell": [
+    7,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "K",
+     "clueOf": "K",
+     "coord": [
+      7,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 34,
+   "tier": 3,
+   "rule": "One per line of sight",
+   "kind": "eliminate",
+   "text": "Gerald and Jemima can only stand on row 3 from column 4 to 9 and row 4 from column 4 to 8, one on each: two on the same line of sight would see each other. Whoever stands on one watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      2,
+      8
+     ]
+    ],
+    "E": [
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      8
+     ]
+    ],
+    "I": [
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SEG_SET",
+    "ruleKey": "RULE_SEGMENT_SETS",
+    "params": {
+     "suspects": [
+      "G",
+      "J"
+     ],
+     "parts": [
+      {
+       "templateKey": "FRAG_SEG.ROW_PART",
+       "params": {
+        "line": 2,
+        "from": 3,
+        "to": 8
+       }
+      },
+      {
+       "templateKey": "FRAG_SEG.ROW_PART",
+       "params": {
+        "line": 3,
+        "from": 3,
+        "to": 7
+       }
+      }
+     ],
+     "coords": [
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 35,
+   "tier": 2,
+   "rule": "Exactly-one census",
+   "kind": "eliminate",
+   "text": "Exactly one person was beside a manhole cover. Duncan must be beside a manhole cover, so nobody else can be beside any manhole cover.",
+   "focus": [
+    [
+     0,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "elims": {
+    "I": [
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_CENSUS_PINNED_BESIDE",
+    "ruleKey": "RULE_GLOBAL_PROP_MONOPOLY",
+    "params": {
+     "rule": {
+      "templateKey": "GLOBAL.EXACTLY_ONE_BESIDE",
+      "params": {
+       "prop": "MANHOLE"
+      }
+     },
+     "owner": "D",
+     "prop": "MANHOLE"
+    }
+   }
+  },
+  {
+   "n": 36,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Ida can only be at r4c9, r5c9 or r7c9, and those tiles all lie on one line of sight. Whichever one Ida takes, she watches all of it, so nobody else can stand on r4c9 or r5c9.",
+   "focus": [
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "I",
+     "options": [
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "coords": [
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 37,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "elims": {
+    "G": [
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "G",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "G",
+        "params": {
+         "other": "I"
+        }
+       }
+      }
+     },
+     "owner": "G",
+     "other": "I"
+    }
+   }
+  },
+  {
+   "n": 38,
+   "tier": 1,
+   "rule": "Ray block",
+   "kind": "eliminate",
+   "text": "Ray block: Gerald can only be at r3c5, r3c7 or r3c8, and those tiles all lie on one line of sight. Whichever one Gerald takes, he watches all of it, so nobody else can stand on the marked tiles.",
+   "focus": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "elims": {
+    "J": [
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      8
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_RAY_BLOCK",
+    "ruleKey": "RULE_RAY_BLOCK",
+    "params": {
+     "suspect": "G",
+     "options": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "coords": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 39,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Jemima “was in the Pool Hall”: every tile that fits is ruled out except r4c4. Place Jemima there.",
+   "focus": [
+    [
+     3,
+     3
+    ]
+   ],
+   "elims": {},
+   "suspect": "J",
+   "cell": [
+    3,
+    3
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "J",
+     "clueOf": "J",
+     "coord": [
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "n": 40,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r6c6 cannot be a hiding spot (exactly one person was beside a manhole cover), so someone must watch it. Only Duncan can still see it, so Duncan must stand on r6c6.",
+   "focus": [
+    [
+     5,
+     5
+    ]
+   ],
+   "elims": {
+    "D": [
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      5,
+      5
+     ],
+     "ban": {
+      "templateKey": "BAN_EXACTLY_ONE_BESIDE",
+      "params": {
+       "prop": "MANHOLE"
+      }
+     },
+     "suspect": "D",
+     "coords": [
+      [
+       5,
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 41,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Duncan “was on the same diagonal as Harold”: every tile that fits is ruled out except r6c6. Place Duncan there.",
+   "focus": [
+    [
+     5,
+     5
+    ]
+   ],
+   "elims": {},
+   "suspect": "D",
+   "cell": [
+    5,
+    5
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "D",
+     "clueOf": "D",
+     "coord": [
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "n": 42,
+   "tier": 3,
+   "rule": "Coverage check (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Edith stood on r4c1? Without following any clue further, r1c2 and r3c2 could never be watched, but only one tile may stay dark. So Edith cannot be on r4c1.",
+   "focus": [
+    [
+     3,
+     0
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COVER_CHECK",
+    "ruleKey": "RULE_COVER_CHECK",
+    "params": {
+     "suspect": "E",
+     "coord": [
+      3,
+      0
+     ],
+     "contra": {
+      "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+      "params": {
+       "coords": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "count": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 43,
+   "tier": 3,
+   "rule": "Coverage check (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Edith stood on r5c1? Without following any clue further, r1c2 and r3c2 could never be watched, but only one tile may stay dark. So Edith cannot be on r5c1.",
+   "focus": [
+    [
+     4,
+     0
+    ]
+   ],
+   "elims": {
+    "E": [
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COVER_CHECK",
+    "ruleKey": "RULE_COVER_CHECK",
+    "params": {
+     "suspect": "E",
+     "coord": [
+      4,
+      0
+     ],
+     "contra": {
+      "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+      "params": {
+       "coords": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "count": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 44,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Edith “was sitting on a chair and was not beside any phone booth or trash can”: every tile that fits is ruled out except r5c2. Place Edith there.",
+   "focus": [
+    [
+     4,
+     1
+    ]
+   ],
+   "elims": {},
+   "suspect": "E",
+   "cell": [
+    4,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "E",
+     "clueOf": "E",
+     "coord": [
+      4,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 45,
+   "tier": 3,
+   "rule": "Coverage check (lookahead)",
+   "kind": "eliminate",
+   "text": "What if Fiona stood on r7c2? Without following any clue further, r4c1 and r6c1 could never be watched, but only one tile may stay dark. So Fiona cannot be on r7c2.",
+   "focus": [
+    [
+     6,
+     1
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_COVER_CHECK",
+    "ruleKey": "RULE_COVER_CHECK",
+    "params": {
+     "suspect": "F",
+     "coord": [
+      6,
+      1
+     ],
+     "contra": {
+      "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+      "params": {
+       "coords": [
+        [
+         3,
+         0
+        ],
+        [
+         5,
+         0
+        ]
+       ],
+       "count": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 46,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: r7c5 cannot be a hiding spot (exactly one person was beside a manhole cover), so someone must watch it. Only Ida can still see it, so Ida must stand on r7c9.",
+   "focus": [
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "elims": {
+    "I": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "coord": [
+      6,
+      4
+     ],
+     "ban": {
+      "templateKey": "BAN_EXACTLY_ONE_BESIDE",
+      "params": {
+       "prop": "MANHOLE"
+      }
+     },
+     "suspect": "I",
+     "coords": [
+      [
+       6,
+       8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 47,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Ida “was in the Alleyway or in the Laundromat”: every tile that fits is ruled out except r7c9. Place Ida there.",
+   "focus": [
+    [
+     6,
+     8
+    ]
+   ],
+   "elims": {},
+   "suspect": "I",
+   "cell": [
+    6,
+    8
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "I",
+     "clueOf": "I",
+     "coord": [
+      6,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "n": 48,
+   "tier": 2,
+   "rule": "Compass squeeze",
+   "kind": "eliminate",
+   "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+   "focus": [
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ]
+   ],
+   "elims": {
+    "G": [
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_REGION_PAIR",
+    "ruleKey": "RULE_COMPASS",
+    "params": {
+     "said": {
+      "templateKey": "FRAG_SAID",
+      "params": {
+       "subject": "G",
+       "atom": {
+        "kind": "SAME_DIAG",
+        "subject": "G",
+        "params": {
+         "other": "I"
+        }
+       }
+      }
+     },
+     "owner": "G",
+     "other": "I"
+    }
+   }
+  },
+  {
+   "n": 49,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Gerald “was in the Pool Hall and was on the same diagonal as Ida”: every tile that fits is ruled out except r3c5. Place Gerald there.",
+   "focus": [
+    [
+     2,
+     4
+    ]
+   ],
+   "elims": {},
+   "suspect": "G",
+   "cell": [
+    2,
+    4
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "G",
+     "clueOf": "G",
+     "coord": [
+      2,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "n": 50,
+   "tier": 2,
+   "rule": "The blindspot law",
+   "kind": "eliminate",
+   "text": "The blindspot law: for Fiona, r6c1 is too exposed (S. H. Adow would have nowhere to hide), so Fiona cannot stand there.",
+   "focus": [
+    [
+     5,
+     0
+    ]
+   ],
+   "elims": {
+    "F": [
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "i18n": {
+    "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+    "ruleKey": "RULE_SHADOW_LAW",
+    "params": {
+     "suspect": "F",
+     "coords": [
+      [
+       5,
+       0
+      ]
+     ],
+     "reason": {
+      "templateKey": "REASON_TOO_EXPOSED",
+      "params": {
+       "who": "S"
+      }
+     }
+    }
+   }
+  },
+  {
+   "n": 51,
+   "tier": 1,
+   "rule": "Line-of-sight domino",
+   "kind": "place",
+   "text": "Fiona “was in the Plaza”: every tile that fits is ruled out except r6c2. Place Fiona there.",
+   "focus": [
+    [
+     5,
+     1
+    ]
+   ],
+   "elims": {},
+   "suspect": "F",
+   "cell": [
+    5,
+    1
+   ],
+   "i18n": {
+    "templateKey": "STEP_PLACE_RULED_OUT",
+    "ruleKey": "RULE_SINGLE",
+    "params": {
+     "suspect": "F",
+     "clueOf": "F",
+     "coord": [
+      5,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "n": 52,
+   "tier": 1,
+   "rule": "The blindspot",
+   "kind": "shadow",
+   "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r4c1. That is where S. H. Adow is hiding!",
+   "focus": [
+    [
+     3,
+     0
+    ]
+   ],
+   "elims": {},
+   "cell": [
+    3,
+    0
+   ],
+   "suspect": "S",
+   "i18n": {
+    "templateKey": "STEP_BLINDSPOT_FOUND",
+    "ruleKey": "RULE_BLINDSPOT",
+    "params": {
+     "coord": [
+      3,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "hints": [
+  {
+   "suspect": "H",
+   "cell": [
+    8,
+    2
+   ],
+   "needs": [],
+   "tier": 3,
+   "fits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "key": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Cedric was in the same column as Harold. Cedric and Harold can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       8,
+       7
+      ],
+      [
+       8,
+       8
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        7,
+        6
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        8,
+        3
+       ],
+       [
+        8,
+        4
+       ],
+       [
+        8,
+        7
+       ],
+       [
+        8,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "SAME_COL",
+          "subject": "C",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "owner": "C",
+       "other": "H"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       8
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        8,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "D",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "owner": "D",
+       "other": "H"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Harold was in the same row as Ambrose. Harold and Ambrose can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "H",
+         "atom": {
+          "kind": "SAME_ROW",
+          "subject": "H",
+          "params": {
+           "other": "A"
+          }
+         }
+        }
+       },
+       "owner": "H",
+       "other": "A"
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 3,
+     "rule": "Unseen partner (lookahead)",
+     "kind": "eliminate",
+     "text": "Lookahead: Cedric was in the same column as Harold. From r7c3, r8c3 or r9c3, Cedric would see every tile where Harold could still stand to make that true, and no two scapegoats may see each other. So Cedric cannot be there.",
+     "focus": [
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       2
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        6,
+        2
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        8,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_PARTNER_SIGHT",
+      "ruleKey": "RULE_PARTNER_SIGHT",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "SAME_COL",
+          "subject": "C",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "coords": [
+        [
+         6,
+         2
+        ],
+        [
+         7,
+         2
+        ],
+        [
+         8,
+         2
+        ]
+       ],
+       "x": "C",
+       "y": "H"
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 3,
+     "rule": "Unseen partner (lookahead)",
+     "kind": "eliminate",
+     "text": "Lookahead: Cedric was in the same column as Harold. From r4c2, Harold would see every tile where Cedric could still stand to make that true, and no two scapegoats may see each other. So Harold cannot be there.",
+     "focus": [
+      [
+       3,
+       1
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_PARTNER_SIGHT",
+      "ruleKey": "RULE_PARTNER_SIGHT",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "SAME_COL",
+          "subject": "C",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "coords": [
+        [
+         3,
+         1
+        ]
+       ],
+       "x": "H",
+       "y": "C"
+      }
+     }
+    },
+    {
+     "n": 6,
+     "tier": 3,
+     "rule": "Unseen partner (lookahead)",
+     "kind": "eliminate",
+     "text": "Lookahead: Harold was in the same row as Ambrose. From r8c2 or r8c3, Harold would see every tile where Ambrose could still stand to make that true, and no two scapegoats may see each other. So Harold cannot be there.",
+     "focus": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "elims": {
+      "H": [
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_PARTNER_SIGHT",
+      "ruleKey": "RULE_PARTNER_SIGHT",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "H",
+         "atom": {
+          "kind": "SAME_ROW",
+          "subject": "H",
+          "params": {
+           "other": "A"
+          }
+         }
+        }
+       },
+       "coords": [
+        [
+         7,
+         1
+        ],
+        [
+         7,
+         2
+        ]
+       ],
+       "x": "H",
+       "y": "A"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 7,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Harold “was in the same row as Ambrose”: every tile that fits is ruled out except r9c3. Place Harold there.",
+    "focus": [
+     [
+      8,
+      2
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       8,
+       4
+      ]
+     ],
+     "D": [
+      [
+       6,
+       2
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "F": [
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    },
+    "suspect": "H",
+    "cell": [
+     8,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "H",
+      "clueOf": "H",
+      "coord": [
+       8,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "C",
+   "cell": [
+    1,
+    2
+   ],
+   "needs": [
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Cedric was in the same column as Harold. Cedric and Harold can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       1,
+       1
+      ]
+     ],
+     "elims": {
+      "C": [
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "C",
+         "atom": {
+          "kind": "SAME_COL",
+          "subject": "C",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "owner": "C",
+       "other": "H"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Cedric “was standing on a trail of footprints and was in the same column as Harold”: of the 5 tiles that fit, only r2c3 is still open. Place Cedric there.",
+    "focus": [
+     [
+      1,
+      2
+     ]
+    ],
+    "elims": {
+     "D": [
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "suspect": "C",
+    "cell": [
+     1,
+     2
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "C",
+      "clueOf": "C",
+      "coord": [
+       1,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "A",
+   "cell": [
+    8,
+    7
+   ],
+   "needs": [
+    "C",
+    "H"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Harold was in the same row as Ambrose. Harold and Ambrose can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "elims": {
+      "A": [
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "H",
+         "atom": {
+          "kind": "SAME_ROW",
+          "subject": "H",
+          "params": {
+           "other": "A"
+          }
+         }
+        }
+       },
+       "owner": "H",
+       "other": "A"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Ambrose “was beside a trash can”: of the 5 tiles that fit, only r9c8 is still open. Place Ambrose there.",
+    "focus": [
+     [
+      8,
+      7
+     ]
+    ],
+    "elims": {
+     "B": [
+      [
+       4,
+       7
+      ]
+     ],
+     "D": [
+      [
+       3,
+       7
+      ]
+     ],
+     "F": [
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       7
+      ],
+      [
+       8,
+       8
+      ]
+     ],
+     "I": [
+      [
+       3,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    },
+    "suspect": "A",
+    "cell": [
+     8,
+     7
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_LAST_LEFT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "fits": 5,
+      "suspect": "A",
+      "clueOf": "A",
+      "coord": [
+       8,
+       7
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "B",
+   "cell": [
+    0,
+    7
+   ],
+   "needs": [
+    "A",
+    "C",
+    "H"
+   ],
+   "tier": 3,
+   "fits": [
+    [
+     0,
+     7
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "key": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Boris was exactly four columns east of Kiko. Kiko can only be in columns 1, 2, 4, 5, 6, 7 or 9, which leaves Boris columns 5, 6 or 8; Boris can only be in columns 5, 6 or 8, which leaves Kiko columns 1, 2 or 4.",
+     "focus": [
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        3,
+        6
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        6
+       ]
+      ],
+      "K": [
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        7,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_OFFSET_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "B",
+         "atom": {
+          "kind": "EXACT_OFFSET",
+          "subject": "B",
+          "params": {
+           "other": "K",
+           "dir": "E",
+           "dist": 4
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "K",
+          "src": {
+           "templateKey": "FRAG_LINES_LIST.COL",
+           "params": {
+            "lines": [
+             0,
+             1,
+             3,
+             4,
+             5,
+             6,
+             8
+            ]
+           }
+          },
+          "x": "B",
+          "left": {
+           "templateKey": "FRAG_LINES_LIST.COL",
+           "params": {
+            "lines": [
+             4,
+             5,
+             7
+            ]
+           }
+          }
+         }
+        },
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "B",
+          "src": {
+           "templateKey": "FRAG_LINES_LIST.COL",
+           "params": {
+            "lines": [
+             4,
+             5,
+             7
+            ]
+           }
+          },
+          "x": "K",
+          "left": {
+           "templateKey": "FRAG_LINES_LIST.COL",
+           "params": {
+            "lines": [
+             0,
+             1,
+             3
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        7,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "D",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "owner": "D",
+       "other": "H"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 3,
+     "rule": "Coverage check (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Boris stood on r6c6? Without following any clue further, r1c7 and r1c8 could never be watched, but only one tile may stay dark. So Boris cannot be on r6c6.",
+     "focus": [
+      [
+       5,
+       5
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        5,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COVER_CHECK",
+      "ruleKey": "RULE_COVER_CHECK",
+      "params": {
+       "suspect": "B",
+       "coord": [
+        5,
+        5
+       ],
+       "contra": {
+        "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+        "params": {
+         "coords": [
+          [
+           0,
+           6
+          ],
+          [
+           0,
+           7
+          ]
+         ],
+         "count": 1
+        }
+       }
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 3,
+     "rule": "Coverage check (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Boris stood on r7c5? Without following any clue further, r1c7 and r1c8 could never be watched, but only one tile may stay dark. So Boris cannot be on r7c5.",
+     "focus": [
+      [
+       6,
+       4
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        6,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COVER_CHECK",
+      "ruleKey": "RULE_COVER_CHECK",
+      "params": {
+       "suspect": "B",
+       "coord": [
+        6,
+        4
+       ],
+       "contra": {
+        "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+        "params": {
+         "coords": [
+          [
+           0,
+           6
+          ],
+          [
+           0,
+           7
+          ]
+         ],
+         "count": 1
+        }
+       }
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 3,
+     "rule": "Coverage check (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Boris stood on r8c6? Without following any clue further, r1c7 and r1c8 could never be watched, but only one tile may stay dark. So Boris cannot be on r8c6.",
+     "focus": [
+      [
+       7,
+       5
+      ]
+     ],
+     "elims": {
+      "B": [
+       [
+        7,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COVER_CHECK",
+      "ruleKey": "RULE_COVER_CHECK",
+      "params": {
+       "suspect": "B",
+       "coord": [
+        7,
+        5
+       ],
+       "contra": {
+        "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+        "params": {
+         "coords": [
+          [
+           0,
+           6
+          ],
+          [
+           0,
+           7
+          ]
+         ],
+         "count": 1
+        }
+       }
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 6,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Boris “was beside a lamppost and was exactly four columns east of Kiko”: every tile that fits is ruled out except r1c8. Place Boris there.",
+    "focus": [
+     [
+      0,
+      7
+     ]
+    ],
+    "elims": {},
+    "suspect": "B",
+    "cell": [
+     0,
+     7
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "B",
+      "clueOf": "B",
+      "coord": [
+       0,
+       7
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "K",
+   "cell": [
+    7,
+    3
+   ],
+   "needs": [
+    "B",
+    "C"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Boris was exactly four columns east of Kiko. Boris can only be in column 8, which leaves Kiko column 4.",
+     "focus": [
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "elims": {
+      "K": [
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        7,
+        6
+       ],
+       [
+        7,
+        7
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_OFFSET_SQUEEZE",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "B",
+         "atom": {
+          "kind": "EXACT_OFFSET",
+          "subject": "B",
+          "params": {
+           "other": "K",
+           "dir": "E",
+           "dist": 4
+          }
+         }
+        }
+       },
+       "bits": [
+        {
+         "templateKey": "FRAG_OFFSET_BIT",
+         "params": {
+          "y": "B",
+          "src": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 7
+           }
+          },
+          "x": "K",
+          "left": {
+           "templateKey": "FRAG_LINES_ONE.COL",
+           "params": {
+            "line": 3
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Kiko “was directly south of an area that held someone”: every tile that fits is ruled out except r8c4. Place Kiko there.",
+    "focus": [
+     [
+      7,
+      3
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "D": [
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "F": [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "H": [
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "I": [
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ]
+     ]
+    },
+    "suspect": "K",
+    "cell": [
+     7,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "K",
+      "clueOf": "K",
+      "coord": [
+       7,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "J",
+   "cell": [
+    3,
+    3
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "H",
+    "K"
+   ],
+   "tier": 3,
+   "fits": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "key": [
+    4,
+    8
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        6,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "D",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "owner": "D",
+       "other": "H"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       6,
+       5
+      ]
+     ],
+     "elims": {
+      "I": [
+       [
+        6,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "G",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "G",
+          "params": {
+           "other": "I"
+          }
+         }
+        }
+       },
+       "owner": "G",
+       "other": "I"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 3,
+     "rule": "Nowhere left (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Gerald stood on r3c4? From there Gerald would see every tile left for Jemima. So Gerald cannot be on r3c4.",
+     "focus": [
+      [
+       2,
+       3
+      ]
+     ],
+     "elims": {
+      "G": [
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_STARVE",
+      "ruleKey": "RULE_STARVE",
+      "params": {
+       "suspect": "G",
+       "coord": [
+        2,
+        3
+       ],
+       "other": "J"
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "elims": {
+      "I": [
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "G",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "G",
+          "params": {
+           "other": "I"
+          }
+         }
+        }
+       },
+       "owner": "G",
+       "other": "I"
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 3,
+     "rule": "Nowhere left (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Jemima stood on r3c4? From there Jemima would see every tile left for Gerald. So Jemima cannot be on r3c4.",
+     "focus": [
+      [
+       2,
+       3
+      ]
+     ],
+     "elims": {
+      "J": [
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_STARVE",
+      "ruleKey": "RULE_STARVE",
+      "params": {
+       "suspect": "J",
+       "coord": [
+        2,
+        3
+       ],
+       "other": "G"
+      }
+     }
+    },
+    {
+     "n": 6,
+     "tier": 3,
+     "rule": "One per line of sight",
+     "kind": "eliminate",
+     "text": "Gerald and Jemima can only stand on row 3 from column 4 to 9 and row 4 from column 4 to 8, one on each: two on the same line of sight would see each other. Whoever stands on one watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        2,
+        8
+       ]
+      ],
+      "E": [
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ]
+      ],
+      "I": [
+       [
+        3,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SEG_SET",
+      "ruleKey": "RULE_SEGMENT_SETS",
+      "params": {
+       "suspects": [
+        "G",
+        "J"
+       ],
+       "parts": [
+        {
+         "templateKey": "FRAG_SEG.ROW_PART",
+         "params": {
+          "line": 2,
+          "from": 3,
+          "to": 8
+         }
+        },
+        {
+         "templateKey": "FRAG_SEG.ROW_PART",
+         "params": {
+          "line": 3,
+          "from": 3,
+          "to": 7
+         }
+        }
+       ],
+       "coords": [
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         3,
+         6
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 7,
+     "tier": 2,
+     "rule": "Exactly-one census",
+     "kind": "eliminate",
+     "text": "Exactly one person was beside a manhole cover. Duncan must be beside a manhole cover, so nobody else can be beside any manhole cover.",
+     "focus": [
+      [
+       0,
+       6
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "elims": {
+      "I": [
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_CENSUS_PINNED_BESIDE",
+      "ruleKey": "RULE_GLOBAL_PROP_MONOPOLY",
+      "params": {
+       "rule": {
+        "templateKey": "GLOBAL.EXACTLY_ONE_BESIDE",
+        "params": {
+         "prop": "MANHOLE"
+        }
+       },
+       "owner": "D",
+       "prop": "MANHOLE"
+      }
+     }
+    },
+    {
+     "n": 8,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "elims": {
+      "G": [
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "G",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "G",
+          "params": {
+           "other": "I"
+          }
+         }
+        }
+       },
+       "owner": "G",
+       "other": "I"
+      }
+     }
+    },
+    {
+     "n": 9,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Gerald can only be at r3c5, r3c7 or r3c8, and those tiles all lie on one line of sight. Whichever one Gerald takes, he watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "elims": {
+      "J": [
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "G",
+       "options": [
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ]
+       ],
+       "coords": [
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         8
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 10,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Jemima “was in the Pool Hall”: every tile that fits is ruled out except r4c4. Place Jemima there.",
+    "focus": [
+     [
+      3,
+      3
+     ]
+    ],
+    "elims": {},
+    "suspect": "J",
+    "cell": [
+     3,
+     3
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "J",
+      "clueOf": "J",
+      "coord": [
+       3,
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "D",
+   "cell": [
+    5,
+    5
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "H",
+    "J",
+    "K"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "key": [
+    0,
+    1,
+    4
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Gerald can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Gerald takes, he watches all of it, so nobody else can stand on the marked tiles.",
+     "focus": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ]
+      ],
+      "E": [
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "G",
+       "options": [
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         8
+        ]
+       ],
+       "coords": [
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         8
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Duncan was on the same diagonal as Harold. Duncan and Harold can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        6,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "D",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "D",
+          "params": {
+           "other": "H"
+          }
+         }
+        }
+       },
+       "owner": "D",
+       "other": "H"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "Exactly-one census",
+     "kind": "eliminate",
+     "text": "Exactly one person was beside a manhole cover. Duncan must be beside a manhole cover, so nobody else can be beside any manhole cover.",
+     "focus": [
+      [
+       0,
+       6
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "elims": {
+      "I": [
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_CENSUS_PINNED_BESIDE",
+      "ruleKey": "RULE_GLOBAL_PROP_MONOPOLY",
+      "params": {
+       "rule": {
+        "templateKey": "GLOBAL.EXACTLY_ONE_BESIDE",
+        "params": {
+         "prop": "MANHOLE"
+        }
+       },
+       "owner": "D",
+       "prop": "MANHOLE"
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       2,
+       8
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "elims": {
+      "G": [
+       [
+        2,
+        8
+       ]
+      ],
+      "I": [
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        5
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "G",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "G",
+          "params": {
+           "other": "I"
+          }
+         }
+        }
+       },
+       "owner": "G",
+       "other": "I"
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r6c6 cannot be a hiding spot (exactly one person was beside a manhole cover), so someone must watch it. Only Duncan can still see it, so Duncan must stand on r6c6.",
+     "focus": [
+      [
+       5,
+       5
+      ]
+     ],
+     "elims": {
+      "D": [
+       [
+        6,
+        4
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        5,
+        5
+       ],
+       "ban": {
+        "templateKey": "BAN_EXACTLY_ONE_BESIDE",
+        "params": {
+         "prop": "MANHOLE"
+        }
+       },
+       "suspect": "D",
+       "coords": [
+        [
+         5,
+         5
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 6,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Duncan “was on the same diagonal as Harold”: every tile that fits is ruled out except r6c6. Place Duncan there.",
+    "focus": [
+     [
+      5,
+      5
+     ]
+    ],
+    "elims": {},
+    "suspect": "D",
+    "cell": [
+     5,
+     5
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "D",
+      "clueOf": "D",
+      "coord": [
+       5,
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "E",
+   "cell": [
+    4,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "H",
+    "J",
+    "K"
+   ],
+   "tier": 3,
+   "fits": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "key": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Gerald can only be at the marked tiles, and those tiles all lie on one line of sight. Whichever one Gerald takes, he watches all of it, so nobody else can stand on r3c7, r3c8 or r3c9.",
+     "focus": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "G",
+       "options": [
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         8
+        ]
+       ],
+       "coords": [
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         8
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 2,
+     "rule": "Exactly-one census",
+     "kind": "eliminate",
+     "text": "Exactly one person was beside a manhole cover. Duncan is placed beside a manhole cover, so nobody else can be beside any manhole cover.",
+     "focus": [
+      [
+       0,
+       6
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "elims": {
+      "I": [
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_CENSUS_PLACED_BESIDE",
+      "ruleKey": "RULE_GLOBAL_PROP_MONOPOLY",
+      "params": {
+       "rule": {
+        "templateKey": "GLOBAL.EXACTLY_ONE_BESIDE",
+        "params": {
+         "prop": "MANHOLE"
+        }
+       },
+       "owner": "D",
+       "prop": "MANHOLE"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 1,
+     "rule": "Ray block",
+     "kind": "eliminate",
+     "text": "Ray block: Ida can only be at r4c9, r5c9 or r7c9, and those tiles all lie on one line of sight. Whichever one Ida takes, she watches all of it, so nobody else can stand on r4c9 or r5c9.",
+     "focus": [
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_RAY_BLOCK",
+      "ruleKey": "RULE_RAY_BLOCK",
+      "params": {
+       "suspect": "I",
+       "options": [
+        [
+         3,
+         8
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         6,
+         8
+        ]
+       ],
+       "coords": [
+        [
+         3,
+         8
+        ],
+        [
+         4,
+         8
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "n": 4,
+     "tier": 3,
+     "rule": "Coverage check (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Edith stood on r4c1? Without following any clue further, r1c2 and r3c2 could never be watched, but only one tile may stay dark. So Edith cannot be on r4c1.",
+     "focus": [
+      [
+       3,
+       0
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        3,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COVER_CHECK",
+      "ruleKey": "RULE_COVER_CHECK",
+      "params": {
+       "suspect": "E",
+       "coord": [
+        3,
+        0
+       ],
+       "contra": {
+        "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+        "params": {
+         "coords": [
+          [
+           0,
+           1
+          ],
+          [
+           2,
+           1
+          ]
+         ],
+         "count": 1
+        }
+       }
+      }
+     }
+    },
+    {
+     "n": 5,
+     "tier": 3,
+     "rule": "Coverage check (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Edith stood on r5c1? Without following any clue further, r1c2 and r3c2 could never be watched, but only one tile may stay dark. So Edith cannot be on r5c1.",
+     "focus": [
+      [
+       4,
+       0
+      ]
+     ],
+     "elims": {
+      "E": [
+       [
+        4,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COVER_CHECK",
+      "ruleKey": "RULE_COVER_CHECK",
+      "params": {
+       "suspect": "E",
+       "coord": [
+        4,
+        0
+       ],
+       "contra": {
+        "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+        "params": {
+         "coords": [
+          [
+           0,
+           1
+          ],
+          [
+           2,
+           1
+          ]
+         ],
+         "count": 1
+        }
+       }
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 6,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Edith “was sitting on a chair and was not beside any phone booth or trash can”: every tile that fits is ruled out except r5c2. Place Edith there.",
+    "focus": [
+     [
+      4,
+      1
+     ]
+    ],
+    "elims": {},
+    "suspect": "E",
+    "cell": [
+     4,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "E",
+      "clueOf": "E",
+      "coord": [
+       4,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "I",
+   "cell": [
+    6,
+    8
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "H",
+    "J",
+    "K"
+   ],
+   "tier": 3,
+   "fits": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "key": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Exactly-one census",
+     "kind": "eliminate",
+     "text": "Exactly one person was beside a manhole cover. Duncan is placed beside a manhole cover, so nobody else can be beside any manhole cover.",
+     "focus": [
+      [
+       0,
+       6
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "elims": {
+      "I": [
+       [
+        6,
+        4
+       ],
+       [
+        6,
+        6
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_CENSUS_PLACED_BESIDE",
+      "ruleKey": "RULE_GLOBAL_PROP_MONOPOLY",
+      "params": {
+       "rule": {
+        "templateKey": "GLOBAL.EXACTLY_ONE_BESIDE",
+        "params": {
+         "prop": "MANHOLE"
+        }
+       },
+       "owner": "D",
+       "prop": "MANHOLE"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "tier": 3,
+     "rule": "Coverage check (lookahead)",
+     "kind": "eliminate",
+     "text": "What if Fiona stood on r7c2? Without following any clue further, r4c1 and r6c1 could never be watched, but only one tile may stay dark. So Fiona cannot be on r7c2.",
+     "focus": [
+      [
+       6,
+       1
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        6,
+        1
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_COVER_CHECK",
+      "ruleKey": "RULE_COVER_CHECK",
+      "params": {
+       "suspect": "F",
+       "coord": [
+        6,
+        1
+       ],
+       "contra": {
+        "templateKey": "CONTRA_NEVER_WATCHED_DARK",
+        "params": {
+         "coords": [
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "count": 1
+        }
+       }
+      }
+     }
+    },
+    {
+     "n": 3,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: r7c5 cannot be a hiding spot (exactly one person was beside a manhole cover), so someone must watch it. Only Ida can still see it, so Ida must stand on r7c9.",
+     "focus": [
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "elims": {
+      "I": [
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        8
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_FORCE_WATCHER",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "coord": [
+        6,
+        4
+       ],
+       "ban": {
+        "templateKey": "BAN_EXACTLY_ONE_BESIDE",
+        "params": {
+         "prop": "MANHOLE"
+        }
+       },
+       "suspect": "I",
+       "coords": [
+        [
+         6,
+         8
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 4,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Ida “was in the Alleyway or in the Laundromat”: every tile that fits is ruled out except r7c9. Place Ida there.",
+    "focus": [
+     [
+      6,
+      8
+     ]
+    ],
+    "elims": {},
+    "suspect": "I",
+    "cell": [
+     6,
+     8
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "I",
+      "clueOf": "I",
+      "coord": [
+       6,
+       8
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "G",
+   "cell": [
+    2,
+    4
+   ],
+   "needs": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "H",
+    "I",
+    "K"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "Compass squeeze",
+     "kind": "eliminate",
+     "text": "Gerald was on the same diagonal as Ida. Gerald and Ida can each only stand where the other still has a tile that makes it true.",
+     "focus": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "elims": {
+      "G": [
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_REGION_PAIR",
+      "ruleKey": "RULE_COMPASS",
+      "params": {
+       "said": {
+        "templateKey": "FRAG_SAID",
+        "params": {
+         "subject": "G",
+         "atom": {
+          "kind": "SAME_DIAG",
+          "subject": "G",
+          "params": {
+           "other": "I"
+          }
+         }
+        }
+       },
+       "owner": "G",
+       "other": "I"
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Gerald “was in the Pool Hall and was on the same diagonal as Ida”: every tile that fits is ruled out except r3c5. Place Gerald there.",
+    "focus": [
+     [
+      2,
+      4
+     ]
+    ],
+    "elims": {
+     "A": [
+      [
+       3,
+       4
+      ]
+     ],
+     "J": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       8
+      ]
+     ]
+    },
+    "suspect": "G",
+    "cell": [
+     2,
+     4
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "G",
+      "clueOf": "G",
+      "coord": [
+       2,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "F",
+   "cell": [
+    5,
+    1
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K"
+   ],
+   "tier": 2,
+   "fits": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "key": [
+    0
+   ],
+   "chain": [
+    {
+     "n": 1,
+     "tier": 2,
+     "rule": "The blindspot law",
+     "kind": "eliminate",
+     "text": "The blindspot law: for Fiona, r6c1 is too exposed (S. H. Adow would have nowhere to hide), so Fiona cannot stand there.",
+     "focus": [
+      [
+       5,
+       0
+      ]
+     ],
+     "elims": {
+      "F": [
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "i18n": {
+      "templateKey": "STEP_SHADOW_TOO_EXPOSED",
+      "ruleKey": "RULE_SHADOW_LAW",
+      "params": {
+       "suspect": "F",
+       "coords": [
+        [
+         5,
+         0
+        ]
+       ],
+       "reason": {
+        "templateKey": "REASON_TOO_EXPOSED",
+        "params": {
+         "who": "S"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "place": {
+    "n": 2,
+    "tier": 1,
+    "rule": "Line-of-sight domino",
+    "kind": "place",
+    "text": "Fiona “was in the Plaza”: every tile that fits is ruled out except r6c2. Place Fiona there.",
+    "focus": [
+     [
+      5,
+      1
+     ]
+    ],
+    "elims": {},
+    "suspect": "F",
+    "cell": [
+     5,
+     1
+    ],
+    "i18n": {
+     "templateKey": "STEP_PLACE_RULED_OUT",
+     "ruleKey": "RULE_SINGLE",
+     "params": {
+      "suspect": "F",
+      "clueOf": "F",
+      "coord": [
+       5,
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "suspect": "S",
+   "cell": [
+    3,
+    0
+   ],
+   "needs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K"
+   ],
+   "tier": 1,
+   "fits": [],
+   "key": [],
+   "chain": [],
+   "place": {
+    "n": 1,
+    "tier": 1,
+    "rule": "The blindspot",
+    "kind": "shadow",
+    "text": "Every scapegoat is placed and no two of them see each other. Exactly one open tile is still dark: r4c1. That is where S. H. Adow is hiding!",
+    "focus": [
+     [
+      3,
+      0
+     ]
+    ],
+    "elims": {},
+    "cell": [
+     3,
+     0
+    ],
+    "suspect": "S",
+    "i18n": {
+     "templateKey": "STEP_BLINDSPOT_FOUND",
+     "ruleKey": "RULE_BLINDSPOT",
+     "params": {
+      "coord": [
+       3,
+       0
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gates": {
+  "G12_floorplan_theme_legal": true,
+  "human_solved": true,
+  "G0_clues_true": true,
+  "G0_solver_sound": true,
+  "G10_cast_valid": true,
+  "G1_no_mutual_sight": true,
+  "G2_single_shadow": true,
+  "init_singles": 0,
+  "G4_domino_pacing": true,
+  "flow": {
+   "first_place_pos": 0.32,
+   "elims_before_first_place": 16,
+   "last_fifth_t1_share": 0.455,
+   "hardest_last_pos": 0.88,
+   "trials_in_last_fifth": 0,
+   "late_cascade": 0.0,
+   "late_elim_gap": 5,
+   "place_push": 2.0,
+   "global_uses": 1,
+   "global_first_t2": false,
+   "unlock_by_place": 0.0,
+   "star_opener": false
+  },
+  "flow_arc_ok": false,
+  "clue_fits": [
+   5,
+   5,
+   9,
+   9,
+   9,
+   9,
+   14,
+   16,
+   17,
+   55,
+   55
+  ],
+  "blank_clues": 2,
+  "G19_clue_range": true,
+  "G20_investigation": true,
+  "shadow_candidates_before_last": 2,
+  "shadow_candidates_before_last_two": 6,
+  "dark_known_at": 11,
+  "G5_late_shadow": true,
+  "reveal_leaks": [
+   "GI"
+  ],
+  "G6_tier": true,
+  "G7_globals_true": true,
+  "G13_clue_atoms_capped": true,
+  "G15_clue_hygiene": true,
+  "max_atoms_per_clue": 2,
+  "G8_globals_needed": true,
+  "trait_clues": 0,
+  "trait_atoms": [],
+  "trait_rules_used": [],
+  "trait_load_bearing": false,
+  "biome_props_on_board": [
+   "BILLIARD_TABLE",
+   "FOUNTAIN",
+   "GRATE",
+   "JUKEBOX",
+   "MANHOLE",
+   "PHONE_BOOTH",
+   "POSTER_COLUMN",
+   "STREETLIGHT",
+   "TRASH_BAG",
+   "TRASH_CAN",
+   "WASHER"
+  ],
+  "biome_props_in_clues": [
+   "STREETLIGHT",
+   "TRASH_CAN"
+  ],
+  "biome_props_load_bearing": [
+   "STREETLIGHT",
+   "TRASH_CAN"
+  ],
+  "G11_biome_props_load_bearing": true,
+  "G3_unique_full": true,
+  "unique_without_shadow_law": false,
+  "bruteforce_nodes": 184792,
+  "rules_used": [
+   "compass",
+   "cover_check",
+   "global_prop_monopoly",
+   "pair_watch",
+   "partner_sight",
+   "ray_block",
+   "segment_sets",
+   "shadow_law",
+   "starve"
+  ],
+  "steps": 51,
+  "difficulty_score": 173,
+  "hardest_step_tier": 3,
+  "tall_scale": 1.0,
+  "model": "m-20261219-1342"
+ },
+ "daily": "2027-01-02"
+}
